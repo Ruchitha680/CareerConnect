@@ -1,0 +1,28 @@
+erDiagram
+  TECHNOLOGIES ||--o{ QUESTIONS : "has"
+  TECHNOLOGIES ||--o{ RESOURCES : "links"
+  QUESTIONS ||--o| ANSWERS : "has"
+
+  TECHNOLOGIES {
+    int id PK
+    varchar name
+    varchar slug UK
+  }
+  QUESTIONS {
+    int id PK
+    int technology_id FK
+    enum level
+    text prompt
+  }
+  ANSWERS {
+    int id PK
+    int question_id FK_UK
+    text sample_answer
+    text explanation
+  }
+  RESOURCES {
+    int id PK
+    int technology_id FK
+    varchar title
+    varchar url
+  }

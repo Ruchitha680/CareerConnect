@@ -6,7 +6,7 @@ current one is verified. Branch names are used when branch-based work is request
 | #   | Phase                       | Branch                             | Main deliverables                                                                                                                               | Tag       | Status  |
 | --- | --------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- |
 | 1   | Foundation                  | `phase/01-foundation`              | Architecture, monorepo layout, tooling, checks, compose skeleton, CI skeleton, docs                                                             | `v0.1.0`  | Done    |
-| 2   | Database design             | `phase/02-database`                | Postgres/Mongo/MySQL schemas, migrations, seed data, ER diagrams, indexes                                                                       | `v0.2.0`  | Next    |
+| 2   | Database design             | `phase/02-database`                | Postgres/Mongo/MySQL schemas, migrations, seed data, ER diagrams, indexes                                                                       | `v0.2.0`  | Done    |
 | 3   | Java job service            | `phase/03-java-job-service`        | Spring Boot jobs CRUD, search/filters, pagination, validation, exceptions, Swagger, JUnit/Mockito                                               | `v0.3.0`  | Planned |
 | 4   | Node API                    | `phase/04-node-api`                | Express modular service, profiles, custom errors, logging, Postman collection                                                                   | `v0.4.0`  | Planned |
 | 5   | Auth and RBAC               | `phase/05-auth-rbac`               | Register/login/logout, email verification, reset, refresh rotation, RS256/JWKS, Google login (optional), Java resource server, protected routes | `v0.5.0`  | Planned |
@@ -30,6 +30,15 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] Database containers defined with healthchecks.
 - [x] Repository checks implemented and wired into CI.
 - [x] Branch, commit and definition-of-done rules documented.
+
+## Phase 2 exit criteria (met)
+
+- [x] PostgreSQL schemas, constraints and indexes created by versioned migrations.
+- [x] Demo seed data loads repeatedly without duplicates.
+- [x] MongoDB collections, validators and indexes created with demo documents.
+- [x] MySQL learning schema and seed data written with a verification script.
+- [x] ER diagrams created for all three databases.
+- [x] Real assertions run against PostgreSQL and MongoDB; constraint rules rejected bad data.
 
 ## Sequencing notes
 

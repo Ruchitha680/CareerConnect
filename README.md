@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 1 (foundation) complete. Phase 2 (database design) is next.
+> **Status:** Phase 2 (database design) complete. Phase 3 (Java job service) is next.
 
 ## What the platform will do
 
@@ -85,7 +85,7 @@ scripts/                  Repository checks
 | Backend (jobs)     | Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Security | Job/application domain, RBAC, validation                |
 | Backend (platform) | Node.js, Express, TypeScript                                                  | Identity, profiles, tracker, notifications, GraphQL     |
 | AI                 | Python, FastAPI, pandas, numpy, scikit-learn                                  | Resume scoring, skill matching, interview evaluation    |
-| Web                | React, TypeScript, Tailwind, React Router, Axios, Apollo Client               | All dashboards and pages                                |
+| Web                | React, TypeScript, Tailwind, React Router, Fetch API, Apollo Client           | All dashboards and pages                                |
 | Mobile             | React Native + Expo, TypeScript; Flutter demo client                          | Android app plus a second-client demo                   |
 | APIs               | REST, GraphQL (Apollo Server), OpenAPI/Swagger                                | REST for writes/jobs, GraphQL for dashboard aggregation |
 | Data               | PostgreSQL, MongoDB, MySQL, Firestore (optional)                              | Relational truth, AI history, learning module, realtime |
@@ -116,6 +116,11 @@ cp .env.example .env        # local settings (optional; defaults are safe)
 npm run check               # typecheck + structure + no-cloud rule + formatting
 npm run db:config           # validate the compose file
 npm run db:up               # start databases (requires Docker Desktop)
+
+# Create the schemas and demo data (native PostgreSQL example):
+DATABASE_URL=postgresql://ruchitha@localhost:5432/careerconnect npm run db:setup
+DATABASE_URL=postgresql://ruchitha@localhost:5432/careerconnect npm run db:verify
+npm run db:mongo:init && npm run db:mongo:seed && npm run db:mongo:verify
 ```
 
 Ports: web `5173`, Node API `4000`, Java `8081`, Python `8000`, Postgres `5433`,
@@ -132,6 +137,7 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 | [docs/05-roadmap.md](docs/05-roadmap.md)                           | 16 phases, deliverables, tags                                 |
 | [docs/06-testing-and-security.md](docs/06-testing-and-security.md) | Test strategy and security controls                           |
 | [docs/phase-01-foundation.md](docs/phase-01-foundation.md)         | Phase 1 teaching notes and interview Q&A                      |
+| [docs/phase-02-database.md](docs/phase-02-database.md)             | Phase 2 schema design, migrations and interview Q&A           |
 
 ## Working rules
 

@@ -8,7 +8,7 @@ Android-first mobile client that talks to the same Node and Java APIs as the web
 
 - Expo + React Native + TypeScript
 - Expo Router for navigation
-- Axios for REST, Apollo Client for GraphQL
+- Native Fetch API for REST, Apollo Client for GraphQL
 - Expo Notifications (Firebase Cloud Messaging on Android)
 - SecureStore for tokens
 
