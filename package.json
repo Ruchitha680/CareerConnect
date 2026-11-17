@@ -1,0 +1,27 @@
+{
+  "name": "careerconnect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CareerConnect - smart job search and career management platform (monorepo)",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20 <27"
+  },
+  "scripts": {
+    "typecheck": "tsc -p packages/shared-types/tsconfig.json --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:structure": "node scripts/check-structure.mjs",
+    "check:no-aws": "node scripts/check-no-aws.mjs",
+    "check": "npm run typecheck && npm run check:structure && npm run check:no-aws && npm run format:check",
+    "db:config": "docker compose -f infrastructure/docker/docker-compose.yml config",
+    "db:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
+    "db:down": "docker compose -f infrastructure/docker/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0"
+  }
+}

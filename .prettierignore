@@ -1,0 +1,11 @@
+node_modules
+package-lock.json
+dist
+build
+coverage
+target
+.venv
+.dart_tool
+.git
+.env
+.env.*

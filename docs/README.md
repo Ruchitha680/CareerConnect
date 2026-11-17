@@ -1,0 +1,23 @@
+# Documentation
+
+Start with the architecture, then read the phase note for what was actually built.
+
+| File                                                     | Read it for                                          |
+| -------------------------------------------------------- | ---------------------------------------------------- |
+| [01-architecture.md](01-architecture.md)                 | Service boundaries, data ownership, auth flow, ports |
+| [02-tech-choices.md](02-tech-choices.md)                 | Every technology and the reason it is used           |
+| [03-decisions.md](03-decisions.md)                       | Decision records with trade-offs                     |
+| [04-workflow.md](04-workflow.md)                         | Branches, commits, checks, definition of done        |
+| [05-roadmap.md](05-roadmap.md)                           | The 16 phases and their exit criteria                |
+| [06-testing-and-security.md](06-testing-and-security.md) | Test pyramid and security controls per phase         |
+| [phase-01-foundation.md](phase-01-foundation.md)         | Phase 1 teaching notes, file tour, interview Q&A     |
+
+Phase notes are added as each phase completes:
+
+- `phase-02-database.md`
+- `phase-03-java-job-service.md`
+- `phase-04-node-api.md`
+- ... through `phase-16-deployment.md`
+
+Each note follows the same structure: what we built, why, which technology, how it works,
+how the frontend reaches the backend, how the backend reaches the database, and how to verify it.

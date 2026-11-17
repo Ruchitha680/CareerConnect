@@ -1,0 +1,141 @@
+# CareerConnect
+
+CareerConnect is a full-stack job search and career management platform: job seekers can
+find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
+recruiters manage postings and applicants; admins moderate the platform and view analytics.
+
+> **Status:** Phase 1 (foundation) complete. Phase 2 (database design) is next.
+
+## What the platform will do
+
+- **Job seekers:** search and filter jobs, save favourites, apply, track applications
+  (applied → assessment → interview → selected/rejected), upload and score resumes,
+  practise AI-generated interview questions, manage interviews and notifications.
+- **Recruiters:** create and manage job postings, review applicants and resumes,
+  filter candidates, update statuses, schedule interviews and notify candidates.
+- **Admins:** manage users and postings, review reported jobs, monitor activity and analytics.
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+  subgraph clients [Clients]
+    web[React web]
+    rn[React Native / Expo]
+    fl[Flutter demo]
+  end
+  subgraph services [Services]
+    node[Node API :4000<br/>identity, profiles, tracker,<br/>notifications, GraphQL BFF]
+    java[Java job service :8081<br/>jobs, applications, interviews]
+    py[Python AI service :8000<br/>resume, interview prep]
+  end
+  subgraph data [Data]
+    pg[(PostgreSQL 18<br/>identity / engagement / jobs)]
+    mongo[(MongoDB 8<br/>AI history)]
+    mysql[(MySQL 8.4<br/>learning module)]
+  end
+  web --> node
+  web --> java
+  rn --> node
+  rn --> java
+  fl --> java
+  node --> pg
+  node --> mysql
+  node --> py
+  java --> pg
+  py --> mongo
+```
+
+**Three services, clear ownership:**
+
+| Service           | Owns                                                          | Why separate                                            |
+| ----------------- | ------------------------------------------------------------- | ------------------------------------------------------- |
+| Node API          | Auth, users, profiles, tracker, notifications, GraphQL BFF    | Fast iteration, Apollo ecosystem, identity in one place |
+| Java job service  | Companies, jobs, applications, interviews, saved jobs         | Strong typing, JPA/Hibernate relations, Spring Security |
+| Python AI service | Resume analysis, interview question generation and evaluation | The needed ML libraries live in Python                  |
+
+Full details, diagrams and data ownership: [docs/01-architecture.md](docs/01-architecture.md).
+
+## Repository layout
+
+```text
+apps/
+  web/                    React + TypeScript + Tailwind
+  mobile-react-native/    Expo + TypeScript
+  mobile-flutter/         Flutter demo client
+services/
+  node-api/               Express + TypeScript (identity, GraphQL, tracker)
+  java-job-service/       Spring Boot (jobs domain)
+  python-ai-service/      FastAPI (resume + interview AI)
+packages/
+  shared-types/           Types shared across clients and Node
+database/
+  postgres/ mongodb/ mysql/ diagrams/
+infrastructure/
+  docker/                 Database + mail containers
+  github-actions/         Workflow notes (real CI lives in .github/workflows)
+docs/                     Architecture, decisions, workflow, roadmap, teaching notes
+scripts/                  Repository checks
+```
+
+## Technology choices
+
+| Area               | Technology                                                                    | Used for                                                |
+| ------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Backend (jobs)     | Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Security | Job/application domain, RBAC, validation                |
+| Backend (platform) | Node.js, Express, TypeScript                                                  | Identity, profiles, tracker, notifications, GraphQL     |
+| AI                 | Python, FastAPI, pandas, numpy, scikit-learn                                  | Resume scoring, skill matching, interview evaluation    |
+| Web                | React, TypeScript, Tailwind, React Router, Axios, Apollo Client               | All dashboards and pages                                |
+| Mobile             | React Native + Expo, TypeScript; Flutter demo client                          | Android app plus a second-client demo                   |
+| APIs               | REST, GraphQL (Apollo Server), OpenAPI/Swagger                                | REST for writes/jobs, GraphQL for dashboard aggregation |
+| Data               | PostgreSQL, MongoDB, MySQL, Firestore (optional)                              | Relational truth, AI history, learning module, realtime |
+| Auth               | JWT RS256, JWKS, Spring Security, RBAC, Firebase Auth (optional)              | Secure sessions and role separation                     |
+| Notifications      | FCM, email (Mailpit locally), in-app                                          | Status updates, reminders, new jobs                     |
+| DevOps             | Docker, Docker Compose, GitHub Actions, Render                                | Reproducible local/dev/prod runs                        |
+| Testing            | JUnit 5, Mockito, Jest, Supertest, React Testing Library, pytest, Postman     | Unit, integration and API tests                         |
+
+Every choice, with reasons and alternatives, is documented in
+[docs/02-tech-choices.md](docs/02-tech-choices.md). Recorded decisions:
+[docs/03-decisions.md](docs/03-decisions.md).
+
+## Prerequisites
+
+| Tool           | Version            | Needed for                      |
+| -------------- | ------------------ | ------------------------------- |
+| Node.js        | 20–26 (CI uses 22) | All TypeScript workspaces       |
+| Java JDK       | 17                 | Java service (Phase 3+)         |
+| Python         | 3.12+              | AI service (Phase 9+)           |
+| Docker Desktop | recent             | Postgres, Mongo, MySQL, Mailpit |
+| Flutter        | stable             | Flutter demo (Phase 12)         |
+
+## Quick start (current state)
+
+```bash
+npm install                 # install root tooling and workspace packages
+cp .env.example .env        # local settings (optional; defaults are safe)
+npm run check               # typecheck + structure + no-cloud rule + formatting
+npm run db:config           # validate the compose file
+npm run db:up               # start databases (requires Docker Desktop)
+```
+
+Ports: web `5173`, Node API `4000`, Java `8081`, Python `8000`, Postgres `5433`,
+MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
+
+## Documentation
+
+| Document                                                           | Contents                                                      |
+| ------------------------------------------------------------------ | ------------------------------------------------------------- |
+| [docs/01-architecture.md](docs/01-architecture.md)                 | System context, service boundaries, auth flow, data ownership |
+| [docs/02-tech-choices.md](docs/02-tech-choices.md)                 | Every technology, where it is used, why                       |
+| [docs/03-decisions.md](docs/03-decisions.md)                       | Decision records and trade-offs                               |
+| [docs/04-workflow.md](docs/04-workflow.md)                         | Branches, commits, checks, definition of done                 |
+| [docs/05-roadmap.md](docs/05-roadmap.md)                           | 16 phases, deliverables, tags                                 |
+| [docs/06-testing-and-security.md](docs/06-testing-and-security.md) | Test strategy and security controls                           |
+| [docs/phase-01-foundation.md](docs/phase-01-foundation.md)         | Phase 1 teaching notes and interview Q&A                      |
+
+## Working rules
+
+- Work is committed only when explicitly requested; checks run before every commit.
+- Development defaults live in `.env.example`; real secrets never enter git.
+- No Amazon-hosted services are used anywhere in this project.
+- `main` must always stay runnable and clearly structured.
