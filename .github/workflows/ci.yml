@@ -35,6 +35,28 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+  node-tests:
+    name: Node API tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck Node API
+        run: npm run node:typecheck
+
+      - name: Run Jest and Supertest tests
+        run: npm run node:test
+
   java-tests:
     name: Java job service tests
     runs-on: ubuntu-latest
@@ -63,5 +85,5 @@ jobs:
       - name: Validate compose file
         run: docker compose -f infrastructure/docker/docker-compose.yml config
 
-# Service test jobs (web, node-api, java, python) are added in the phase that
-# introduces each service so CI never runs empty placeholder steps.
+# Service test jobs (web, python) are added in the phase that introduces each
+# service so CI never runs empty placeholder steps.
