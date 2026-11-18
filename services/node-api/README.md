@@ -5,27 +5,29 @@ Owns platform services and acts as the **identity provider** for the whole syste
 **Phase:** 4 (Express foundation, profiles, errors, logging), 5 (auth/RBAC), 7 (tracker),
 8 (GraphQL), 13 (notifications)
 
-## Phase 4 is implemented
+## Phases 4 and 5 are implemented
 
 - Port `4000`; `GET /health`, `GET /api/profiles/:id`, `PUT /api/profiles/:id`.
 - Config validation in `src/config/env.ts`; app factory in `src/app.ts`; listener in `src/server.ts`.
 - Zod validation, Pino request logs with `X-Request-Id`, Helmet, CORS and one global error handler.
 - `ProfileService` enforces owner-or-admin access; `PgProfileRepository` uses parameterized SQL
   against `identity.users` + `identity.profiles`.
-- Local development identity via `X-Dev-User-Id` / `X-Dev-Roles` only when
-  `NODE_ENV !== production` and `DEV_AUTH_ENABLED=true`. Phase 5 replaces this with JWT.
+- Phase 5 adds `POST /api/auth/register`, `/login`, `/refresh`, `/logout`, `/verify-email`,
+  `/forgot-password`, `/reset-password`, `GET /api/auth/me` and `GET /.well-known/jwks.json`.
+- Access tokens are RS256 JWTs; refresh tokens are random, hashed and rotated. The Phase 4
+  `X-Dev-*` identity shim is gone.
 
 ## Responsibilities
 
-| Area                | Details                                                               |
-| ------------------- | --------------------------------------------------------------------- |
-| Identity            | register, login, logout, email verification, password reset (Phase 5) |
-| Tokens              | RS256 access JWT, rotating refresh tokens, JWKS endpoint (Phase 5)    |
-| Profiles            | job seeker, recruiter and admin profile data (Phase 4)                |
-| Application tracker | notes, status history and saved-job links (Phase 7)                   |
-| Notifications       | in-app + email (local Mailpit) + FCM when configured (Phase 13)       |
-| GraphQL BFF         | dashboard/profile aggregation, calls Java REST internally (Phase 8)   |
-| Learning module     | small MySQL-backed module that teaches SQL joins/indexing             |
+| Area                | Details                                                             |
+| ------------------- | ------------------------------------------------------------------- |
+| Identity            | register, login, logout, email verification, password reset         |
+| Tokens              | RS256 access JWT, rotating refresh tokens, JWKS endpoint            |
+| Profiles            | job seeker, recruiter and admin profile data (Phase 4)              |
+| Application tracker | notes, status history and saved-job links (Phase 7)                 |
+| Notifications       | in-app + email (local Mailpit) + FCM when configured (Phase 13)     |
+| GraphQL BFF         | dashboard/profile aggregation, calls Java REST internally (Phase 8) |
+| Learning module     | small MySQL-backed module that teaches SQL joins/indexing           |
 
 ## Run and test
 
@@ -33,8 +35,9 @@ Owns platform services and acts as the **identity provider** for the whole syste
 npm install                 # from the repository root (npm workspace)
 npm run node:typecheck
 npm run node:test
-DEV_AUTH_ENABLED=true npm run node:run
+npm run node:run
 curl http://localhost:4000/health
+curl http://localhost:4000/.well-known/jwks.json
 ```
 
 Postman collection: `postman/CareerConnect-Node-API.postman_collection.json`.
@@ -49,7 +52,8 @@ src/
   services/      business logic
   repositories/  database access
   models/        table/collection types
-  middleware/    identity, RBAC, errors, request logging
+  security/      RSA keys, JWT signing/verification, token hashing
+  middleware/    JWT identity, RBAC, rate limiting, errors, request logging
   validators/    Zod schemas
   types/         local TypeScript types
   utils/         async handler helper
