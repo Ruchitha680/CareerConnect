@@ -24,7 +24,6 @@ describe("health and error middleware", () => {
   it("rejects malformed JSON without leaking internals", async () => {
     const response = await request(app)
       .put("/api/profiles/10000000-0000-4000-8000-000000000001")
-      .set("X-Dev-User-Id", "10000000-0000-4000-8000-000000000001")
       .set("Content-Type", "application/json")
       .send("{not json")
       .expect(400);
