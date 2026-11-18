@@ -18,9 +18,18 @@
     "check": "npm run typecheck && npm run check:structure && npm run check:no-aws && npm run format:check",
     "db:config": "docker compose -f infrastructure/docker/docker-compose.yml config",
     "db:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
-    "db:down": "docker compose -f infrastructure/docker/docker-compose.yml down"
+    "db:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
+    "db:setup": "node database/postgres/setup.mjs",
+    "db:setup:fresh": "node database/postgres/setup.mjs --fresh",
+    "db:verify": "node database/postgres/verify.mjs",
+    "db:mongo:init": "mongosh --file database/mongodb/init/01_collections.js",
+    "db:mongo:seed": "mongosh --file database/mongodb/seed/01_seed.js",
+    "db:mongo:verify": "mongosh --file database/mongodb/verify.js",
+    "db:mysql:verify": "node database/mysql/verify.mjs"
   },
   "devDependencies": {
+    "mysql2": "^3.14.0",
+    "pg": "^8.13.0",
     "prettier": "^3.6.0",
     "typescript": "^5.9.0"
   }

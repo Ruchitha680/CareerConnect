@@ -1,0 +1,12 @@
+flowchart LR
+  USER[(identity.users<br/>PostgreSQL)] -->|userId - no FK| RESUME[resume_analyses<br/>MongoDB]
+  USER -->|userId - no FK| SESSION[interview_sessions<br/>MongoDB]
+  JOB[(jobs.jobs<br/>PostgreSQL)] -->|targetJobId - no FK| RESUME
+  JOB -->|targetJobId - no FK| SESSION
+  TECH[prep_contents<br/>MongoDB] -->|tech + level cache| SESSION
+
+  RESUME --- R1[unique: userId + fileName + createdAt]
+  RESUME --- R2[index: userId + createdAt desc]
+  SESSION --- S1[unique: userId + category + createdAt]
+  SESSION --- S2[index: category]
+  TECH --- T1[unique: cacheKey]

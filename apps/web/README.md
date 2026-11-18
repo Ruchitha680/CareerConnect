@@ -9,7 +9,7 @@ Professional SaaS-style web client for job seekers, recruiters and admins.
 - React + TypeScript + Vite
 - Tailwind CSS for styling
 - React Router for routing
-- Axios for REST calls
+- Native Fetch API for REST calls (small typed wrapper for tokens and errors)
 - Apollo Client for GraphQL dashboard/profile queries
 - Jest + React Testing Library for tests
 
@@ -24,7 +24,7 @@ src/
   app/          app shell, routing, providers
   components/   reusable UI (buttons, cards, tables, charts)
   features/     auth, jobs, tracker, resume, interview, recruiter, admin
-  lib/          axios instance, apollo client, helpers
+  lib/          fetch wrapper, apollo client, helpers
   styles/       Tailwind entry + design tokens
   types/        app-specific types (shared ones come from @careerconnect/shared-types)
 ```
