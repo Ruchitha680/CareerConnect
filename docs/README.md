@@ -13,10 +13,10 @@ Start with the architecture, then read the phase note for what was actually buil
 | [phase-01-foundation.md](phase-01-foundation.md)             | Phase 1 teaching notes, file tour, interview Q&A                     |
 | [phase-02-database.md](phase-02-database.md)                 | Phase 2 schema design, migrations, seed, verification, interview Q&A |
 | [phase-03-java-job-service.md](phase-03-java-job-service.md) | Phase 3 REST service, JPA mapping, search, tests, interview Q&A      |
+| [phase-04-node-api.md](phase-04-node-api.md)                 | Phase 4 Express service, profiles, logging, errors, interview Q&A    |
 
 Phase notes are added as each phase completes:
 
-- `phase-04-node-api.md`
 - ... through `phase-16-deployment.md`
 
 Each note follows the same structure: what we built, why, which technology, how it works,
