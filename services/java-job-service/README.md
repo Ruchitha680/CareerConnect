@@ -23,7 +23,7 @@ The `jobs` schema is created by `database/postgres/migrations/V3__jobs.sql`. Thi
 ```bash
 npm run db:setup
 cd services/java-job-service
-DB_URL='jdbc:postgresql://localhost:5433/careerconnect?currentSchema=jobs' \
+JAVA_DB_URL='jdbc:postgresql://localhost:5433/careerconnect?currentSchema=jobs' \
 DB_USER=careerconnect \
 DB_PASSWORD=careerconnect_dev \
 ./mvnw spring-boot:run
@@ -32,7 +32,7 @@ DB_PASSWORD=careerconnect_dev \
 For the native PostgreSQL server used during development:
 
 ```bash
-DB_URL='jdbc:postgresql://localhost:5432/careerconnect?currentSchema=jobs' \
+JAVA_DB_URL='jdbc:postgresql://localhost:5432/careerconnect?currentSchema=jobs' \
 DB_USER=ruchitha \
 DB_PASSWORD='' \
 ./mvnw spring-boot:run
