@@ -1,18 +1,23 @@
 import cors from "cors";
 import express, { type Express } from "express";
 import helmet from "helmet";
+import cookieParser from "cookie-parser";
 import type { Logger } from "pino";
 import type { Env } from "./config/env";
 import { errorHandler, notFound } from "./middleware/error-handler";
 import { createLogger, requestLogger } from "./middleware/logging";
 import { requestContext } from "./middleware/request-context";
+import type { AuthRepository } from "./repositories/auth-repository";
 import type { ProfileRepository } from "./repositories/profile-repository";
 import { apiRoutes } from "./routes";
+import type { TokenService } from "./security/token-service";
 
 export interface AppDependencies {
   env: Env;
   logger?: Logger;
   profileRepository: ProfileRepository;
+  authRepository: AuthRepository;
+  tokenService: TokenService;
 }
 
 export function createApp(dependencies: AppDependencies): Express {
@@ -29,14 +34,16 @@ export function createApp(dependencies: AppDependencies): Express {
   app.use(
     cors({
       origin: env.WEB_ORIGIN,
+      credentials: true,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-      allowedHeaders: ["Content-Type", "Authorization", "X-Dev-User-Id", "X-Dev-Roles"],
+      allowedHeaders: ["Content-Type", "Authorization"],
       exposedHeaders: ["X-Request-Id"],
     }),
   );
   app.use(express.json({ limit: "100kb" }));
+  app.use(cookieParser());
 
-  app.use(apiRoutes(env, dependencies.profileRepository));
+  app.use(apiRoutes(dependencies));
 
   app.use(notFound());
   app.use(errorHandler(logger));
