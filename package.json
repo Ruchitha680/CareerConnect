@@ -25,7 +25,9 @@
     "db:mongo:init": "mongosh --file database/mongodb/init/01_collections.js",
     "db:mongo:seed": "mongosh --file database/mongodb/seed/01_seed.js",
     "db:mongo:verify": "mongosh --file database/mongodb/verify.js",
-    "db:mysql:verify": "node database/mysql/verify.mjs"
+    "db:mysql:verify": "node database/mysql/verify.mjs",
+    "java:test": "cd services/java-job-service && ./mvnw -q test",
+    "java:run": "cd services/java-job-service && ./mvnw spring-boot:run"
   },
   "devDependencies": {
     "mysql2": "^3.14.0",
