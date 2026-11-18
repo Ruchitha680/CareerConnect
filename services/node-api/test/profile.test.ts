@@ -17,7 +17,7 @@ describe("profile routes", () => {
   it("returns the signed-in user's profile", async () => {
     const response = await request(makeTestApp())
       .get(`/api/profiles/${USER_ID}`)
-      .set(asUser(USER_ID))
+      .set(await asUser(USER_ID))
       .expect(200);
 
     expect(response.body.userId).toBe(USER_ID);
@@ -35,7 +35,7 @@ describe("profile routes", () => {
   it("denies another user's profile", async () => {
     const response = await request(makeTestApp())
       .get(`/api/profiles/${USER_ID}`)
-      .set(asUser(OTHER_USER_ID))
+      .set(await asUser(OTHER_USER_ID))
       .expect(403);
 
     expect(response.body.error.code).toBe("FORBIDDEN");
@@ -44,7 +44,7 @@ describe("profile routes", () => {
   it("lets an admin read another user's profile", async () => {
     const response = await request(makeTestApp())
       .get(`/api/profiles/${USER_ID}`)
-      .set(asUser(ADMIN_ID, "ADMIN"))
+      .set(await asUser(ADMIN_ID, ["ADMIN"]))
       .expect(200);
 
     expect(response.body.userId).toBe(USER_ID);
@@ -54,7 +54,7 @@ describe("profile routes", () => {
     const missingId = "20000000-0000-4000-8000-000000000009";
     const response = await request(makeTestApp())
       .get(`/api/profiles/${missingId}`)
-      .set(asUser(missingId))
+      .set(await asUser(missingId))
       .expect(404);
 
     expect(response.body.error.code).toBe("NOT_FOUND");
@@ -63,7 +63,7 @@ describe("profile routes", () => {
   it("validates the update body", async () => {
     const response = await request(makeTestApp())
       .put(`/api/profiles/${USER_ID}`)
-      .set(asUser(USER_ID))
+      .set(await asUser(USER_ID))
       .send({ ...validPatch, yearsExperience: -1, unknownField: "x" })
       .expect(400);
 
@@ -74,7 +74,7 @@ describe("profile routes", () => {
   it("rejects a minimum salary above the maximum", async () => {
     const response = await request(makeTestApp())
       .put(`/api/profiles/${USER_ID}`)
-      .set(asUser(USER_ID))
+      .set(await asUser(USER_ID))
       .send({ ...validPatch, desiredSalaryMin: 5000000 })
       .expect(400);
 
@@ -85,7 +85,7 @@ describe("profile routes", () => {
     const repository = new InMemoryProfileRepository([makeProfile(USER_ID)]);
     const response = await request(makeTestApp(repository))
       .put(`/api/profiles/${USER_ID}`)
-      .set(asUser(USER_ID))
+      .set(await asUser(USER_ID))
       .send(validPatch)
       .expect(200);
 
