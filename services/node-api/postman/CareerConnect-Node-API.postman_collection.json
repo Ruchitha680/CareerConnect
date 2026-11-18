@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "CareerConnect Node API - Phase 4",
+    "description": "Health and profile requests for the Express service. Set baseUrl to http://localhost:4000 and DEV_AUTH_ENABLED=true locally. The X-Dev-* headers are a temporary Phase 4 identity shim and are replaced by JWT in Phase 5.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "userId", "value": "10000000-0000-4000-8000-000000000001" },
+    { "key": "adminId", "value": "10000000-0000-4000-8000-000000000003" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Get own profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-Dev-User-Id", "value": "{{userId}}" },
+          { "key": "X-Dev-Roles", "value": "JOB_SEEKER" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/{{userId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "{{userId}}"]
+        }
+      }
+    },
+    {
+      "name": "Admin reads another profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-Dev-User-Id", "value": "{{adminId}}" },
+          { "key": "X-Dev-Roles", "value": "ADMIN" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/{{userId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "{{userId}}"]
+        }
+      }
+    },
+    {
+      "name": "Update own profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Dev-User-Id", "value": "{{userId}}" },
+          { "key": "X-Dev-Roles", "value": "JOB_SEEKER" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"headline\": \"Senior backend developer\",\n  \"summary\": \"Java, Spring Boot and Node\",\n  \"location\": \"Bengaluru\",\n  \"yearsExperience\": 6,\n  \"desiredSalaryMin\": 1000000,\n  \"desiredSalaryMax\": 1800000,\n  \"skills\": [\"Java\", \"Node\", \"SQL\"],\n  \"links\": { \"github\": \"https://github.com/example\" }\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/{{userId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "{{userId}}"]
+        }
+      }
+    },
+    {
+      "name": "Unauthenticated profile request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/{{userId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "{{userId}}"]
+        }
+      }
+    }
+  ]
+}
