@@ -17,23 +17,23 @@ per critical flow.
 
 ## 2. Coverage expectations by phase
 
-| Phase | Required before merge                                                                               |
-| ----- | --------------------------------------------------------------------------------------------------- |
-| 1     | `npm run check` and compose validation                                                              |
-| 2     | Migration up/down scripts execute; seed runs; constraint tests                                      |
-| 3     | Service unit tests with Mockito; repository tests with Testcontainers; validation and 404/409 paths |
-| 4     | Controller tests with Supertest: success, validation error, unauthorized, forbidden                 |
-| 5     | Login/refresh/reuse-detection tests; expired token tests; RBAC matrix per role                      |
-| 6     | Auth form and protected-route component tests                                                       |
-| 7     | Filter/pagination tests; apply and tracker CRUD tests, including ownership denial                   |
-| 8     | Resolver tests and GraphQL error shape tests                                                        |
-| 9     | Extraction, scoring determinism and answer-evaluation tests with fixtures                           |
-| 10    | Recruiter ownership and admin-only access tests                                                     |
-| 11-12 | Navigation and API integration tests for core flows                                                 |
-| 13    | Notification fan-out tests; analytics math tests                                                    |
-| 14    | Full suite green; security checklist reviewed; no flaky tests                                       |
-| 15    | CI runs every suite; images build from a clean checkout                                             |
-| 16    | Smoke tests against the deployed environment                                                        |
+| Phase | Required before merge                                                                                      |
+| ----- | ---------------------------------------------------------------------------------------------------------- |
+| 1     | `npm run check` and compose validation                                                                     |
+| 2     | Migration up/down scripts execute; seed runs; constraint tests                                             |
+| 3     | Service unit tests with Mockito; MockMvc controller tests; validation and 404/409 paths; live DB smoke run |
+| 4     | Controller tests with Supertest: success, validation error, unauthorized, forbidden                        |
+| 5     | Login/refresh/reuse-detection tests; expired token tests; RBAC matrix per role                             |
+| 6     | Auth form and protected-route component tests                                                              |
+| 7     | Filter/pagination tests; apply and tracker CRUD tests, including ownership denial                          |
+| 8     | Resolver tests and GraphQL error shape tests                                                               |
+| 9     | Extraction, scoring determinism and answer-evaluation tests with fixtures                                  |
+| 10    | Recruiter ownership and admin-only access tests                                                            |
+| 11-12 | Navigation and API integration tests for core flows                                                        |
+| 13    | Notification fan-out tests; analytics math tests                                                           |
+| 14    | Full suite green; security checklist reviewed; no flaky tests                                              |
+| 15    | CI runs every suite; images build from a clean checkout                                                    |
+| 16    | Smoke tests against the deployed environment                                                               |
 
 ## 3. Testing rules
 
