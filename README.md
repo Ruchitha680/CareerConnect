@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 3 (Java job service) complete. Phase 4 (Node API) is next.
+> **Status:** Phase 4 (Node API foundation) complete. Phase 5 (auth and RBAC) is next.
 
 ## What the platform will do
 
@@ -122,6 +122,8 @@ DATABASE_URL=postgresql://ruchitha@localhost:5432/careerconnect npm run db:setup
 DATABASE_URL=postgresql://ruchitha@localhost:5432/careerconnect npm run db:verify
 npm run db:mongo:init && npm run db:mongo:seed && npm run db:mongo:verify
 npm run java:test           # Spring Boot unit + MockMvc tests
+npm run node:typecheck      # Express service types
+npm run node:test           # Express Jest + Supertest tests
 ```
 
 Ports: web `5173`, Node API `4000`, Java `8081`, Python `8000`, Postgres `5433`,
@@ -140,6 +142,7 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 | [docs/phase-01-foundation.md](docs/phase-01-foundation.md)             | Phase 1 teaching notes and interview Q&A                      |
 | [docs/phase-02-database.md](docs/phase-02-database.md)                 | Phase 2 schema design, migrations and interview Q&A           |
 | [docs/phase-03-java-job-service.md](docs/phase-03-java-job-service.md) | Phase 3 REST service, JPA mapping and interview Q&A           |
+| [docs/phase-04-node-api.md](docs/phase-04-node-api.md)                 | Phase 4 Express service, profiles, errors, logging, Q&A       |
 
 ## Working rules
 
