@@ -2,28 +2,42 @@
 
 Owns platform services and acts as the **identity provider** for the whole system.
 
-**Phase:** 4 (service skeleton), 5 (auth/RBAC), 7 (tracker), 8 (GraphQL), 13 (notifications)
+**Phase:** 4 (Express foundation, profiles, errors, logging), 5 (auth/RBAC), 7 (tracker),
+8 (GraphQL), 13 (notifications)
+
+## Phase 4 is implemented
+
+- Port `4000`; `GET /health`, `GET /api/profiles/:id`, `PUT /api/profiles/:id`.
+- Config validation in `src/config/env.ts`; app factory in `src/app.ts`; listener in `src/server.ts`.
+- Zod validation, Pino request logs with `X-Request-Id`, Helmet, CORS and one global error handler.
+- `ProfileService` enforces owner-or-admin access; `PgProfileRepository` uses parameterized SQL
+  against `identity.users` + `identity.profiles`.
+- Local development identity via `X-Dev-User-Id` / `X-Dev-Roles` only when
+  `NODE_ENV !== production` and `DEV_AUTH_ENABLED=true`. Phase 5 replaces this with JWT.
 
 ## Responsibilities
 
-| Area                | Details                                                     |
-| ------------------- | ----------------------------------------------------------- |
-| Identity            | register, login, logout, email verification, password reset |
-| Tokens              | RS256 access JWT, rotating refresh tokens, JWKS endpoint    |
-| Profiles            | job seeker, recruiter and admin profile data                |
-| Application tracker | notes, status history and saved-job links                   |
-| Notifications       | in-app + email (local Mailpit) + FCM when configured        |
-| GraphQL BFF         | dashboard/profile aggregation, calls Java REST internally   |
-| Learning module     | small MySQL-backed module that teaches SQL joins/indexing   |
+| Area                | Details                                                               |
+| ------------------- | --------------------------------------------------------------------- |
+| Identity            | register, login, logout, email verification, password reset (Phase 5) |
+| Tokens              | RS256 access JWT, rotating refresh tokens, JWKS endpoint (Phase 5)    |
+| Profiles            | job seeker, recruiter and admin profile data (Phase 4)                |
+| Application tracker | notes, status history and saved-job links (Phase 7)                   |
+| Notifications       | in-app + email (local Mailpit) + FCM when configured (Phase 13)       |
+| GraphQL BFF         | dashboard/profile aggregation, calls Java REST internally (Phase 8)   |
+| Learning module     | small MySQL-backed module that teaches SQL joins/indexing             |
 
-## Port and routes
+## Run and test
 
-`4000`
+```bash
+npm install                 # from the repository root (npm workspace)
+npm run node:typecheck
+npm run node:test
+DEV_AUTH_ENABLED=true npm run node:run
+curl http://localhost:4000/health
+```
 
-- `POST /api/auth/*` - REST
-- `/api/profile`, `/api/applications`, `/api/notifications` - REST
-- `POST /graphql`, `GET /graphql` - Apollo Server
-- `GET /.well-known/jwks.json` - public keys for Java and Python
+Postman collection: `postman/CareerConnect-Node-API.postman_collection.json`.
 
 ## Module layout
 
@@ -35,12 +49,15 @@ src/
   services/      business logic
   repositories/  database access
   models/        table/collection types
-  middleware/    auth, RBAC, errors, rate limiting, request logging
+  middleware/    identity, RBAC, errors, request logging
   validators/    Zod schemas
   types/         local TypeScript types
-  graphql/       schema, resolvers and data sources
+  utils/         async handler helper
   app.ts         Express app wiring (importable by tests)
   server.ts      process entry point
+test/
+  support/       fake repository and app builder
+  *.test.ts      Jest + Supertest route and middleware tests
 ```
 
 Why this split: controllers stay thin, business rules are testable without HTTP,
