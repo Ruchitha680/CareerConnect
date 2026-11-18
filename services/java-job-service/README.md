@@ -1,51 +1,99 @@
 # Java Job Service (Spring Boot)
 
-The relational heart of CareerConnect: jobs, recruiters, applications and interviews.
+The relational job domain for CareerConnect: companies, recruiters, jobs, applications,
+notes, interviews and saved jobs.
 
-**Phase:** 3 (CRUD + search), 5 (resource-server security), 14 (full tests)
+**Phase:** 3 complete (CRUD, search, validation and tests). Resource-server JWT/RBAC arrives in Phase 5.
 
 ## Stack
 
-Java 17, Spring Boot 3, Spring MVC, Spring Data JPA, Hibernate, Spring Security,
-PostgreSQL, Flyway, Maven (wrapper), springdoc-openapi, JUnit 5, Mockito, Testcontainers.
+Java 17, Spring Boot 3.3, Spring MVC, Spring Data JPA, Hibernate, PostgreSQL,
+Spring Security (temporary local CORS/stateless setup), springdoc-openapi, Maven wrapper,
+JUnit 5, Mockito and MockMvc.
+
+The `jobs` schema is created by `database/postgres/migrations/V3__jobs.sql`. This service runs
+`ddl-auto: validate`; it does not create or migrate tables itself.
 
 ## Port
 
-`8081` — Swagger UI at `/swagger-ui.html`
+`8081` — Swagger UI at `/swagger-ui.html`, OpenAPI JSON at `/v3/api-docs`.
+
+## Local run
+
+```bash
+npm run db:setup
+cd services/java-job-service
+DB_URL='jdbc:postgresql://localhost:5433/careerconnect?currentSchema=jobs' \
+DB_USER=careerconnect \
+DB_PASSWORD=careerconnect_dev \
+./mvnw spring-boot:run
+```
+
+For the native PostgreSQL server used during development:
+
+```bash
+DB_URL='jdbc:postgresql://localhost:5432/careerconnect?currentSchema=jobs' \
+DB_USER=ruchitha \
+DB_PASSWORD='' \
+./mvnw spring-boot:run
+```
+
+## Tests
+
+```bash
+npm run java:test
+```
 
 ## Package layout
 
 ```
 com.careerconnect.jobs
-  config/        security, CORS, OpenAPI, Jackson
-  security/      JWT converter, role checks
+  config/        CORS, stateless security, OpenAPI
   controller/    REST endpoints (thin)
   dto/           request/response records with validation
   mapper/        entity <-> DTO mapping
   service/       business logic (interfaces + implementations)
-  repository/    Spring Data JPA interfaces + Specifications for filtering
-  entity/        JPA entities (Hibernate)
-  exception/     custom exceptions + @RestControllerAdvice
+  repository/    Spring Data JPA repositories and search Specification
+  entity/        JPA entities matching the jobs schema
+  exception/     custom exceptions and @RestControllerAdvice
 ```
 
-## API surface (planned)
+## API surface
 
-- `GET /api/jobs` with search, filters, sorting and pagination
-- `GET /api/jobs/{id}`
-- `POST|PUT|DELETE /api/jobs/{id}` (recruiter/admin)
-- `POST /api/jobs/{id}/apply`, `GET /api/applications/me`
-- `PATCH /api/applications/{id}/status` (recruiter/admin)
-- `POST /api/applications/{id}/notes`
-- `POST /api/interviews`, `GET /api/interviews/me`
-- `POST /api/jobs/{id}/save`, `DELETE /api/jobs/{id}/save`
+| Method            | Path                                | Purpose                                     |
+| ----------------- | ----------------------------------- | ------------------------------------------- |
+| `GET`             | `/api/jobs`                         | Search with filters, sorting and pagination |
+| `GET`             | `/api/jobs/{id}`                    | Job details                                 |
+| `POST`            | `/api/jobs`                         | Create job                                  |
+| `PUT`             | `/api/jobs/{id}`                    | Update job                                  |
+| `DELETE`          | `/api/jobs/{id}`                    | Delete job                                  |
+| `POST` / `DELETE` | `/api/jobs/{id}/save?userId=...`    | Save/unsave job                             |
+| `POST`            | `/api/applications`                 | Apply to a published job                    |
+| `GET`             | `/api/applications/me?seekerId=...` | My applications                             |
+| `PATCH`           | `/api/applications/{id}/status`     | Update application status                   |
+| `POST` / `GET`    | `/api/applications/{id}/notes`      | Add/read notes                              |
+| `POST`            | `/api/interviews`                   | Schedule interview                          |
+| `GET`             | `/api/interviews/me?seekerId=...`   | My interviews                               |
+| `PATCH`           | `/api/interviews/{id}/status`       | Update interview status                     |
+| `POST` / `GET`    | `/api/companies`                    | Create/list companies                       |
+| `POST` / `GET`    | `/api/recruiters`                   | Create/list recruiters                      |
 
-## Security model
+Search accepts `query`, `location`, `workMode`, `employmentType`, `experienceLevel`,
+`minSalary`, `maxSalary` and repeated `skills` parameters. Default page size is 20 and
+default sort is `postedAt,desc`. Only `PUBLISHED` jobs are returned.
 
-Stateless OAuth2 resource server: validates RS256 JWTs issued by the Node API against
-its JWKS endpoint. Roles come from the `roles` claim and are enforced with
-`@PreAuthorize`. Service-to-service calls use short-lived `internal:*` tokens.
+## Error shape
+
+Validation errors return `400`, missing records `404`, duplicates `409` and unexpected errors
+`500` with a JSON body: `timestamp`, `status`, `error`, `message`, `path`.
+
+## Security status
+
+Phase 3 endpoints are open locally with CORS configured for the web app. Phase 5 replaces this
+with an OAuth2 resource server that validates the Node API's RS256 JWTs against its JWKS
+endpoint and enforces roles with `@PreAuthorize`.
 
 ## Teaching focus
 
-OOP (interfaces, inheritance, abstraction), dependency injection, annotations,
-collections, streams, exception handling, JPA relationships and query methods.
+Plain Java records, interfaces, dependency injection, JPA relationships, criteria queries,
+DTO mapping, Bean Validation, global exception handling, JUnit 5, Mockito and MockMvc.
