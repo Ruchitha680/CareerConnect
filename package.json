@@ -4,7 +4,8 @@
   "private": true,
   "description": "CareerConnect - smart job search and career management platform (monorepo)",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "services/node-api"
   ],
   "engines": {
     "node": ">=20 <27"
@@ -27,7 +28,11 @@
     "db:mongo:verify": "mongosh --file database/mongodb/verify.js",
     "db:mysql:verify": "node database/mysql/verify.mjs",
     "java:test": "cd services/java-job-service && ./mvnw -q test",
-    "java:run": "cd services/java-job-service && ./mvnw spring-boot:run"
+    "java:run": "cd services/java-job-service && ./mvnw spring-boot:run",
+    "node:build": "npm run build --workspace @careerconnect/node-api",
+    "node:typecheck": "npm run typecheck --workspace @careerconnect/node-api",
+    "node:test": "npm run test --workspace @careerconnect/node-api",
+    "node:run": "npm run build --workspace @careerconnect/node-api && npm run start --workspace @careerconnect/node-api"
   },
   "devDependencies": {
     "mysql2": "^3.14.0",
