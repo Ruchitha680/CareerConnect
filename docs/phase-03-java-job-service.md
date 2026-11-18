@@ -85,7 +85,7 @@ Result: 22 tests, 0 failures, 0 errors.
 Live check against the seeded database:
 
 ```bash
-DB_URL='jdbc:postgresql://localhost:5432/careerconnect?currentSchema=jobs' \
+JAVA_DB_URL='jdbc:postgresql://localhost:5432/careerconnect?currentSchema=jobs' \
 DB_USER=ruchitha \
 DB_PASSWORD='' \
 ./mvnw spring-boot:run
