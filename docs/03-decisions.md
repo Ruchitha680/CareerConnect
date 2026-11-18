@@ -83,14 +83,16 @@ aggregate reads without turning every operation into GraphQL.
 
 **Trade-off:** First build downloads Maven once.
 
-## D10 - Testcontainers for Java integration tests
+## D10 - Java tests now, Testcontainers in Phase 14
 
-**Decision:** Repository and security integration tests run against a real PostgreSQL container;
-unit tests use Mockito.
+**Decision:** Phase 3 uses JUnit 5, Mockito and MockMvc, plus a manual smoke run against real
+PostgreSQL. Testcontainers is planned for the Phase 14 hardening pass.
 
-**Why:** H2 hides dialect and constraint issues that appear in production.
+**Why:** Per-phase tests stay fast and need no Docker daemon; the live smoke run still proves
+the schema mapping works against the real database.
 
-**Trade-off:** Requires a running Docker daemon for those tests.
+**Trade-off:** Repository query derivation is not covered by an automated database test until
+Phase 14.
 
 ## D11 - Strict TypeScript and a shared types package
 
@@ -109,3 +111,13 @@ unit tests use Mockito.
 without vendor lock-in.
 
 **Trade-off:** Cold starts on free tiers; documented in Phase 16.
+
+## D13 - Hibernate validates, migrations own the schema
+
+**Decision:** The Java service uses `spring.jpa.hibernate.ddl-auto=validate`; SQL migrations in
+`database/postgres/migrations` own table creation.
+
+**Why:** One owner for schema changes. Startup fails loudly if entities drift from the real
+schema instead of silently creating tables.
+
+**Trade-off:** Changing a field requires editing both the entity and a migration in the same phase.

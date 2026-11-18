@@ -56,7 +56,8 @@ flowchart LR
 Why three services instead of one process: the brief asks to demonstrate Java/Spring,
 Node/TypeScript and Python/ML meaningfully. Splitting by the strengths of each stack keeps
 the code honest - the AI logic is not written in Java just to fit a monolith, and the job
-domain gets real JPA relationships and Spring Security enforcement.
+domain gets real JPA relationships. Spring Security starts with a permissive local CORS setup
+in Phase 3 and becomes real JWT/RBAC enforcement in Phase 5.
 
 ## 4. Data ownership
 

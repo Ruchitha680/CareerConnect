@@ -7,7 +7,7 @@ current one is verified. Branch names are used when branch-based work is request
 | --- | --------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- |
 | 1   | Foundation                  | `phase/01-foundation`              | Architecture, monorepo layout, tooling, checks, compose skeleton, CI skeleton, docs                                                             | `v0.1.0`  | Done    |
 | 2   | Database design             | `phase/02-database`                | Postgres/Mongo/MySQL schemas, migrations, seed data, ER diagrams, indexes                                                                       | `v0.2.0`  | Done    |
-| 3   | Java job service            | `phase/03-java-job-service`        | Spring Boot jobs CRUD, search/filters, pagination, validation, exceptions, Swagger, JUnit/Mockito                                               | `v0.3.0`  | Planned |
+| 3   | Java job service            | `phase/03-java-job-service`        | Spring Boot jobs CRUD, search/filters, pagination, validation, exceptions, Swagger, JUnit/Mockito                                               | `v0.3.0`  | Done    |
 | 4   | Node API                    | `phase/04-node-api`                | Express modular service, profiles, custom errors, logging, Postman collection                                                                   | `v0.4.0`  | Planned |
 | 5   | Auth and RBAC               | `phase/05-auth-rbac`               | Register/login/logout, email verification, reset, refresh rotation, RS256/JWKS, Google login (optional), Java resource server, protected routes | `v0.5.0`  | Planned |
 | 6   | Web foundation              | `phase/06-web-foundation`          | React app shell, Tailwind design system, routing, theme (dark/light), auth pages, loading/error/empty states                                    | `v0.6.0`  | Planned |
@@ -39,6 +39,15 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] MySQL learning schema and seed data written with a verification script.
 - [x] ER diagrams created for all three databases.
 - [x] Real assertions run against PostgreSQL and MongoDB; constraint rules rejected bad data.
+
+## Phase 3 exit criteria (met)
+
+- [x] Spring Boot service starts against the real `jobs` schema with `ddl-auto=validate`.
+- [x] Companies, recruiters, jobs, applications, notes, interviews and saved jobs have REST endpoints.
+- [x] Job search supports query, location, enums, salary range, skills, sorting and pagination.
+- [x] Bean Validation and a global exception handler return clear 400/404/409 responses.
+- [x] Swagger UI exposes the API at `/swagger-ui.html`.
+- [x] Mockito and MockMvc tests pass; live search against seeded PostgreSQL returns real data.
 
 ## Sequencing notes
 
