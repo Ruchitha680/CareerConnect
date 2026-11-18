@@ -8,7 +8,7 @@ current one is verified. Branch names are used when branch-based work is request
 | 1   | Foundation                  | `phase/01-foundation`              | Architecture, monorepo layout, tooling, checks, compose skeleton, CI skeleton, docs                                                             | `v0.1.0`  | Done    |
 | 2   | Database design             | `phase/02-database`                | Postgres/Mongo/MySQL schemas, migrations, seed data, ER diagrams, indexes                                                                       | `v0.2.0`  | Done    |
 | 3   | Java job service            | `phase/03-java-job-service`        | Spring Boot jobs CRUD, search/filters, pagination, validation, exceptions, Swagger, JUnit/Mockito                                               | `v0.3.0`  | Done    |
-| 4   | Node API                    | `phase/04-node-api`                | Express modular service, profiles, custom errors, logging, Postman collection                                                                   | `v0.4.0`  | Planned |
+| 4   | Node API                    | `phase/04-node-api`                | Express modular service, profiles, custom errors, logging, Postman collection                                                                   | `v0.4.0`  | Done    |
 | 5   | Auth and RBAC               | `phase/05-auth-rbac`               | Register/login/logout, email verification, reset, refresh rotation, RS256/JWKS, Google login (optional), Java resource server, protected routes | `v0.5.0`  | Planned |
 | 6   | Web foundation              | `phase/06-web-foundation`          | React app shell, Tailwind design system, routing, theme (dark/light), auth pages, loading/error/empty states                                    | `v0.6.0`  | Planned |
 | 7   | Jobs and tracker            | `phase/07-jobs-tracker`            | Job search UI, details, save, apply, tracker CRUD, notes, interview dates, saved jobs                                                           | `v0.7.0`  | Planned |
@@ -48,6 +48,15 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] Bean Validation and a global exception handler return clear 400/404/409 responses.
 - [x] Swagger UI exposes the API at `/swagger-ui.html`.
 - [x] Mockito and MockMvc tests pass; live search against seeded PostgreSQL returns real data.
+
+## Phase 4 exit criteria (met)
+
+- [x] Express + TypeScript workspace starts on port 4000 with validated configuration.
+- [x] Health, get-profile and update-profile routes run against the real `identity` schema.
+- [x] Zod validates request bodies; Zod, app and database errors share one JSON shape.
+- [x] Pino logs every request with a correlation id and no personal data.
+- [x] Owner-or-admin rule and the temporary local identity are covered by Supertest tests.
+- [x] Postman collection and CI node-tests job are in place; 17 tests pass.
 
 ## Sequencing notes
 
