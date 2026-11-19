@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 5 (auth and RBAC) complete. Phase 6 (application tracker) is next.
+> **Status:** Phase 6 (web foundation) complete. Phase 7 (jobs and tracker UI) is next.
 
 ## What the platform will do
 
@@ -124,6 +124,9 @@ npm run db:mongo:init && npm run db:mongo:seed && npm run db:mongo:verify
 npm run java:test           # Spring Boot unit + MockMvc tests
 npm run node:typecheck      # Express service types
 npm run node:test           # Express Jest + Supertest tests
+npm run web:typecheck       # React TypeScript types
+npm run web:test            # React Testing Library tests
+npm run web:build           # Production bundle in apps/web/dist
 ```
 
 Ports: web `5173`, Node API `4000`, Java `8081`, Python `8000`, Postgres `5433`,
@@ -144,6 +147,7 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 | [docs/phase-03-java-job-service.md](docs/phase-03-java-job-service.md) | Phase 3 REST service, JPA mapping and interview Q&A           |
 | [docs/phase-04-node-api.md](docs/phase-04-node-api.md)                 | Phase 4 Express service, profiles, errors, logging, Q&A       |
 | [docs/phase-05-auth-rbac.md](docs/phase-05-auth-rbac.md)               | Phase 5 auth, JWT/JWKS, refresh rotation and RBAC             |
+| [docs/phase-06-web-foundation.md](docs/phase-06-web-foundation.md)     | Phase 6 React shell, theme, routing, auth pages and states    |
 
 ## Working rules
 

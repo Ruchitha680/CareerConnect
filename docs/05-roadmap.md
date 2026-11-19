@@ -9,8 +9,8 @@ current one is verified. Branch names are used when branch-based work is request
 | 2   | Database design             | `phase/02-database`                | Postgres/Mongo/MySQL schemas, migrations, seed data, ER diagrams, indexes                                                                       | `v0.2.0`  | Done    |
 | 3   | Java job service            | `phase/03-java-job-service`        | Spring Boot jobs CRUD, search/filters, pagination, validation, exceptions, Swagger, JUnit/Mockito                                               | `v0.3.0`  | Done    |
 | 4   | Node API                    | `phase/04-node-api`                | Express modular service, profiles, custom errors, logging, Postman collection                                                                   | `v0.4.0`  | Done    |
-| 5   | Auth and RBAC               | `phase/05-auth-rbac`               | Register/login/logout, email verification, reset, refresh rotation, RS256/JWKS, Google login (optional), Java resource server, protected routes | `v0.5.0`  | Planned |
-| 6   | Web foundation              | `phase/06-web-foundation`          | React app shell, Tailwind design system, routing, theme (dark/light), auth pages, loading/error/empty states                                    | `v0.6.0`  | Planned |
+| 5   | Auth and RBAC               | `phase/05-auth-rbac`               | Register/login/logout, email verification, reset, refresh rotation, RS256/JWKS, Google login (optional), Java resource server, protected routes | `v0.5.0`  | Done    |
+| 6   | Web foundation              | `phase/06-web-foundation`          | React app shell, Tailwind design system, routing, theme (dark/light), auth pages, loading/error/empty states                                    | `v0.6.0`  | Done    |
 | 7   | Jobs and tracker            | `phase/07-jobs-tracker`            | Job search UI, details, save, apply, tracker CRUD, notes, interview dates, saved jobs                                                           | `v0.7.0`  | Planned |
 | 8   | GraphQL and Apollo          | `phase/08-graphql-apollo`          | Schema, queries, mutations, resolvers, validation, error format, Apollo Client dashboard                                                        | `v0.8.0`  | Planned |
 | 9   | Resume and AI               | `phase/09-resume-ai`               | PDF upload/view, extraction, skills, scoring, suggestions, question generation, answer evaluation, history                                      | `v0.9.0`  | Planned |
@@ -66,6 +66,16 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] JWT middleware replaces the Phase 4 dev headers; RBAC roles are `JOB_SEEKER`, `RECRUITER`, `ADMIN`.
 - [x] Java validates issuer, audience, signature and roles from Node's JWKS before allowing writes.
 - [x] Node and Java auth/security tests pass; no fake Google login path exists.
+
+## Phase 6 exit criteria (met)
+
+- [x] Vite + React + TypeScript web workspace builds and is wired into root scripts and CI.
+- [x] Tailwind design system with reusable button, card, field, alert, spinner and state components.
+- [x] Client routing with public pages, one protected route and a not-found page.
+- [x] Dark/light theme toggle persisted in local storage.
+- [x] Register, verify, login, forgot/reset password and logout call the real Node API.
+- [x] Session restoration via refresh cookie, with access token kept only in memory.
+- [x] Auth form, protected-route, API, theme and UI-state tests pass (13 tests).
 
 ## Sequencing notes
 
