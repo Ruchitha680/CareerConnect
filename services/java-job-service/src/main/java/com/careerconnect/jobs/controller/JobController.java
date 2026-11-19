@@ -11,6 +11,7 @@ import com.careerconnect.jobs.service.JobService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import org.springframework.data.domain.Pageable;
@@ -61,6 +62,11 @@ public class JobController {
             maxSalary,
             skills),
         pageable);
+  }
+
+  @GetMapping("/saved")
+  public List<JobResponse> saved(@RequestParam @NotNull UUID userId) {
+    return jobService.listSavedJobs(userId);
   }
 
   @GetMapping("/{id}")
