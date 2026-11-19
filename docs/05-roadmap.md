@@ -12,7 +12,7 @@ current one is verified. Branch names are used when branch-based work is request
 | 5   | Auth and RBAC               | `phase/05-auth-rbac`               | Register/login/logout, email verification, reset, refresh rotation, RS256/JWKS, Google login (optional), Java resource server, protected routes | `v0.5.0`  | Done    |
 | 6   | Web foundation              | `phase/06-web-foundation`          | React app shell, Tailwind design system, routing, theme (dark/light), auth pages, loading/error/empty states                                    | `v0.6.0`  | Done    |
 | 7   | Jobs and tracker            | `phase/07-jobs-tracker`            | Job search UI, details, save, apply, tracker CRUD, notes, interview dates, saved jobs                                                           | `v0.7.0`  | Done    |
-| 8   | GraphQL and Apollo          | `phase/08-graphql-apollo`          | Schema, queries, mutations, resolvers, validation, error format, Apollo Client dashboard                                                        | `v0.8.0`  | Planned |
+| 8   | GraphQL and Apollo          | `phase/08-graphql-apollo`          | Schema, queries, mutations, resolvers, validation, error format, Apollo Client dashboard                                                        | `v0.8.0`  | Done    |
 | 9   | Resume and AI               | `phase/09-resume-ai`               | PDF upload/view, extraction, skills, scoring, suggestions, question generation, answer evaluation, history                                      | `v0.9.0`  | Planned |
 | 10  | Recruiter and admin         | `phase/10-recruiter-admin`         | Recruiter dashboard, postings, applicants, resume access, status updates, interviews; admin moderation and analytics                            | `v0.10.0` | Planned |
 | 11  | React Native app            | `phase/11-mobile-rn`               | Expo app: auth, jobs, apply, tracker, resume, interview prep, notifications, profile                                                            | `v0.11.0` | Planned |
@@ -86,6 +86,15 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] Interview dates, mode, link and status are visible; recruiters/admin can schedule and update.
 - [x] RBAC lets seekers save jobs and read interviews without opening job writes.
 - [x] Route, layout, dashboard, Java API contract and component tests pass (31 web tests).
+
+## Phase 8 exit criteria (met)
+
+- [x] Authenticated `GET /graphql` and `POST /graphql` run behind the existing JWT middleware.
+- [x] Schema, enums, inputs, queries and mutations cover dashboard/profile aggregation and tracker writes.
+- [x] Resolvers call Java REST through a typed Node BFF client with the forwarded bearer token.
+- [x] Zod validation and AppError mapping produce stable GraphQL `extensions.code` values.
+- [x] Apollo Client adds the in-memory token, queries the dashboard and refetches after save mutations.
+- [x] Resolver, client and dashboard tests pass (38 Node tests, 33 web tests).
 
 ## Sequencing notes
 
