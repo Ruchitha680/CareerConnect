@@ -123,12 +123,12 @@ sequenceDiagram
 | Clients → Node (auth, profile, tracker, AI)     | REST `/api/*`                 | Simple request/response, clear status codes, easy file upload         |
 | Clients → Java (jobs, applications, interviews) | REST `/api/*`                 | Pagination, filtering, OpenAPI contract, validation errors            |
 | Clients → Node dashboard/profile summary        | GraphQL `/graphql`            | One round trip for several resources; typed React hooks               |
-| Node → Java (BFF aggregation)                   | REST + internal service token | Java exposes one documented contract; GraphQL does not leak into Java |
+| Node → Java (BFF aggregation)                   | REST + forwarded bearer token | Java exposes one documented contract; GraphQL does not leak into Java |
 | Node → Python (AI)                              | REST, user token forwarded    | Python validates the same JWT; no duplicate auth system               |
 
-GraphQL is deliberately **not** used for writes, file uploads or job search. Those are
-better served by REST: predictable caching, HTTP semantics, streaming uploads and a
-generated OpenAPI document.
+GraphQL is used for dashboard/profile aggregation and a small set of tracker mutations such as
+save, unsave, status changes, notes and interviews. File uploads and job search stay on REST:
+predictable caching, HTTP semantics, streaming uploads and a generated OpenAPI document.
 
 ## 7. Ports
 
