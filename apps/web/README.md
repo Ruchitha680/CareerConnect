@@ -2,8 +2,8 @@
 
 Professional SaaS-style web client for job seekers, recruiters and admins.
 
-**Phase:** 6 implemented (app shell, theme, routing, auth pages, states). Later: 7
-(jobs/tracker), 8 (GraphQL), 10 (dashboards), 13 (analytics).
+**Phase:** 7 implemented (jobs, save/apply, tracker, notes, interviews). Later: 8 (GraphQL),
+10 (recruiter/admin), 13 (analytics).
 
 ## Stack
 
@@ -24,8 +24,9 @@ npm run web:test
 npm run web:build      # typecheck + production bundle in apps/web/dist
 ```
 
-`VITE_API_URL` in `.env` selects the Node API base URL; it defaults to
-`http://localhost:4000`. Only `VITE_*` values are exposed to the browser.
+`VITE_API_URL` selects the Node API base URL and defaults to `http://localhost:4000`.
+`VITE_JAVA_URL` selects the Java job service and defaults to `http://localhost:8081`.
+Only `VITE_*` values are exposed to the browser.
 
 ## Layout
 
@@ -40,7 +41,7 @@ src/
 test/           Jest + Testing Library tests
 ```
 
-## Routes implemented in Phase 6
+## Routes implemented
 
 | Route              | Access        | Purpose                                  |
 | ------------------ | ------------- | ---------------------------------------- |
@@ -50,13 +51,19 @@ test/           Jest + Testing Library tests
 | `/verify-email`    | public        | Consume a verification token             |
 | `/forgot-password` | public        | Request a single-use reset token         |
 | `/reset-password`  | public        | Set a new password                       |
-| `/dashboard`       | authenticated | First protected screen with empty states |
+| `/dashboard`       | authenticated | Action links to the implemented features |
+| `/jobs`            | authenticated | Search and filter jobs with pagination   |
+| `/jobs/:id`        | authenticated | Details, save and apply                  |
+| `/saved`           | authenticated | Saved jobs from the Java service         |
+| `/tracker`         | authenticated | Applications and interview dates         |
+| `/tracker/:id`     | authenticated | Status updates and notes                 |
 | `*`                | public        | Not-found empty state                    |
 
-Login, register, email verification, password reset, refresh and logout call the real Node
-API on port `4000`. Start the API before using the forms; there is no mock backend.
+Auth pages call the real Node API on port `4000`. Job, saved-job, application, note and interview
+screens call the Java service on port `8081` with the access token from the Node API. Start both
+services and the databases before using the app; there is no mock backend.
 
 ## Planned routes
 
-Job search, job details, saved jobs, tracker, resume, AI interview, interviews, recruiter
-dashboard, create job, applicants, admin dashboard, profile/settings.
+GraphQL dashboard, resume, AI interview preparation, recruiter dashboard, create job,
+applicants, admin dashboard, profile/settings.
