@@ -14,6 +14,7 @@ const envSchema = z.object({
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace"]).default("info"),
   JWT_ISSUER: z.string().min(1).default("careerconnect-node-api"),
   JWT_AUDIENCE: z.string().min(1).default("careerconnect-clients"),
+  JAVA_SERVICE_URL: z.string().url().default("http://localhost:8081"),
   JWT_ACCESS_TTL: z
     .string()
     .regex(/^\d+[smhd]$/)
