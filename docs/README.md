@@ -16,6 +16,7 @@ Start with the architecture, then read the phase note for what was actually buil
 | [phase-04-node-api.md](phase-04-node-api.md)                 | Phase 4 Express service, profiles, logging, errors, interview Q&A    |
 | [phase-05-auth-rbac.md](phase-05-auth-rbac.md)               | Phase 5 JWT/JWKS, refresh rotation, RBAC, key files                  |
 | [phase-06-web-foundation.md](phase-06-web-foundation.md)     | Phase 6 React shell, theme, auth pages, states, file tour            |
+| [phase-07-jobs-tracker.md](phase-07-jobs-tracker.md)         | Phase 7 job search, saved jobs, apply, tracker, notes, interviews    |
 
 Phase notes are added as each phase completes:
 
