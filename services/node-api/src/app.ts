@@ -11,6 +11,7 @@ import type { AuthRepository } from "./repositories/auth-repository";
 import type { ProfileRepository } from "./repositories/profile-repository";
 import { apiRoutes } from "./routes";
 import type { TokenService } from "./security/token-service";
+import { JavaService } from "./services/java-service";
 
 export interface AppDependencies {
   env: Env;
@@ -18,6 +19,7 @@ export interface AppDependencies {
   profileRepository: ProfileRepository;
   authRepository: AuthRepository;
   tokenService: TokenService;
+  javaService?: JavaService;
 }
 
 export function createApp(dependencies: AppDependencies): Express {
@@ -43,7 +45,12 @@ export function createApp(dependencies: AppDependencies): Express {
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
 
-  app.use(apiRoutes(dependencies));
+  app.use(
+    apiRoutes({
+      ...dependencies,
+      javaService: dependencies.javaService ?? new JavaService(env.JAVA_SERVICE_URL),
+    }),
+  );
 
   app.use(notFound());
   app.use(errorHandler(logger));
