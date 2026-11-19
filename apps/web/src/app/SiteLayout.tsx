@@ -26,12 +26,32 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               Home
             </NavLink>
             {status === "authenticated" ? (
-              <NavLink
-                to="/dashboard"
-                className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                Dashboard
-              </NavLink>
+              <>
+                <NavLink
+                  to="/dashboard"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Dashboard
+                </NavLink>
+                <NavLink
+                  to="/jobs"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Jobs
+                </NavLink>
+                <NavLink
+                  to="/saved"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Saved
+                </NavLink>
+                <NavLink
+                  to="/tracker"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Tracker
+                </NavLink>
+              </>
             ) : null}
             {status === "anonymous" ? (
               <>
@@ -62,7 +82,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </header>
       <main className="mx-auto max-w-6xl px-4 py-10">{children}</main>
       <footer className="border-t border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        CareerConnect · Web foundation
+        CareerConnect · Web app
       </footer>
     </div>
   );
