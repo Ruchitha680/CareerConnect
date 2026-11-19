@@ -8,6 +8,7 @@ import type { AuthRepository } from "../../src/repositories/auth-repository";
 import type { ProfileRepository } from "../../src/repositories/profile-repository";
 import { GeneratedKeyProvider } from "../../src/security/keys";
 import { TokenService } from "../../src/security/token-service";
+import { JavaService } from "../../src/services/java-service";
 import { InMemoryProfileRepository, makeProfile } from "./in-memory-profile-repository";
 import { InMemoryAuthRepository } from "./in-memory-auth-repository";
 
@@ -47,6 +48,7 @@ export function seedUsers(): AuthUser[] {
 export function makeTestApp(
   profileRepository: ProfileRepository = new InMemoryProfileRepository([makeProfile(USER_ID)]),
   authRepository: AuthRepository = new InMemoryAuthRepository(seedUsers()),
+  javaService: JavaService = new JavaService(testEnv.JAVA_SERVICE_URL),
 ): Express {
   return createApp({
     env: testEnv,
@@ -54,6 +56,7 @@ export function makeTestApp(
     profileRepository,
     authRepository,
     tokenService: testTokens,
+    javaService,
   });
 }
 
