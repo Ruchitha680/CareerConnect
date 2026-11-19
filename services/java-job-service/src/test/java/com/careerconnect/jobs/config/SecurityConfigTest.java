@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.careerconnect.jobs.controller.JobController;
 import com.careerconnect.jobs.service.JobService;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -44,6 +45,16 @@ class SecurityConfigTest {
     mockMvc
         .perform(post("/api/jobs").with(jwt().authorities(new SimpleGrantedAuthority("ROLE_JOB_SEEKER"))))
         .andExpect(status().isForbidden());
+  }
+
+  @Test
+  void allowsJobSeekersToSaveJobs() throws Exception {
+    mockMvc
+        .perform(
+            post("/api/jobs/{id}/save", UUID.randomUUID())
+                .param("userId", UUID.randomUUID().toString())
+                .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_JOB_SEEKER"))))
+        .andExpect(status().isNoContent());
   }
 
   @Test
