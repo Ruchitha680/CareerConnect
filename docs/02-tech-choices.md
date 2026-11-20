@@ -10,7 +10,7 @@ Nothing is included just to lengthen a stack list.
 | Java       | Job service                                    | Strong typing, mature Spring ecosystem, JPA/Hibernate, Spring Security, JUnit |
 | TypeScript | Node API, web, React Native, shared types      | Compile-time contracts across the stack; safer refactors                      |
 | JavaScript | Build scripts, tooling                         | Node runtime scripting; no framework needed                                   |
-| Python     | AI service                                     | scikit-learn, pandas, numpy and PDF tooling are Python-first                  |
+| Python     | AI service                                     | pypdf, Pydantic and rule-based text scoring are Python-first                  |
 | SQL        | Migrations, analytics queries, learning module | Explicit joins, indexes and constraints are part of the teaching goal         |
 
 ## Selection by feature
@@ -25,8 +25,8 @@ Nothing is included just to lengthen a stack list.
 | Application tracker               | Node REST + PostgreSQL                                          | Frequent small writes, notes and history; simple ownership checks                                           | Put tracker inside the Java service                        |
 | Dashboard and profile aggregation | GraphQL, Apollo Server, Apollo Client                           | One typed request for several resources; fewer round trips for dashboards                                   | Pure REST (more calls)                                     |
 | Writes, uploads, job search       | REST with OpenAPI/Swagger                                       | Clear HTTP semantics, streaming uploads, generated client docs                                              | GraphQL mutations everywhere                               |
-| Resume analysis                   | Python, FastAPI, scikit-learn, pandas, numpy                    | TF-IDF/keyword scoring, tabular cleanup, fast API layer                                                     | Java ML libraries                                          |
-| Resume PDF extraction             | pypdf/pdfplumber                                                | Reliable text extraction and page handling                                                                  | Manual byte parsing                                        |
+| Resume analysis                   | Python, FastAPI, pypdf, Pydantic                                | Deterministic taxonomy/rubric scoring and fast API layer                                                    | Java ML libraries                                          |
+| Resume PDF extraction             | pypdf                                                           | Reliable text extraction and page handling                                                                  | Manual byte parsing                                        |
 | Primary relational data           | PostgreSQL 18                                                   | Transactions, constraints, JSONB where useful, strong indexing, three schemas in one server                 | MySQL as primary (weaker for this mix of features)         |
 | AI and analysis history           | MongoDB 8                                                       | Document-shaped, fast-changing results; no schema migrations for prompts                                    | Relational JSON columns                                    |
 | Learning module                   | MySQL 8.4                                                       | Teaches a second SQL dialect, driver and migration flow in isolation                                        | Duplicating production tables in MySQL (rejected)          |

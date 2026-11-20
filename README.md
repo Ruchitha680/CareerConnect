@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 8 (GraphQL and Apollo) complete. Phase 9 (resume and AI) is next.
+> **Status:** Phase 9 (resume and AI) complete. Phase 10 (recruiter and admin) is next.
 
 ## What the platform will do
 
@@ -84,7 +84,7 @@ scripts/                  Repository checks
 | ------------------ | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | Backend (jobs)     | Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Security | Job/application domain, RBAC, validation                                      |
 | Backend (platform) | Node.js, Express, TypeScript                                                  | Identity, profiles, tracker, notifications, GraphQL                           |
-| AI                 | Python, FastAPI, pandas, numpy, scikit-learn                                  | Resume scoring, skill matching, interview evaluation                          |
+| AI                 | Python, FastAPI, pypdf, Pydantic                                              | Resume scoring, skill matching, interview evaluation                          |
 | Web                | React, TypeScript, Tailwind, React Router, Fetch API, Apollo Client           | All dashboards and pages                                                      |
 | Mobile             | React Native + Expo, TypeScript; Flutter demo client                          | Android app plus a second-client demo                                         |
 | APIs               | REST, GraphQL (graphql-js), OpenAPI/Swagger                                   | REST for jobs/search, GraphQL for dashboard aggregation and tracker mutations |
@@ -113,6 +113,8 @@ Every choice, with reasons and alternatives, is documented in
 ```bash
 npm install                 # install root tooling and workspace packages
 cp .env.example .env        # local settings (optional; defaults are safe)
+python3 -m venv services/python-ai-service/.venv
+services/python-ai-service/.venv/bin/pip install -r services/python-ai-service/requirements.txt
 npm run check               # typecheck + structure + no-cloud rule + formatting
 npm run db:config           # validate the compose file
 npm run db:up               # start databases (requires Docker Desktop)
@@ -122,6 +124,7 @@ DATABASE_URL=postgresql://ruchitha@localhost:5432/careerconnect npm run db:setup
 DATABASE_URL=postgresql://ruchitha@localhost:5432/careerconnect npm run db:verify
 npm run db:mongo:init && npm run db:mongo:seed && npm run db:mongo:verify
 npm run java:test           # Spring Boot unit + MockMvc tests
+npm run ai:test             # Python FastAPI unit + API tests (venv required)
 npm run node:typecheck      # Express service types
 npm run node:test           # Express Jest + Supertest tests
 npm run web:typecheck       # React TypeScript types
@@ -150,6 +153,7 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 | [docs/phase-06-web-foundation.md](docs/phase-06-web-foundation.md)     | Phase 6 React shell, theme, routing, auth pages and states    |
 | [docs/phase-07-jobs-tracker.md](docs/phase-07-jobs-tracker.md)         | Phase 7 jobs, saved jobs, apply, tracker, notes, interviews   |
 | [docs/phase-08-graphql-apollo.md](docs/phase-08-graphql-apollo.md)     | Phase 8 GraphQL BFF, Apollo dashboard, queries and mutations  |
+| [docs/phase-09-resume-ai.md](docs/phase-09-resume-ai.md)               | Phase 9 PDF upload, scoring, interview practice and history   |
 
 ## Working rules
 
