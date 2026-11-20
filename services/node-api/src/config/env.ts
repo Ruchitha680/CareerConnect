@@ -15,6 +15,13 @@ const envSchema = z.object({
   JWT_ISSUER: z.string().min(1).default("careerconnect-node-api"),
   JWT_AUDIENCE: z.string().min(1).default("careerconnect-clients"),
   JAVA_SERVICE_URL: z.string().url().default("http://localhost:8081"),
+  AI_SERVICE_URL: z.string().url().default("http://localhost:8000"),
+  AI_UPLOAD_MAX_BYTES: z.coerce
+    .number()
+    .int()
+    .min(1024)
+    .max(50 * 1024 * 1024)
+    .default(10 * 1024 * 1024),
   JWT_ACCESS_TTL: z
     .string()
     .regex(/^\d+[smhd]$/)

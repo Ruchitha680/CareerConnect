@@ -3,7 +3,7 @@
 Owns platform services and acts as the **identity provider** for the whole system.
 
 **Phase:** 4 (Express foundation, profiles, errors, logging), 5 (auth/RBAC), 7 (tracker),
-8 (GraphQL), 13 (notifications). Phases 4, 5, 7 and 8 are implemented.
+8 (GraphQL), 9 (resume and AI BFF), 13 (notifications). Phases 4, 5, 7, 8 and 9 are implemented.
 
 ## Phases 4 and 5 are implemented
 
@@ -26,6 +26,16 @@ Owns platform services and acts as the **identity provider** for the whole syste
   `AppError` codes.
 - GraphQL errors use `extensions.code`, `extensions.status` and `extensions.requestId`.
 
+## Phase 9 AI BFF
+
+- `AI_SERVICE_URL` and `AI_UPLOAD_MAX_BYTES` configure the internal Python client.
+- `AiService` forwards the raw bearer token and `X-Request-Id` to FastAPI and maps upstream errors
+  to the shared `AppError` codes.
+- `rawMultipart` checks the multipart header and upload size, then forwards the original bytes to
+  Python without parsing the PDF in Node.
+- `/api/resumes/*` and `/api/interviews/*` require a `JOB_SEEKER` token. Tests inject a fake
+  `AiService` through `createApp`.
+
 ## Responsibilities
 
 | Area                | Details                                                             |
@@ -36,6 +46,7 @@ Owns platform services and acts as the **identity provider** for the whole syste
 | Application tracker | notes, status history and saved-job links (Phase 7)                 |
 | Notifications       | in-app + email (local Mailpit) + FCM when configured (Phase 13)     |
 | GraphQL BFF         | dashboard/profile aggregation, calls Java REST internally (Phase 8) |
+| AI BFF              | authenticated resume and interview proxy to Python (Phase 9)        |
 | Learning module     | small MySQL-backed module that teaches SQL joins/indexing           |
 
 ## Run and test

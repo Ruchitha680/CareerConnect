@@ -48,3 +48,15 @@ export class ConflictError extends AppError {
     super(409, "CONFLICT", message, details);
   }
 }
+
+export class PayloadTooLargeError extends AppError {
+  constructor(message = "The uploaded file is too large") {
+    super(413, "PAYLOAD_TOO_LARGE", message);
+  }
+}
+
+export class ServiceUnavailableError extends AppError {
+  constructor(message = "The AI service is unavailable; please try again") {
+    super(503, "UPSTREAM_UNAVAILABLE", message);
+  }
+}

@@ -11,6 +11,7 @@ import type { AuthRepository } from "./repositories/auth-repository";
 import type { ProfileRepository } from "./repositories/profile-repository";
 import { apiRoutes } from "./routes";
 import type { TokenService } from "./security/token-service";
+import { AiService } from "./services/ai-service";
 import { JavaService } from "./services/java-service";
 
 export interface AppDependencies {
@@ -20,6 +21,7 @@ export interface AppDependencies {
   authRepository: AuthRepository;
   tokenService: TokenService;
   javaService?: JavaService;
+  aiService?: AiService;
 }
 
 export function createApp(dependencies: AppDependencies): Express {
@@ -49,6 +51,8 @@ export function createApp(dependencies: AppDependencies): Express {
     apiRoutes({
       ...dependencies,
       javaService: dependencies.javaService ?? new JavaService(env.JAVA_SERVICE_URL),
+      aiService:
+        dependencies.aiService ?? new AiService(env.AI_SERVICE_URL, env.AI_UPLOAD_MAX_BYTES),
     }),
   );
 
