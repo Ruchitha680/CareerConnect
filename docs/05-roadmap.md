@@ -58,6 +58,15 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] Owner-or-admin rule and the temporary local identity are covered by Supertest tests.
 - [x] Postman collection and CI node-tests job are in place; 17 tests pass.
 
+## Phase 5 exit criteria (met)
+
+- [x] argon2id password hashing, register, login, logout, email verification and password reset work.
+- [x] RS256 access JWTs come from Node with a JWKS endpoint; refresh tokens are hashed and rotated.
+- [x] Refresh reuse revokes the family; password reset revokes all sessions for that user.
+- [x] JWT middleware replaces the Phase 4 dev headers; RBAC roles are `JOB_SEEKER`, `RECRUITER`, `ADMIN`.
+- [x] Java validates issuer, audience, signature and roles from Node's JWKS before allowing writes.
+- [x] Node and Java auth/security tests pass; no fake Google login path exists.
+
 ## Sequencing notes
 
 - Phase 2 precedes code so every service starts against real schemas.

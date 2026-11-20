@@ -109,10 +109,10 @@ sequenceDiagram
 - **Access token:** RS256, 15 minutes, claims `sub`, `roles`, `iss`, `aud`.
 - **Refresh token:** random 256-bit value, stored hashed, rotated on every use; reuse
   revokes the whole session family.
-- **Authorization:** Node middleware and Java `@PreAuthorize`/`@Secured` check roles
+- **Authorization:** Node middleware and Java request rules check roles
   `JOB_SEEKER`, `RECRUITER`, `ADMIN`. Row-level ownership checks always accompany role checks.
-- **Service calls:** short-lived `internal:*` tokens minted by Node; never reuse a user token
-  for a different user's data.
+- **Service calls:** short-lived `internal:*` tokens will be minted by Node in the GraphQL phase;
+  never reuse a user token for a different user's data.
 - **Google login:** enabled by configuration through Firebase Auth. Without Firebase
   configuration the endpoint is not exposed - there is no fake login path.
 

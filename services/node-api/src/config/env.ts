@@ -12,7 +12,21 @@ const envSchema = z.object({
   POSTGRES_USER: z.string().min(1).default("careerconnect"),
   POSTGRES_PASSWORD: z.string().min(1).default("careerconnect_dev"),
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace"]).default("info"),
-  DEV_AUTH_ENABLED: z.enum(["true", "false"]).default("false"),
+  JWT_ISSUER: z.string().min(1).default("careerconnect-node-api"),
+  JWT_AUDIENCE: z.string().min(1).default("careerconnect-clients"),
+  JWT_ACCESS_TTL: z
+    .string()
+    .regex(/^\d+[smhd]$/)
+    .default("15m"),
+  JWT_REFRESH_TTL: z
+    .string()
+    .regex(/^\d+[smhd]$/)
+    .default("7d"),
+  JWT_PRIVATE_KEY_PATH: z.string().min(1).default("./secrets/jwt-private.pem"),
+  JWT_PUBLIC_KEY_PATH: z.string().min(1).default("./secrets/jwt-public.pem"),
+  DEV_RETURN_EMAIL_TOKENS: z.enum(["true", "false"]).default("true"),
+  AUTH_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(10),
+  AUTH_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().min(1000).default(60000),
 });
 
 export type Env = z.infer<typeof envSchema> & { databaseUrl: string };
@@ -27,4 +41,11 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     )}@${parsed.POSTGRES_HOST}:${parsed.POSTGRES_PORT}/${parsed.POSTGRES_DB}`;
 
   return { ...parsed, databaseUrl };
+}
+
+export function parseDuration(value: string): number {
+  const amount = Number(value.slice(0, -1));
+  const unit = value.slice(-1);
+  const secondsPerUnit = { s: 1, m: 60, h: 3600, d: 86400 }[unit] ?? 1;
+  return amount * secondsPerUnit;
 }

@@ -54,8 +54,14 @@ jobs:
       - name: Typecheck Node API
         run: npm run node:typecheck
 
+      - name: Build Node API
+        run: npm run node:build
+
       - name: Run Jest and Supertest tests
         run: npm run node:test
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
 
   java-tests:
     name: Java job service tests

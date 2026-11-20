@@ -5,6 +5,9 @@ Phase 4 gives the platform its second backend: a small Express + TypeScript serv
 the `identity` schema created in Phase 2. Login, tokens and RBAC are intentionally left for
 Phase 5, so no fake login endpoint exists yet.
 
+> **Phase 5 note:** the `X-Dev-User-Id` / `X-Dev-Roles` shim described below has been replaced by
+> real JWT authentication. See [phase-05-auth-rbac.md](phase-05-auth-rbac.md).
+
 ## What we built
 
 - A separate npm workspace `services/node-api` with Express 4, Zod, Pino, Helmet, CORS and `pg`.

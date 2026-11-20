@@ -5,7 +5,7 @@ spring:
   application:
     name: java-job-service
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5433/careerconnect?currentSchema=jobs}
+    url: ${JAVA_DB_URL:jdbc:postgresql://localhost:5433/careerconnect?currentSchema=jobs}
     username: ${DB_USER:careerconnect}
     password: ${DB_PASSWORD:careerconnect_dev}
     driver-class-name: org.postgresql.Driver
@@ -25,6 +25,10 @@ spring:
 app:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  auth:
+    jwks-uri: ${JWKS_URI:http://localhost:4000/.well-known/jwks.json}
+    issuer: ${JWT_ISSUER:careerconnect-node-api}
+    audience: ${JWT_AUDIENCE:careerconnect-clients}
 
 springdoc:
   api-docs:
