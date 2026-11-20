@@ -107,6 +107,18 @@ class JobControllerTest {
     verify(jobService).saveJob(jobId, userId);
   }
 
+  @Test
+  void savedJobsReturnsSavedJobs() throws Exception {
+    UUID jobId = UUID.randomUUID();
+    UUID userId = UUID.randomUUID();
+    when(jobService.listSavedJobs(userId)).thenReturn(List.of(sampleResponse(jobId)));
+
+    mockMvc
+        .perform(get("/api/jobs/saved").param("userId", userId.toString()))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$[0].id").value(jobId.toString()));
+  }
+
   private JobResponse sampleResponse(UUID id) {
     return new JobResponse(
         id,

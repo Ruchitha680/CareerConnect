@@ -13,6 +13,7 @@ export class ApiRequestError extends Error {
 
 interface ApiRequestInit extends Omit<RequestInit, "headers"> {
   headers?: Record<string, string>;
+  baseUrl?: string;
 }
 
 interface ErrorBody {
@@ -20,13 +21,14 @@ interface ErrorBody {
 }
 
 export async function apiFetch<T>(path: string, init: ApiRequestInit = {}): Promise<T> {
+  const { baseUrl = API_BASE_URL, headers: customHeaders, ...fetchInit } = init;
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  if (init.headers) {
-    Object.assign(headers, init.headers);
+  if (customHeaders) {
+    Object.assign(headers, customHeaders);
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...init,
+  const response = await fetch(`${baseUrl}${path}`, {
+    ...fetchInit,
     credentials: "include",
     headers,
   });

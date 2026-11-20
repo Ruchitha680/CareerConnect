@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 6 (web foundation) complete. Phase 7 (jobs and tracker UI) is next.
+> **Status:** Phase 7 (jobs and tracker UI) complete. Phase 8 (GraphQL and Apollo) is next.
 
 ## What the platform will do
 
@@ -148,6 +148,7 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 | [docs/phase-04-node-api.md](docs/phase-04-node-api.md)                 | Phase 4 Express service, profiles, errors, logging, Q&A       |
 | [docs/phase-05-auth-rbac.md](docs/phase-05-auth-rbac.md)               | Phase 5 auth, JWT/JWKS, refresh rotation and RBAC             |
 | [docs/phase-06-web-foundation.md](docs/phase-06-web-foundation.md)     | Phase 6 React shell, theme, routing, auth pages and states    |
+| [docs/phase-07-jobs-tracker.md](docs/phase-07-jobs-tracker.md)         | Phase 7 jobs, saved jobs, apply, tracker, notes, interviews   |
 
 ## Working rules
 

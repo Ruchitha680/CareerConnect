@@ -18,6 +18,7 @@ import com.careerconnect.jobs.entity.ExperienceLevel;
 import com.careerconnect.jobs.entity.Job;
 import com.careerconnect.jobs.entity.JobStatus;
 import com.careerconnect.jobs.entity.Recruiter;
+import com.careerconnect.jobs.entity.SavedJob;
 import com.careerconnect.jobs.entity.SavedJobId;
 import com.careerconnect.jobs.entity.WorkMode;
 import com.careerconnect.jobs.exception.BadRequestException;
@@ -144,6 +145,20 @@ class JobServiceTest {
     assertThrows(
         ResourceNotFoundException.class,
         () -> service.unsaveJob(UUID.randomUUID(), UUID.randomUUID()));
+  }
+
+  @Test
+  void listSavedJobsMapsSavedJobIdsToJobResponses() {
+    UUID userId = UUID.randomUUID();
+    UUID jobId = UUID.randomUUID();
+    when(savedJobRepository.findByUserId(userId))
+        .thenReturn(List.of(new SavedJob(new SavedJobId(userId, jobId))));
+    when(jobRepository.findAllById(List.of(jobId))).thenReturn(List.of(sampleJob()));
+
+    List<JobResponse> result = service.listSavedJobs(userId);
+
+    assertEquals(1, result.size());
+    assertEquals("Java Developer", result.get(0).title());
   }
 
   private Job sampleJob() {
