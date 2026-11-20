@@ -14,6 +14,8 @@ Start with the architecture, then read the phase note for what was actually buil
 | [phase-02-database.md](phase-02-database.md)                 | Phase 2 schema design, migrations, seed, verification, interview Q&A |
 | [phase-03-java-job-service.md](phase-03-java-job-service.md) | Phase 3 REST service, JPA mapping, search, tests, interview Q&A      |
 | [phase-04-node-api.md](phase-04-node-api.md)                 | Phase 4 Express service, profiles, logging, errors, interview Q&A    |
+| [phase-05-auth-rbac.md](phase-05-auth-rbac.md)               | Phase 5 JWT/JWKS, refresh rotation, RBAC, key files                  |
+| [phase-06-web-foundation.md](phase-06-web-foundation.md)     | Phase 6 React shell, theme, auth pages, states, file tour            |
 
 Phase notes are added as each phase completes:
 
