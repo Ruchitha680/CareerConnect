@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 7 (jobs and tracker UI) complete. Phase 8 (GraphQL and Apollo) is next.
+> **Status:** Phase 8 (GraphQL and Apollo) complete. Phase 9 (resume and AI) is next.
 
 ## What the platform will do
 
@@ -80,19 +80,19 @@ scripts/                  Repository checks
 
 ## Technology choices
 
-| Area               | Technology                                                                    | Used for                                                |
-| ------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Backend (jobs)     | Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Security | Job/application domain, RBAC, validation                |
-| Backend (platform) | Node.js, Express, TypeScript                                                  | Identity, profiles, tracker, notifications, GraphQL     |
-| AI                 | Python, FastAPI, pandas, numpy, scikit-learn                                  | Resume scoring, skill matching, interview evaluation    |
-| Web                | React, TypeScript, Tailwind, React Router, Fetch API, Apollo Client           | All dashboards and pages                                |
-| Mobile             | React Native + Expo, TypeScript; Flutter demo client                          | Android app plus a second-client demo                   |
-| APIs               | REST, GraphQL (Apollo Server), OpenAPI/Swagger                                | REST for writes/jobs, GraphQL for dashboard aggregation |
-| Data               | PostgreSQL, MongoDB, MySQL, Firestore (optional)                              | Relational truth, AI history, learning module, realtime |
-| Auth               | JWT RS256, JWKS, Spring Security, RBAC, Firebase Auth (optional)              | Secure sessions and role separation                     |
-| Notifications      | FCM, email (Mailpit locally), in-app                                          | Status updates, reminders, new jobs                     |
-| DevOps             | Docker, Docker Compose, GitHub Actions, Render                                | Reproducible local/dev/prod runs                        |
-| Testing            | JUnit 5, Mockito, Jest, Supertest, React Testing Library, pytest, Postman     | Unit, integration and API tests                         |
+| Area               | Technology                                                                    | Used for                                                                      |
+| ------------------ | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Backend (jobs)     | Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Security | Job/application domain, RBAC, validation                                      |
+| Backend (platform) | Node.js, Express, TypeScript                                                  | Identity, profiles, tracker, notifications, GraphQL                           |
+| AI                 | Python, FastAPI, pandas, numpy, scikit-learn                                  | Resume scoring, skill matching, interview evaluation                          |
+| Web                | React, TypeScript, Tailwind, React Router, Fetch API, Apollo Client           | All dashboards and pages                                                      |
+| Mobile             | React Native + Expo, TypeScript; Flutter demo client                          | Android app plus a second-client demo                                         |
+| APIs               | REST, GraphQL (graphql-js), OpenAPI/Swagger                                   | REST for jobs/search, GraphQL for dashboard aggregation and tracker mutations |
+| Data               | PostgreSQL, MongoDB, MySQL, Firestore (optional)                              | Relational truth, AI history, learning module, realtime                       |
+| Auth               | JWT RS256, JWKS, Spring Security, RBAC, Firebase Auth (optional)              | Secure sessions and role separation                                           |
+| Notifications      | FCM, email (Mailpit locally), in-app                                          | Status updates, reminders, new jobs                                           |
+| DevOps             | Docker, Docker Compose, GitHub Actions, Render                                | Reproducible local/dev/prod runs                                              |
+| Testing            | JUnit 5, Mockito, Jest, Supertest, React Testing Library, pytest, Postman     | Unit, integration and API tests                                               |
 
 Every choice, with reasons and alternatives, is documented in
 [docs/02-tech-choices.md](docs/02-tech-choices.md). Recorded decisions:
@@ -149,6 +149,7 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 | [docs/phase-05-auth-rbac.md](docs/phase-05-auth-rbac.md)               | Phase 5 auth, JWT/JWKS, refresh rotation and RBAC             |
 | [docs/phase-06-web-foundation.md](docs/phase-06-web-foundation.md)     | Phase 6 React shell, theme, routing, auth pages and states    |
 | [docs/phase-07-jobs-tracker.md](docs/phase-07-jobs-tracker.md)         | Phase 7 jobs, saved jobs, apply, tracker, notes, interviews   |
+| [docs/phase-08-graphql-apollo.md](docs/phase-08-graphql-apollo.md)     | Phase 8 GraphQL BFF, Apollo dashboard, queries and mutations  |
 
 ## Working rules
 

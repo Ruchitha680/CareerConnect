@@ -3,7 +3,7 @@
 Owns platform services and acts as the **identity provider** for the whole system.
 
 **Phase:** 4 (Express foundation, profiles, errors, logging), 5 (auth/RBAC), 7 (tracker),
-8 (GraphQL), 13 (notifications)
+8 (GraphQL), 13 (notifications). Phases 4, 5, 7 and 8 are implemented.
 
 ## Phases 4 and 5 are implemented
 
@@ -16,6 +16,15 @@ Owns platform services and acts as the **identity provider** for the whole syste
   `/forgot-password`, `/reset-password`, `GET /api/auth/me` and `GET /.well-known/jwks.json`.
 - Access tokens are RS256 JWTs; refresh tokens are random, hashed and rotated. The Phase 4
   `X-Dev-*` identity shim is gone.
+
+## Phase 8 GraphQL BFF
+
+- `GET /graphql` describes the endpoint for an authenticated caller.
+- `POST /graphql` accepts `query`, `variables` and `operationName` and requires the bearer token.
+- Schema, validators, resolvers and error formatting live in `src/graphql/`.
+- `JavaService` forwards authenticated calls to `JAVA_SERVICE_URL` and maps Java errors to stable
+  `AppError` codes.
+- GraphQL errors use `extensions.code`, `extensions.status` and `extensions.requestId`.
 
 ## Responsibilities
 
