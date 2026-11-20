@@ -20,17 +20,26 @@ interface ErrorBody {
   error?: { code?: string; message?: string };
 }
 
-export async function apiFetch<T>(path: string, init: ApiRequestInit = {}): Promise<T> {
-  const { baseUrl = API_BASE_URL, headers: customHeaders, ...fetchInit } = init;
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
+function requestHeaders(
+  customHeaders: Record<string, string> | undefined,
+  body: BodyInit | null | undefined,
+): Record<string, string> {
+  const headers: Record<string, string> = {};
+  if (typeof FormData === "undefined" || !(body instanceof FormData)) {
+    headers["Content-Type"] = "application/json";
+  }
   if (customHeaders) {
     Object.assign(headers, customHeaders);
   }
+  return headers;
+}
 
+async function request(path: string, init: ApiRequestInit): Promise<Response> {
+  const { baseUrl = API_BASE_URL, headers: customHeaders, ...fetchInit } = init;
   const response = await fetch(`${baseUrl}${path}`, {
     ...fetchInit,
     credentials: "include",
-    headers,
+    headers: requestHeaders(customHeaders, fetchInit.body),
   });
 
   if (!response.ok) {
@@ -41,12 +50,20 @@ export async function apiFetch<T>(path: string, init: ApiRequestInit = {}): Prom
       response.status,
     );
   }
+  return response;
+}
 
+export async function apiFetch<T>(path: string, init: ApiRequestInit = {}): Promise<T> {
+  const response = await request(path, init);
   if (response.status === 204) {
     return undefined as T;
   }
-
   return (await response.json()) as T;
+}
+
+export async function apiFetchBlob(path: string, init: ApiRequestInit = {}): Promise<Blob> {
+  const response = await request(path, init);
+  return response.blob();
 }
 
 export function errorMessage(error: unknown): string {

@@ -31,6 +31,18 @@ const actions = [
     description: "Return to the roles you saved while browsing.",
     label: "View saved jobs",
   },
+  {
+    to: "/resume",
+    title: "Resume analysis",
+    description: "Upload a PDF, review skills and follow the suggested improvements.",
+    label: "Analyse resume",
+  },
+  {
+    to: "/interview-prep",
+    title: "Interview practice",
+    description: "Generate questions, write answers and review simple feedback.",
+    label: "Start practising",
+  },
 ];
 
 function formatSalary(job: DashboardJob): string {

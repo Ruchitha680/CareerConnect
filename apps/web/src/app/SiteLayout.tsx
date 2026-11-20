@@ -51,6 +51,18 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 >
                   Tracker
                 </NavLink>
+                <NavLink
+                  to="/resume"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Resume
+                </NavLink>
+                <NavLink
+                  to="/interview-prep"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Interview prep
+                </NavLink>
               </>
             ) : null}
             {status === "anonymous" ? (

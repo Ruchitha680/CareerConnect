@@ -2,7 +2,7 @@
 
 Professional SaaS-style web client for job seekers, recruiters and admins.
 
-**Phase:** 8 implemented (GraphQL dashboard, jobs, save/apply, tracker, notes, interviews).
+**Phase:** 9 implemented (resume analysis, interview practice, GraphQL dashboard, jobs, tracker).
 Later: 10 (recruiter/admin), 13 (analytics).
 
 ## Stack
@@ -43,27 +43,31 @@ test/           Jest + Testing Library tests
 
 ## Routes implemented
 
-| Route              | Access        | Purpose                                       |
-| ------------------ | ------------- | --------------------------------------------- |
-| `/`                | public        | Landing page                                  |
-| `/login`           | public        | Sign in with the Phase 5 API                  |
-| `/register`        | public        | Create seeker/recruiter/admin account         |
-| `/verify-email`    | public        | Consume a verification token                  |
-| `/forgot-password` | public        | Request a single-use reset token              |
-| `/reset-password`  | public        | Set a new password                            |
-| `/dashboard`       | authenticated | GraphQL summary, save/unsave and action links |
-| `/jobs`            | authenticated | Search and filter jobs with pagination        |
-| `/jobs/:id`        | authenticated | Details, save and apply                       |
-| `/saved`           | authenticated | Saved jobs from the Java service              |
-| `/tracker`         | authenticated | Applications and interview dates              |
-| `/tracker/:id`     | authenticated | Status updates and notes                      |
-| `*`                | public        | Not-found empty state                         |
+| Route                 | Access        | Purpose                                       |
+| --------------------- | ------------- | --------------------------------------------- |
+| `/`                   | public        | Landing page                                  |
+| `/login`              | public        | Sign in with the Phase 5 API                  |
+| `/register`           | public        | Create seeker/recruiter/admin account         |
+| `/verify-email`       | public        | Consume a verification token                  |
+| `/forgot-password`    | public        | Request a single-use reset token              |
+| `/reset-password`     | public        | Set a new password                            |
+| `/dashboard`          | authenticated | GraphQL summary, save/unsave and action links |
+| `/jobs`               | authenticated | Search and filter jobs with pagination        |
+| `/jobs/:id`           | authenticated | Details, save and apply                       |
+| `/saved`              | authenticated | Saved jobs from the Java service              |
+| `/tracker`            | authenticated | Applications and interview dates              |
+| `/tracker/:id`        | authenticated | Status updates and notes                      |
+| `/resume`             | job seeker    | PDF upload and analysis history               |
+| `/resume/:id`         | job seeker    | Score, reasons, suggestions and PDF download  |
+| `/interview-prep`     | job seeker    | Generate questions and list practice sessions |
+| `/interview-prep/:id` | job seeker    | Submit answers and review feedback            |
+| `*`                   | public        | Not-found empty state                         |
 
-Auth pages call the real Node API on port `4000`. Job, saved-job, application, note and interview
-screens call the Java service on port `8081` with the access token from the Node API. Start both
-services and the databases before using the app; there is no mock backend.
+Auth pages and the resume/interview tools call the real Node API on port `4000`. Job, saved-job,
+application, note and interview tracking screens call the Java service on port `8081` with the
+access token from the Node API. Start the services and databases before using the app; there is no
+mock backend. Resume uploads use `FormData`, and stored PDFs are downloaded through `apiFetchBlob`.
 
 ## Planned routes
 
-Resume, AI interview preparation, recruiter dashboard, create job, applicants, admin dashboard,
-profile/settings.
+Recruiter dashboard, create job, applicants, admin dashboard and profile/settings.
