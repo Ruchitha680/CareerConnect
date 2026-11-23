@@ -5,7 +5,7 @@ import { useTheme } from "./ThemeProvider";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme();
-  const { status } = useAuth();
+  const { status, user } = useAuth();
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -26,12 +26,88 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               Home
             </NavLink>
             {status === "authenticated" ? (
-              <NavLink
-                to="/dashboard"
-                className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                Dashboard
-              </NavLink>
+              <>
+                <NavLink
+                  to="/dashboard"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Dashboard
+                </NavLink>
+                <NavLink
+                  to="/jobs"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Jobs
+                </NavLink>
+                <NavLink
+                  to="/saved"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Saved
+                </NavLink>
+                <NavLink
+                  to="/tracker"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Tracker
+                </NavLink>
+                <NavLink
+                  to="/resume"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Resume
+                </NavLink>
+                <NavLink
+                  to="/interview-prep"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Interview prep
+                </NavLink>
+                {user?.role === "RECRUITER" ? (
+                  <>
+                    <NavLink
+                      to="/recruiter"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Recruiter
+                    </NavLink>
+                    <NavLink
+                      to="/recruiter/postings"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Postings
+                    </NavLink>
+                    <NavLink
+                      to="/recruiter/applicants"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Applicants
+                    </NavLink>
+                    <NavLink
+                      to="/recruiter/interviews"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Interviews
+                    </NavLink>
+                  </>
+                ) : null}
+                {user?.role === "ADMIN" ? (
+                  <>
+                    <NavLink
+                      to="/admin/moderation"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Moderation
+                    </NavLink>
+                    <NavLink
+                      to="/admin/analytics"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Analytics
+                    </NavLink>
+                  </>
+                ) : null}
+              </>
             ) : null}
             {status === "anonymous" ? (
               <>
@@ -62,7 +138,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </header>
       <main className="mx-auto max-w-6xl px-4 py-10">{children}</main>
       <footer className="border-t border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        CareerConnect · Web foundation
+        CareerConnect · Web app
       </footer>
     </div>
   );

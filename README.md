@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 6 (web foundation) complete. Phase 7 (jobs and tracker UI) is next.
+> **Status:** Phase 10 (recruiter and admin) complete. Phase 11 (React Native app) is next.
 
 ## What the platform will do
 
@@ -80,19 +80,19 @@ scripts/                  Repository checks
 
 ## Technology choices
 
-| Area               | Technology                                                                    | Used for                                                |
-| ------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Backend (jobs)     | Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Security | Job/application domain, RBAC, validation                |
-| Backend (platform) | Node.js, Express, TypeScript                                                  | Identity, profiles, tracker, notifications, GraphQL     |
-| AI                 | Python, FastAPI, pandas, numpy, scikit-learn                                  | Resume scoring, skill matching, interview evaluation    |
-| Web                | React, TypeScript, Tailwind, React Router, Fetch API, Apollo Client           | All dashboards and pages                                |
-| Mobile             | React Native + Expo, TypeScript; Flutter demo client                          | Android app plus a second-client demo                   |
-| APIs               | REST, GraphQL (Apollo Server), OpenAPI/Swagger                                | REST for writes/jobs, GraphQL for dashboard aggregation |
-| Data               | PostgreSQL, MongoDB, MySQL, Firestore (optional)                              | Relational truth, AI history, learning module, realtime |
-| Auth               | JWT RS256, JWKS, Spring Security, RBAC, Firebase Auth (optional)              | Secure sessions and role separation                     |
-| Notifications      | FCM, email (Mailpit locally), in-app                                          | Status updates, reminders, new jobs                     |
-| DevOps             | Docker, Docker Compose, GitHub Actions, Render                                | Reproducible local/dev/prod runs                        |
-| Testing            | JUnit 5, Mockito, Jest, Supertest, React Testing Library, pytest, Postman     | Unit, integration and API tests                         |
+| Area               | Technology                                                                    | Used for                                                                      |
+| ------------------ | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Backend (jobs)     | Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Security | Job/application domain, RBAC, validation                                      |
+| Backend (platform) | Node.js, Express, TypeScript                                                  | Identity, profiles, tracker, notifications, GraphQL                           |
+| AI                 | Python, FastAPI, pypdf, Pydantic                                              | Resume scoring, skill matching, interview evaluation                          |
+| Web                | React, TypeScript, Tailwind, React Router, Fetch API, Apollo Client           | All dashboards and pages                                                      |
+| Mobile             | React Native + Expo, TypeScript; Flutter demo client                          | Android app plus a second-client demo                                         |
+| APIs               | REST, GraphQL (graphql-js), OpenAPI/Swagger                                   | REST for jobs/search, GraphQL for dashboard aggregation and tracker mutations |
+| Data               | PostgreSQL, MongoDB, MySQL, Firestore (optional)                              | Relational truth, AI history, learning module, realtime                       |
+| Auth               | JWT RS256, JWKS, Spring Security, RBAC, Firebase Auth (optional)              | Secure sessions and role separation                                           |
+| Notifications      | FCM, email (Mailpit locally), in-app                                          | Status updates, reminders, new jobs                                           |
+| DevOps             | Docker, Docker Compose, GitHub Actions, Render                                | Reproducible local/dev/prod runs                                              |
+| Testing            | JUnit 5, Mockito, Jest, Supertest, React Testing Library, pytest, Postman     | Unit, integration and API tests                                               |
 
 Every choice, with reasons and alternatives, is documented in
 [docs/02-tech-choices.md](docs/02-tech-choices.md). Recorded decisions:
@@ -113,6 +113,8 @@ Every choice, with reasons and alternatives, is documented in
 ```bash
 npm install                 # install root tooling and workspace packages
 cp .env.example .env        # local settings (optional; defaults are safe)
+python3 -m venv services/python-ai-service/.venv
+services/python-ai-service/.venv/bin/pip install -r services/python-ai-service/requirements.txt
 npm run check               # typecheck + structure + no-cloud rule + formatting
 npm run db:config           # validate the compose file
 npm run db:up               # start databases (requires Docker Desktop)
@@ -122,6 +124,7 @@ DATABASE_URL=postgresql://ruchitha@localhost:5432/careerconnect npm run db:setup
 DATABASE_URL=postgresql://ruchitha@localhost:5432/careerconnect npm run db:verify
 npm run db:mongo:init && npm run db:mongo:seed && npm run db:mongo:verify
 npm run java:test           # Spring Boot unit + MockMvc tests
+npm run ai:test             # Python FastAPI unit + API tests (venv required)
 npm run node:typecheck      # Express service types
 npm run node:test           # Express Jest + Supertest tests
 npm run web:typecheck       # React TypeScript types
@@ -134,20 +137,24 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 
 ## Documentation
 
-| Document                                                               | Contents                                                      |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [docs/01-architecture.md](docs/01-architecture.md)                     | System context, service boundaries, auth flow, data ownership |
-| [docs/02-tech-choices.md](docs/02-tech-choices.md)                     | Every technology, where it is used, why                       |
-| [docs/03-decisions.md](docs/03-decisions.md)                           | Decision records and trade-offs                               |
-| [docs/04-workflow.md](docs/04-workflow.md)                             | Branches, commits, checks, definition of done                 |
-| [docs/05-roadmap.md](docs/05-roadmap.md)                               | 16 phases, deliverables, tags                                 |
-| [docs/06-testing-and-security.md](docs/06-testing-and-security.md)     | Test strategy and security controls                           |
-| [docs/phase-01-foundation.md](docs/phase-01-foundation.md)             | Phase 1 teaching notes and interview Q&A                      |
-| [docs/phase-02-database.md](docs/phase-02-database.md)                 | Phase 2 schema design, migrations and interview Q&A           |
-| [docs/phase-03-java-job-service.md](docs/phase-03-java-job-service.md) | Phase 3 REST service, JPA mapping and interview Q&A           |
-| [docs/phase-04-node-api.md](docs/phase-04-node-api.md)                 | Phase 4 Express service, profiles, errors, logging, Q&A       |
-| [docs/phase-05-auth-rbac.md](docs/phase-05-auth-rbac.md)               | Phase 5 auth, JWT/JWKS, refresh rotation and RBAC             |
-| [docs/phase-06-web-foundation.md](docs/phase-06-web-foundation.md)     | Phase 6 React shell, theme, routing, auth pages and states    |
+| Document                                                               | Contents                                                        |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------- |
+| [docs/01-architecture.md](docs/01-architecture.md)                     | System context, service boundaries, auth flow, data ownership   |
+| [docs/02-tech-choices.md](docs/02-tech-choices.md)                     | Every technology, where it is used, why                         |
+| [docs/03-decisions.md](docs/03-decisions.md)                           | Decision records and trade-offs                                 |
+| [docs/04-workflow.md](docs/04-workflow.md)                             | Branches, commits, checks, definition of done                   |
+| [docs/05-roadmap.md](docs/05-roadmap.md)                               | 16 phases, deliverables, tags                                   |
+| [docs/06-testing-and-security.md](docs/06-testing-and-security.md)     | Test strategy and security controls                             |
+| [docs/phase-01-foundation.md](docs/phase-01-foundation.md)             | Phase 1 teaching notes and interview Q&A                        |
+| [docs/phase-02-database.md](docs/phase-02-database.md)                 | Phase 2 schema design, migrations and interview Q&A             |
+| [docs/phase-03-java-job-service.md](docs/phase-03-java-job-service.md) | Phase 3 REST service, JPA mapping and interview Q&A             |
+| [docs/phase-04-node-api.md](docs/phase-04-node-api.md)                 | Phase 4 Express service, profiles, errors, logging, Q&A         |
+| [docs/phase-05-auth-rbac.md](docs/phase-05-auth-rbac.md)               | Phase 5 auth, JWT/JWKS, refresh rotation and RBAC               |
+| [docs/phase-06-web-foundation.md](docs/phase-06-web-foundation.md)     | Phase 6 React shell, theme, routing, auth pages and states      |
+| [docs/phase-07-jobs-tracker.md](docs/phase-07-jobs-tracker.md)         | Phase 7 jobs, saved jobs, apply, tracker, notes, interviews     |
+| [docs/phase-08-graphql-apollo.md](docs/phase-08-graphql-apollo.md)     | Phase 8 GraphQL BFF, Apollo dashboard, queries and mutations    |
+| [docs/phase-09-resume-ai.md](docs/phase-09-resume-ai.md)               | Phase 9 PDF upload, scoring, interview practice and history     |
+| [docs/phase-10-recruiter-admin.md](docs/phase-10-recruiter-admin.md)   | Phase 10 recruiter workspace, applicants, moderation, analytics |
 
 ## Working rules
 

@@ -37,6 +37,12 @@ public class GlobalExceptionHandler {
     return response(HttpStatus.BAD_REQUEST, exception.getMessage(), request);
   }
 
+  @ExceptionHandler(ForbiddenException.class)
+  public ResponseEntity<ApiErrorResponse> handleForbidden(
+      ForbiddenException exception, HttpServletRequest request) {
+    return response(HttpStatus.FORBIDDEN, exception.getMessage(), request);
+  }
+
   @ExceptionHandler(MethodArgumentNotValidException.class)
   public ResponseEntity<ApiErrorResponse> handleValidation(
       MethodArgumentNotValidException exception, HttpServletRequest request) {

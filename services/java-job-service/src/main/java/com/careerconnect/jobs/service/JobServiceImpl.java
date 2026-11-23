@@ -17,6 +17,7 @@ import com.careerconnect.jobs.repository.JobRepository;
 import com.careerconnect.jobs.repository.JobSpecifications;
 import com.careerconnect.jobs.repository.RecruiterRepository;
 import com.careerconnect.jobs.repository.SavedJobRepository;
+import java.util.List;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -115,6 +116,13 @@ public class JobServiceImpl implements JobService {
       throw new ResourceNotFoundException("Saved job not found: " + jobId);
     }
     savedJobRepository.deleteById(id);
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public List<JobResponse> listSavedJobs(UUID userId) {
+    List<UUID> jobIds = savedJobRepository.findByUserId(userId).stream().map(saved -> saved.getId().getJobId()).toList();
+    return jobRepository.findAllById(jobIds).stream().map(mapper::toJobResponse).toList();
   }
 
   private Company findCompany(UUID id) {

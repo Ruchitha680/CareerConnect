@@ -9,7 +9,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "esModuleInterop": true,
-    "baseUrl": ".",
     "paths": {
       "@careerconnect/shared-types": ["../../packages/shared-types/src/index.ts"]
     },

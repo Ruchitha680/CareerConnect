@@ -3,7 +3,8 @@
 The relational job domain for CareerConnect: companies, recruiters, jobs, applications,
 notes, interviews and saved jobs.
 
-**Phase:** 3 complete (CRUD, search, validation and tests). Resource-server JWT/RBAC arrives in Phase 5.
+**Phase:** 3-10 complete. Phase 10 adds owner-scoped recruiter endpoints and admin-only
+moderation/analytics on top of the JWT/RBAC resource server.
 
 ## Stack
 
@@ -60,23 +61,34 @@ com.careerconnect.jobs
 
 ## API surface
 
-| Method            | Path                                | Purpose                                     |
-| ----------------- | ----------------------------------- | ------------------------------------------- |
-| `GET`             | `/api/jobs`                         | Search with filters, sorting and pagination |
-| `GET`             | `/api/jobs/{id}`                    | Job details                                 |
-| `POST`            | `/api/jobs`                         | Create job                                  |
-| `PUT`             | `/api/jobs/{id}`                    | Update job                                  |
-| `DELETE`          | `/api/jobs/{id}`                    | Delete job                                  |
-| `POST` / `DELETE` | `/api/jobs/{id}/save?userId=...`    | Save/unsave job                             |
-| `POST`            | `/api/applications`                 | Apply to a published job                    |
-| `GET`             | `/api/applications/me?seekerId=...` | My applications                             |
-| `PATCH`           | `/api/applications/{id}/status`     | Update application status                   |
-| `POST` / `GET`    | `/api/applications/{id}/notes`      | Add/read notes                              |
-| `POST`            | `/api/interviews`                   | Schedule interview                          |
-| `GET`             | `/api/interviews/me?seekerId=...`   | My interviews                               |
-| `PATCH`           | `/api/interviews/{id}/status`       | Update interview status                     |
-| `POST` / `GET`    | `/api/companies`                    | Create/list companies                       |
-| `POST` / `GET`    | `/api/recruiters`                   | Create/list recruiters                      |
+| Method            | Path                                      | Purpose                                     |
+| ----------------- | ----------------------------------------- | ------------------------------------------- |
+| `GET`             | `/api/jobs`                               | Search with filters, sorting and pagination |
+| `GET`             | `/api/jobs/{id}`                          | Job details                                 |
+| `POST`            | `/api/jobs`                               | Create job                                  |
+| `PUT`             | `/api/jobs/{id}`                          | Update job                                  |
+| `DELETE`          | `/api/jobs/{id}`                          | Delete job                                  |
+| `POST` / `DELETE` | `/api/jobs/{id}/save?userId=...`          | Save/unsave job                             |
+| `POST`            | `/api/applications`                       | Apply to a published job                    |
+| `GET`             | `/api/applications/me?seekerId=...`       | My applications                             |
+| `PATCH`           | `/api/applications/{id}/status`           | Update application status                   |
+| `POST` / `GET`    | `/api/applications/{id}/notes`            | Add/read notes                              |
+| `POST`            | `/api/interviews`                         | Schedule interview                          |
+| `GET`             | `/api/interviews/me?seekerId=...`         | My interviews                               |
+| `PATCH`           | `/api/interviews/{id}/status`             | Update interview status                     |
+| `POST` / `GET`    | `/api/companies`                          | Create/list companies                       |
+| `POST` / `GET`    | `/api/recruiters`                         | Create/list recruiters                      |
+| `GET`             | `/api/recruiter/workspace`                | Recruiter dashboard counts                  |
+| `GET` / `POST`    | `/api/recruiter/postings`                 | List/create owned postings                  |
+| `PATCH`           | `/api/recruiter/postings/{id}/status`     | Publish/close an owned posting              |
+| `GET`             | `/api/recruiter/applications`             | Owner-scoped applicants                     |
+| `PATCH`           | `/api/recruiter/applications/{id}/status` | Update candidate stage                      |
+| `GET`             | `/api/recruiter/applications/{id}/resume` | Authorized resume reference                 |
+| `GET` / `POST`    | `/api/recruiter/interviews`               | List/schedule owned interviews              |
+| `PATCH`           | `/api/recruiter/interviews/{id}/status`   | Update owned interview status               |
+| `GET`             | `/api/admin/analytics`                    | Platform counts                             |
+| `GET`             | `/api/admin/jobs`                         | Jobs by moderation status                   |
+| `PATCH`           | `/api/admin/jobs/{id}/status`             | Publish/close a reported job                |
 
 Search accepts `query`, `location`, `workMode`, `employmentType`, `experienceLevel`,
 `minSalary`, `maxSalary` and repeated `skills` parameters. Default page size is 20 and

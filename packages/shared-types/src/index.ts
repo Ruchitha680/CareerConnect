@@ -24,6 +24,15 @@ export type WorkMode = (typeof WORK_MODES)[number];
 export const EXPERIENCE_LEVELS = ["ENTRY", "JUNIOR", "MID", "SENIOR", "LEAD"] as const;
 export type ExperienceLevel = (typeof EXPERIENCE_LEVELS)[number];
 
+export const JOB_STATUSES = ["DRAFT", "PUBLISHED", "CLOSED", "REPORTED"] as const;
+export type JobStatus = (typeof JOB_STATUSES)[number];
+
+export const INTERVIEW_MODES = ["ONLINE", "PHONE", "ONSITE"] as const;
+export type InterviewMode = (typeof INTERVIEW_MODES)[number];
+
+export const INTERVIEW_STATUSES = ["SCHEDULED", "COMPLETED", "CANCELLED"] as const;
+export type InterviewStatus = (typeof INTERVIEW_STATUSES)[number];
+
 export interface ApiError {
   code: string;
   message: string;
