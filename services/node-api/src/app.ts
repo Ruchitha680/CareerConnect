@@ -8,11 +8,13 @@ import { errorHandler, notFound } from "./middleware/error-handler";
 import { createLogger, requestLogger } from "./middleware/logging";
 import { requestContext } from "./middleware/request-context";
 import type { AuthRepository } from "./repositories/auth-repository";
+import { InMemoryNotificationRepository } from "./repositories/in-memory-notification-repository";
 import type { ProfileRepository } from "./repositories/profile-repository";
 import { apiRoutes } from "./routes";
 import type { TokenService } from "./security/token-service";
 import { AiService } from "./services/ai-service";
 import { JavaService } from "./services/java-service";
+import { NotificationService } from "./services/notification-service";
 
 export interface AppDependencies {
   env: Env;
@@ -22,6 +24,7 @@ export interface AppDependencies {
   tokenService: TokenService;
   javaService?: JavaService;
   aiService?: AiService;
+  notificationService?: NotificationService;
 }
 
 export function createApp(dependencies: AppDependencies): Express {
@@ -47,12 +50,22 @@ export function createApp(dependencies: AppDependencies): Express {
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
 
+  const notificationService =
+    dependencies.notificationService ??
+    new NotificationService({
+      repository: new InMemoryNotificationRepository(),
+      profileRepository: dependencies.profileRepository,
+      env,
+      logger,
+    });
+
   app.use(
     apiRoutes({
       ...dependencies,
       javaService: dependencies.javaService ?? new JavaService(env.JAVA_SERVICE_URL),
       aiService:
         dependencies.aiService ?? new AiService(env.AI_SERVICE_URL, env.AI_UPLOAD_MAX_BYTES),
+      notificationService,
     }),
   );
 
