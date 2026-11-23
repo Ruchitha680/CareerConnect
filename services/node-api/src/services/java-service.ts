@@ -117,6 +117,47 @@ export interface InterviewRecord {
   updatedAt: string;
 }
 
+export interface JobPostingInput {
+  companyId: string;
+  recruiterId: string;
+  title: string;
+  description: string;
+  location: string;
+  workMode: WorkMode;
+  employmentType: EmploymentType;
+  experienceLevel: ExperienceLevel;
+  salaryMin: number;
+  salaryMax: number;
+  status: JobStatus;
+  closesAt?: string;
+  skills: string[];
+}
+
+export interface RecruiterWorkspace {
+  recruiterId: string;
+  postings: number;
+  publishedPostings: number;
+  applicants: number;
+  interviews: number;
+  recentApplicants: ApplicationRecord[];
+}
+
+export interface ResumeAccess {
+  applicationId: string;
+  url: string;
+  fileName: string;
+  expiresInSeconds: number;
+}
+
+export interface AdminAnalytics {
+  jobs: number;
+  publishedJobs: number;
+  reportedJobs: number;
+  applications: number;
+  interviews: number;
+  applicationsByStatus: Record<ApplicationStatus, number>;
+}
+
 type QueryParams = Record<string, string | number | string[] | undefined>;
 
 export class JavaService {
@@ -223,6 +264,108 @@ export class JavaService {
       token,
       { method: "PATCH", body: JSON.stringify({ status }) },
     );
+  }
+
+  async getRecruiterWorkspace(recruiterId: string, token: string): Promise<RecruiterWorkspace> {
+    return this.request<RecruiterWorkspace>(
+      `/api/recruiter/workspace?recruiterId=${encodeURIComponent(recruiterId)}`,
+      token,
+    );
+  }
+
+  async getRecruiterPostings(
+    recruiterId: string,
+    status: JobStatus | undefined,
+    token: string,
+  ): Promise<JobRecord[]> {
+    const query = this.query({ recruiterId, status });
+    return this.request<JobRecord[]>(`/api/recruiter/postings${query}`, token);
+  }
+
+  async createJobPosting(input: JobPostingInput, token: string): Promise<JobRecord> {
+    return this.request<JobRecord>("/api/recruiter/postings", token, {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+  }
+
+  async setJobPostingStatus(id: string, status: JobStatus, token: string): Promise<JobRecord> {
+    return this.request<JobRecord>(
+      `/api/recruiter/postings/${encodeURIComponent(id)}/status`,
+      token,
+      { method: "PATCH", body: JSON.stringify({ status }) },
+    );
+  }
+
+  async getApplicants(
+    recruiterId: string,
+    jobId: string | undefined,
+    status: ApplicationStatus | undefined,
+    token: string,
+  ): Promise<ApplicationRecord[]> {
+    const query = this.query({ recruiterId, jobId, status });
+    return this.request<ApplicationRecord[]>(`/api/recruiter/applications${query}`, token);
+  }
+
+  async updateRecruiterApplicationStatus(
+    id: string,
+    status: ApplicationStatus,
+    token: string,
+  ): Promise<ApplicationRecord> {
+    return this.request<ApplicationRecord>(
+      `/api/recruiter/applications/${encodeURIComponent(id)}/status`,
+      token,
+      { method: "PATCH", body: JSON.stringify({ status }) },
+    );
+  }
+
+  async getResumeAccess(id: string, token: string): Promise<ResumeAccess> {
+    return this.request<ResumeAccess>(
+      `/api/recruiter/applications/${encodeURIComponent(id)}/resume`,
+      token,
+    );
+  }
+
+  async getRecruiterInterviews(recruiterId: string, token: string): Promise<InterviewRecord[]> {
+    return this.request<InterviewRecord[]>(
+      `/api/recruiter/interviews?recruiterId=${encodeURIComponent(recruiterId)}`,
+      token,
+    );
+  }
+
+  async scheduleRecruiterInterview(input: InterviewInput, token: string): Promise<InterviewRecord> {
+    return this.request<InterviewRecord>("/api/recruiter/interviews", token, {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+  }
+
+  async updateRecruiterInterviewStatus(
+    id: string,
+    status: InterviewStatus,
+    token: string,
+  ): Promise<InterviewRecord> {
+    return this.request<InterviewRecord>(
+      `/api/recruiter/interviews/${encodeURIComponent(id)}/status`,
+      token,
+      { method: "PATCH", body: JSON.stringify({ status }) },
+    );
+  }
+
+  async getAdminAnalytics(token: string): Promise<AdminAnalytics> {
+    return this.request<AdminAnalytics>("/api/admin/analytics", token);
+  }
+
+  async getModeratedJobs(status: JobStatus | undefined, token: string): Promise<JobRecord[]> {
+    const query = this.query({ status });
+    return this.request<JobRecord[]>(`/api/admin/jobs${query}`, token);
+  }
+
+  async moderateJob(id: string, status: JobStatus, token: string): Promise<JobRecord> {
+    return this.request<JobRecord>(`/api/admin/jobs/${encodeURIComponent(id)}/status`, token, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    });
   }
 
   private query(params: QueryParams): string {
