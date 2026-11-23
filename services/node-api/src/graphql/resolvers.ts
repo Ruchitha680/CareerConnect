@@ -12,6 +12,8 @@ import {
   interviewInputSchema,
   interviewStatusSchema,
   jobFiltersSchema,
+  jobPostingInputSchema,
+  jobStatusSchema,
   noteInputSchema,
   profileInputSchema,
 } from "./validators";
@@ -42,6 +44,22 @@ function requireManager(context: GraphQLContext): void {
   if (!hasRole(context, "RECRUITER") && !hasRole(context, "ADMIN")) {
     throw new ForbiddenError("Only recruiters and admins can manage statuses or interviews");
   }
+}
+
+function requireRecruiter(context: GraphQLContext): void {
+  if (!hasRole(context, "RECRUITER") && !hasRole(context, "ADMIN")) {
+    throw new ForbiddenError("Only recruiters and admins can access recruiting workspaces");
+  }
+}
+
+function requireAdmin(context: GraphQLContext): void {
+  if (!hasRole(context, "ADMIN")) {
+    throw new ForbiddenError("Only admins can moderate jobs or view platform analytics");
+  }
+}
+
+function optionalId(value: unknown): string | undefined {
+  return value === undefined || value === null ? undefined : idSchema.parse(value);
 }
 
 function assertSelfOrAdmin(userId: string, context: GraphQLContext): void {
@@ -91,6 +109,55 @@ export function createResolvers(
         javaService.getApplications(context.identity.userId, context.token),
       interviews: (_parent, _args, context) =>
         javaService.getInterviews(context.identity.userId, context.token),
+      recruiterWorkspace: (_parent, args, context) => {
+        requireRecruiter(context);
+        return javaService.getRecruiterWorkspace(idSchema.parse(args.recruiterId), context.token);
+      },
+      recruiterPostings: (_parent, args, context) => {
+        requireRecruiter(context);
+        const status =
+          args.status === undefined || args.status === null
+            ? undefined
+            : jobStatusSchema.parse(args.status);
+        return javaService.getRecruiterPostings(
+          idSchema.parse(args.recruiterId),
+          status,
+          context.token,
+        );
+      },
+      applicants: (_parent, args, context) => {
+        requireRecruiter(context);
+        const status =
+          args.status === undefined || args.status === null
+            ? undefined
+            : applicationStatusSchema.parse(args.status);
+        return javaService.getApplicants(
+          idSchema.parse(args.recruiterId),
+          optionalId(args.jobId),
+          status,
+          context.token,
+        );
+      },
+      resumeAccess: (_parent, args, context) => {
+        requireRecruiter(context);
+        return javaService.getResumeAccess(idSchema.parse(args.applicationId), context.token);
+      },
+      recruiterInterviews: (_parent, args, context) => {
+        requireRecruiter(context);
+        return javaService.getRecruiterInterviews(idSchema.parse(args.recruiterId), context.token);
+      },
+      adminAnalytics: (_parent, _args, context) => {
+        requireAdmin(context);
+        return javaService.getAdminAnalytics(context.token);
+      },
+      moderatedJobs: (_parent, args, context) => {
+        requireAdmin(context);
+        const status =
+          args.status === undefined || args.status === null
+            ? undefined
+            : jobStatusSchema.parse(args.status);
+        return javaService.getModeratedJobs(status, context.token);
+      },
     },
     Mutation: {
       updateMyProfile: (_parent, args, context) => {
@@ -149,9 +216,50 @@ export function createResolvers(
         const status = interviewStatusSchema.parse(args.status);
         return javaService.updateInterviewStatus(id, status, context.token);
       },
+      createJobPosting: (_parent, args, context) => {
+        requireRecruiter(context);
+        const input = jobPostingInputSchema.parse(args.input);
+        return javaService.createJobPosting(input, context.token);
+      },
+      setJobPostingStatus: (_parent, args, context) => {
+        requireRecruiter(context);
+        const id = idSchema.parse(args.id);
+        const status = jobStatusSchema.parse(args.status);
+        return javaService.setJobPostingStatus(id, status, context.token);
+      },
+      updateApplicantStatus: (_parent, args, context) => {
+        requireRecruiter(context);
+        const id = idSchema.parse(args.id);
+        const status = applicationStatusSchema.parse(args.status);
+        return javaService.updateRecruiterApplicationStatus(id, status, context.token);
+      },
+      scheduleRecruiterInterview: (_parent, args, context) => {
+        requireRecruiter(context);
+        const input = interviewInputSchema.parse(args.input);
+        return javaService.scheduleRecruiterInterview(input, context.token);
+      },
+      updateRecruiterInterviewStatus: (_parent, args, context) => {
+        requireRecruiter(context);
+        const id = idSchema.parse(args.id);
+        const status = interviewStatusSchema.parse(args.status);
+        return javaService.updateRecruiterInterviewStatus(id, status, context.token);
+      },
+      moderateJob: (_parent, args, context) => {
+        requireAdmin(context);
+        const id = idSchema.parse(args.id);
+        const status = jobStatusSchema.parse(args.status);
+        return javaService.moderateJob(id, status, context.token);
+      },
     },
     Profile: {
       links: (parent) => toProfileLinks(parent as ProfileResponse),
+    },
+    AdminAnalytics: {
+      applicationsByStatus: (parent) => {
+        const counts = (parent as { applicationsByStatus?: Record<string, number> })
+          .applicationsByStatus;
+        return Object.entries(counts ?? {}).map(([key, count]) => ({ key, count }));
+      },
     },
   };
 }
