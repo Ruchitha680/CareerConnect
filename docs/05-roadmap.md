@@ -17,7 +17,7 @@ current one is verified. Branch names are used when branch-based work is request
 | 10  | Recruiter and admin         | `phase/10-recruiter-admin`         | Recruiter dashboard, postings, applicants, resume access, status updates, interviews; admin moderation and analytics                            | `v0.10.0` | Done    |
 | 11  | React Native app            | `phase/11-mobile-rn`               | Expo app: auth, jobs, apply, tracker, resume, interview prep, notifications, profile                                                            | `v0.11.0` | Done    |
 | 12  | Flutter demo                | `phase/12-mobile-flutter`          | Flutter login, search, details, apply against the same APIs                                                                                     | `v0.12.0` | Done    |
-| 13  | Notifications and analytics | `phase/13-notifications-analytics` | In-app/email/FCM notifications, reminders, analytics dashboard with charts                                                                      | `v0.13.0` | Planned |
+| 13  | Notifications and analytics | `phase/13-notifications-analytics` | In-app/email/FCM notifications, reminders, analytics dashboard with charts                                                                      | `v0.13.0` | Done    |
 | 14  | Testing and hardening       | `phase/14-testing-hardening`       | Full unit/integration/auth suites, security review, accessibility and performance passes                                                        | `v0.14.0` | Planned |
 | 15  | Docker and CI/CD            | `phase/15-docker-cicd`             | Service Dockerfiles, full compose stack, multi-job GitHub Actions, image builds                                                                 | `v0.15.0` | Planned |
 | 16  | Deployment and docs         | `phase/16-deployment`              | Render deployment, environment guide, API/GraphQL docs, README, resume description, interview Q&A                                               | `v1.0.0`  | Planned |
@@ -134,6 +134,16 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] Bearer auth and the shared error shape are handled in one injectable API client.
 - [x] Loading, empty and error states are explicit in the widgets.
 - [x] Flutter analyze is clean and 15 API/UI tests pass.
+
+## Phase 13 exit criteria (met)
+
+- [x] Notification repository adapters cover in-memory tests and the existing engagement tables.
+- [x] In-app, email (Nodemailer/Mailpit) and Expo push delivery are injectable and optional.
+- [x] Status and interview mutations publish deduplicated notifications.
+- [x] Interview reminders can be generated from upcoming Java interviews.
+- [x] Web inbox and Expo screen list, register and mark notifications read.
+- [x] Admin analytics shows Recharts charts for stages, notification types and daily events.
+- [x] Node 58, web 56 and Expo 41 tests pass with no cloud services required.
 
 ## Sequencing notes
 
