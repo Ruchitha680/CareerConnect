@@ -70,6 +70,30 @@ export const interviewInputSchema = z
   })
   .strict();
 
+export const jobStatusSchema = z.enum(["DRAFT", "PUBLISHED", "CLOSED", "REPORTED"]);
+
+export const jobPostingInputSchema = z
+  .object({
+    companyId: idSchema,
+    recruiterId: idSchema,
+    title: z.string().trim().min(1).max(160),
+    description: z.string().trim().min(1).max(8000),
+    location: z.string().trim().min(1).max(160),
+    workMode: z.enum(["ONSITE", "REMOTE", "HYBRID"]),
+    employmentType: z.enum(["FULL_TIME", "PART_TIME", "CONTRACT", "INTERNSHIP"]),
+    experienceLevel: z.enum(["ENTRY", "JUNIOR", "MID", "SENIOR", "LEAD"]),
+    salaryMin: z.number().min(0),
+    salaryMax: z.number().min(0),
+    status: jobStatusSchema,
+    closesAt: z.string().trim().min(1).optional(),
+    skills: z.array(z.string().trim().min(1).max(60)).max(30),
+  })
+  .strict()
+  .refine((value) => value.salaryMax >= value.salaryMin, {
+    message: "salaryMax must be greater than or equal to salaryMin",
+    path: ["salaryMax"],
+  });
+
 export const applicationStatusSchema = z.enum([
   "APPLIED",
   "ASSESSMENT",
