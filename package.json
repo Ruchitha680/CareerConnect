@@ -5,6 +5,7 @@
   "description": "CareerConnect - smart job search and career management platform (monorepo)",
   "workspaces": [
     "apps/web",
+    "apps/mobile-react-native",
     "packages/*",
     "services/node-api"
   ],
@@ -40,7 +41,10 @@
     "web:build": "npm run build --workspace @careerconnect/web",
     "web:typecheck": "npm run typecheck --workspace @careerconnect/web",
     "web:test": "npm run test --workspace @careerconnect/web",
-    "web:dev": "npm run dev --workspace @careerconnect/web"
+    "web:dev": "npm run dev --workspace @careerconnect/web",
+    "mobile:typecheck": "npm run typecheck --workspace @careerconnect/mobile",
+    "mobile:test": "npm run test --workspace @careerconnect/mobile",
+    "mobile:start": "npm run start --workspace @careerconnect/mobile"
   },
   "devDependencies": {
     "mysql2": "^3.14.0",
