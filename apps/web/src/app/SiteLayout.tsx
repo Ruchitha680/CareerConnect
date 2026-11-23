@@ -5,7 +5,7 @@ import { useTheme } from "./ThemeProvider";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme();
-  const { status } = useAuth();
+  const { status, user } = useAuth();
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -63,6 +63,50 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 >
                   Interview prep
                 </NavLink>
+                {user?.role === "RECRUITER" ? (
+                  <>
+                    <NavLink
+                      to="/recruiter"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Recruiter
+                    </NavLink>
+                    <NavLink
+                      to="/recruiter/postings"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Postings
+                    </NavLink>
+                    <NavLink
+                      to="/recruiter/applicants"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Applicants
+                    </NavLink>
+                    <NavLink
+                      to="/recruiter/interviews"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Interviews
+                    </NavLink>
+                  </>
+                ) : null}
+                {user?.role === "ADMIN" ? (
+                  <>
+                    <NavLink
+                      to="/admin/moderation"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Moderation
+                    </NavLink>
+                    <NavLink
+                      to="/admin/analytics"
+                      className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Analytics
+                    </NavLink>
+                  </>
+                ) : null}
               </>
             ) : null}
             {status === "anonymous" ? (
