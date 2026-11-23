@@ -4,6 +4,7 @@ import { BadRequestError } from "../errors/app-error";
 import { requireIdentity } from "../middleware/require-identity";
 import type { ProfileRepository } from "../repositories/profile-repository";
 import type { JavaService } from "../services/java-service";
+import type { NotificationService } from "../services/notification-service";
 import type { TokenService } from "../security/token-service";
 import type { GraphQLContext } from "../graphql/context";
 import { formatGraphQLError } from "../graphql/errors";
@@ -17,6 +18,7 @@ export interface GraphQLRouteDependencies {
   profileRepository: ProfileRepository;
   javaService: JavaService;
   tokenService: TokenService;
+  notificationService: NotificationService;
 }
 
 export function graphqlRoutes(dependencies: GraphQLRouteDependencies): Router {
