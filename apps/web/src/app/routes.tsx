@@ -1,10 +1,13 @@
 import { Route, Routes } from "react-router-dom";
+import { AdminAnalyticsPage } from "../features/admin/AdminAnalyticsPage";
+import { AdminModerationPage } from "../features/admin/AdminModerationPage";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
 import { InterviewPrepPage } from "../features/interview/InterviewPrepPage";
 import { InterviewSessionPage } from "../features/interview/InterviewSessionPage";
 import { ForgotPasswordPage } from "../features/auth/ForgotPasswordPage";
 import { LoginPage } from "../features/auth/LoginPage";
 import { ProtectedRoute } from "../features/auth/ProtectedRoute";
+import { RequireRole } from "../features/auth/RequireRole";
 import { RegisterPage } from "../features/auth/RegisterPage";
 import { ResetPasswordPage } from "../features/auth/ResetPasswordPage";
 import { VerifyEmailPage } from "../features/auth/VerifyEmailPage";
@@ -12,6 +15,10 @@ import { JobDetailsPage } from "../features/jobs/JobDetailsPage";
 import { JobsPage } from "../features/jobs/JobsPage";
 import { SavedJobsPage } from "../features/jobs/SavedJobsPage";
 import { LandingPage } from "../features/landing/LandingPage";
+import { ApplicantsPage } from "../features/recruiter/ApplicantsPage";
+import { InterviewsPage } from "../features/recruiter/InterviewsPage";
+import { PostingsPage } from "../features/recruiter/PostingsPage";
+import { RecruiterDashboardPage } from "../features/recruiter/RecruiterDashboardPage";
 import { ResumeAnalysisPage } from "../features/resume/ResumeAnalysisPage";
 import { ResumePage } from "../features/resume/ResumePage";
 import { ApplicationDetailPage } from "../features/tracker/ApplicationDetailPage";
@@ -38,6 +45,16 @@ export function AppRoutes() {
         <Route path="/resume/:id" element={<ResumeAnalysisPage />} />
         <Route path="/interview-prep" element={<InterviewPrepPage />} />
         <Route path="/interview-prep/:id" element={<InterviewSessionPage />} />
+        <Route element={<RequireRole roles={["RECRUITER"]} />}>
+          <Route path="/recruiter" element={<RecruiterDashboardPage />} />
+          <Route path="/recruiter/postings" element={<PostingsPage />} />
+          <Route path="/recruiter/applicants" element={<ApplicantsPage />} />
+          <Route path="/recruiter/interviews" element={<InterviewsPage />} />
+        </Route>
+        <Route element={<RequireRole roles={["ADMIN"]} />}>
+          <Route path="/admin/moderation" element={<AdminModerationPage />} />
+          <Route path="/admin/analytics" element={<AdminAnalyticsPage />} />
+        </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
