@@ -20,6 +20,7 @@ Start with the architecture, then read the phase note for what was actually buil
 | [phase-08-graphql-apollo.md](phase-08-graphql-apollo.md)     | Phase 8 GraphQL BFF, Apollo Client, dashboard queries and mutations  |
 | [phase-09-resume-ai.md](phase-09-resume-ai.md)               | Phase 9 PDF upload, scoring, interview practice and private history  |
 | [phase-10-recruiter-admin.md](phase-10-recruiter-admin.md)   | Phase 10 recruiter workspace, applicants, moderation and analytics   |
+| [phase-11-mobile-rn.md](phase-11-mobile-rn.md)               | Phase 11 Expo client, secure tokens, jobs, tracker and AI flows      |
 
 Phase notes are added as each phase completes:
 
