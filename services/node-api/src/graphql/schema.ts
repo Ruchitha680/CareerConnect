@@ -151,6 +151,36 @@ export const typeDefs = `
     recommendedJobs: [Job!]!
   }
 
+  type RecruiterWorkspace {
+    recruiterId: ID!
+    postings: Int!
+    publishedPostings: Int!
+    applicants: Int!
+    interviews: Int!
+    recentApplicants: [Application!]!
+  }
+
+  type ResumeAccess {
+    applicationId: ID!
+    url: String!
+    fileName: String!
+    expiresInSeconds: Int!
+  }
+
+  type StatusCount {
+    key: ApplicationStatus!
+    count: Int!
+  }
+
+  type AdminAnalytics {
+    jobs: Int!
+    publishedJobs: Int!
+    reportedJobs: Int!
+    applications: Int!
+    interviews: Int!
+    applicationsByStatus: [StatusCount!]!
+  }
+
   input JobFiltersInput {
     query: String
     location: String
@@ -202,6 +232,22 @@ export const typeDefs = `
     notes: String
   }
 
+  input JobPostingInput {
+    companyId: ID!
+    recruiterId: ID!
+    title: String!
+    description: String!
+    location: String!
+    workMode: WorkMode!
+    employmentType: EmploymentType!
+    experienceLevel: ExperienceLevel!
+    salaryMin: Int!
+    salaryMax: Int!
+    status: JobStatus!
+    closesAt: String
+    skills: [String!]!
+  }
+
   type Query {
     me: Profile!
     dashboard: Dashboard!
@@ -210,6 +256,13 @@ export const typeDefs = `
     savedJobs: [Job!]!
     applications: [Application!]!
     interviews: [Interview!]!
+    recruiterWorkspace(recruiterId: ID!): RecruiterWorkspace!
+    recruiterPostings(recruiterId: ID!, status: JobStatus): [Job!]!
+    applicants(recruiterId: ID!, jobId: ID, status: ApplicationStatus): [Application!]!
+    resumeAccess(applicationId: ID!): ResumeAccess!
+    recruiterInterviews(recruiterId: ID!): [Interview!]!
+    adminAnalytics: AdminAnalytics!
+    moderatedJobs(status: JobStatus): [Job!]!
   }
 
   type Mutation {
@@ -221,5 +274,11 @@ export const typeDefs = `
     addApplicationNote(id: ID!, input: NoteInput!): ApplicationNote!
     scheduleInterview(input: InterviewInput!): Interview!
     updateInterviewStatus(id: ID!, status: InterviewStatus!): Interview!
+    createJobPosting(input: JobPostingInput!): Job!
+    setJobPostingStatus(id: ID!, status: JobStatus!): Job!
+    updateApplicantStatus(id: ID!, status: ApplicationStatus!): Application!
+    scheduleRecruiterInterview(input: InterviewInput!): Interview!
+    updateRecruiterInterviewStatus(id: ID!, status: InterviewStatus!): Interview!
+    moderateJob(id: ID!, status: JobStatus!): Job!
   }
 `;
