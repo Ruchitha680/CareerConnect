@@ -24,6 +24,7 @@ Start with the architecture, then read the phase note for what was actually buil
 | [phase-12-flutter-demo.md](phase-12-flutter-demo.md)                       | Phase 12 Flutter demo, API reuse, login, search and apply            |
 | [phase-13-notifications-analytics.md](phase-13-notifications-analytics.md) | Phase 13 notifications, reminders, delivery adapters and charts      |
 | [phase-14-testing-hardening.md](phase-14-testing-hardening.md)             | Phase 14 full suite, 429 rate limits and accessibility pass          |
+| [phase-15-docker-cicd.md](phase-15-docker-cicd.md)                         | Phase 15 Dockerfiles, full compose stack and CI image builds         |
 
 Phase notes are added as each phase completes:
 
