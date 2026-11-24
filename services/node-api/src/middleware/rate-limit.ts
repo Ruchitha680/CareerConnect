@@ -1,30 +1,50 @@
-import type { Request, RequestHandler } from "express";
-import { BadRequestError } from "../errors/app-error";
-import type { Env } from "../config/env";
+import type { Request, RequestHandler, Response } from "express";
+import { TooManyRequestsError } from "../errors/app-error";
+
+export interface RateLimitOptions {
+  max: number;
+  windowMs: number;
+}
 
 interface Bucket {
   count: number;
   resetAt: number;
 }
 
-export function rateLimit(
-  env: Pick<Env, "AUTH_RATE_LIMIT_MAX" | "AUTH_RATE_LIMIT_WINDOW_MS">,
-): RequestHandler {
+const MAX_BUCKETS = 1000;
+
+export function rateLimit({ max, windowMs }: RateLimitOptions): RequestHandler {
   const buckets = new Map<string, Bucket>();
 
-  return (req: Request, _res, next) => {
+  return (req: Request, res: Response, next) => {
     const key = req.ip ?? "unknown";
     const now = Date.now();
+
+    for (const [entryKey, bucket] of buckets) {
+      if (bucket.resetAt <= now) {
+        buckets.delete(entryKey);
+      }
+    }
+
     const bucket = buckets.get(key);
-    if (!bucket || bucket.resetAt <= now) {
-      buckets.set(key, { count: 1, resetAt: now + env.AUTH_RATE_LIMIT_WINDOW_MS });
+    if (!bucket) {
+      if (buckets.size >= MAX_BUCKETS) {
+        const oldest = buckets.keys().next().value;
+        if (oldest !== undefined) {
+          buckets.delete(oldest);
+        }
+      }
+      buckets.set(key, { count: 1, resetAt: now + windowMs });
       next();
       return;
     }
-    if (bucket.count >= env.AUTH_RATE_LIMIT_MAX) {
-      next(new BadRequestError("Too many authentication attempts; try again shortly"));
+
+    if (bucket.count >= max) {
+      res.setHeader("Retry-After", Math.ceil((bucket.resetAt - now) / 1000));
+      next(new TooManyRequestsError());
       return;
     }
+
     bucket.count += 1;
     next();
   };

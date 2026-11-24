@@ -1,6 +1,7 @@
 import { Router } from "express";
 import type { Env } from "../config/env";
 import { aiController } from "../controllers/ai-controller";
+import { rateLimit } from "../middleware/rate-limit";
 import { rawMultipart } from "../middleware/raw-multipart";
 import { requireIdentity } from "../middleware/require-identity";
 import { requireRole } from "../middleware/require-role";
@@ -11,6 +12,7 @@ export function aiRoutes(env: Env, tokenService: TokenService, service: AiServic
   const router = Router();
   const controller = aiController(service);
 
+  router.use(rateLimit({ max: env.RATE_LIMIT_MAX, windowMs: env.RATE_LIMIT_WINDOW_MS }));
   router.use(requireIdentity(tokenService));
   router.use(requireRole("JOB_SEEKER"));
 

@@ -149,6 +149,6 @@ test("admin analytics page shows platform counts", async () => {
 
   expect(await screen.findByText("30")).toBeInTheDocument();
   expect(screen.getByText("APPLIED")).toBeInTheDocument();
-  expect(screen.getByText("Notifications by type")).toBeInTheDocument();
-  expect(screen.getByText("12")).toBeInTheDocument();
+  expect(await screen.findByText("Notifications by type")).toBeInTheDocument();
+  expect(await screen.findByText("12")).toBeInTheDocument();
 });

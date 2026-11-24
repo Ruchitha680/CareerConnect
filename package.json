@@ -44,6 +44,7 @@
     "web:dev": "npm run dev --workspace @careerconnect/web",
     "mobile:typecheck": "npm run typecheck --workspace @careerconnect/mobile",
     "mobile:test": "npm run test --workspace @careerconnect/mobile",
+    "test:all": "npm run node:typecheck && npm run node:test && npm run web:typecheck && npm run web:test && npm run mobile:typecheck && npm run mobile:test && npm run java:test && npm run ai:test && npm run flutter:analyze && npm run flutter:test",
     "mobile:start": "npm run start --workspace @careerconnect/mobile",
     "flutter:analyze": "cd apps/mobile-flutter && flutter analyze",
     "flutter:test": "cd apps/mobile-flutter && flutter test",
