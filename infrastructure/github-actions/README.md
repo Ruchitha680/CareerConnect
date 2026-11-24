@@ -3,11 +3,11 @@
 GitHub only executes workflow files from `.github/workflows/`. That is a platform rule,
 so the working CI pipeline lives there:
 
-- `.github/workflows/ci.yml` - repository checks and compose validation
-- later phases add web, Node, Java, Python and Docker jobs to the same file
+- `.github/workflows/ci.yml` - repository checks, all test suites, compose validation and image builds
 
-This folder holds reusable workflow documentation and, in Phase 15, reusable workflow
-files referenced by `.github/workflows/` via `uses: ./.github/workflows/<file>`.
+This folder holds notes about the CI layout. The executable workflows live in
+`.github/workflows/` because GitHub only runs files from that directory. Phase 15 adds a
+`docker-build` job that builds every application image from a clean checkout.
 
 ## CI philosophy
 
