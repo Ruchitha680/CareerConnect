@@ -19,7 +19,7 @@ current one is verified. Branch names are used when branch-based work is request
 | 12  | Flutter demo                | `phase/12-mobile-flutter`          | Flutter login, search, details, apply against the same APIs                                                                                     | `v0.12.0` | Done    |
 | 13  | Notifications and analytics | `phase/13-notifications-analytics` | In-app/email/FCM notifications, reminders, analytics dashboard with charts                                                                      | `v0.13.0` | Done    |
 | 14  | Testing and hardening       | `phase/14-testing-hardening`       | Full unit/integration/auth suites, security review, accessibility and performance passes                                                        | `v0.14.0` | Done    |
-| 15  | Docker and CI/CD            | `phase/15-docker-cicd`             | Service Dockerfiles, full compose stack, multi-job GitHub Actions, image builds                                                                 | `v0.15.0` | Planned |
+| 15  | Docker and CI/CD            | `phase/15-docker-cicd`             | Service Dockerfiles, full compose stack, multi-job GitHub Actions, image builds                                                                 | `v0.15.0` | Done    |
 | 16  | Deployment and docs         | `phase/16-deployment`              | Render deployment, environment guide, API/GraphQL docs, README, resume description, interview Q&A                                               | `v1.0.0`  | Planned |
 
 ## Phase 1 exit criteria (met)
@@ -153,6 +153,15 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] Rate-limit buckets expire and are capped to avoid unbounded memory use.
 - [x] Web layout has a working skip link and labelled navigation/theme controls.
 - [x] Node 60, web 57, Expo 41, Java 42, Python 26 and Flutter 15 tests pass.
+
+## Phase 15 exit criteria (met)
+
+- [x] Node, Java, Python and web have production-style multi-stage Dockerfiles.
+- [x] Compose starts databases, Mailpit, migrations, APIs and the web app as one stack.
+- [x] Database setup runs once before the APIs start; seed data is loaded automatically.
+- [x] `npm run images:build` builds all four images from the repository root.
+- [x] CI validates compose and builds every image from a clean checkout.
+- [x] No cloud credentials or paid services are required.
 
 ## Sequencing notes
 
