@@ -1,0 +1,16 @@
+.git
+**/node_modules
+**/dist
+**/build
+**/coverage
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/target
+**/.dart_tool
+**/.firebase
+uploads
+secrets
+.env
+.env.*
+!.env.example
