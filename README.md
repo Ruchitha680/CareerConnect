@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 14 (testing and hardening) complete. Phase 15 (Docker and CI/CD) is next.
+> **Status:** Phase 15 (Docker and CI/CD) complete. Phase 16 (deployment and docs) is next.
 
 ## What the platform will do
 
@@ -163,6 +163,7 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 | [docs/phase-12-flutter-demo.md](docs/phase-12-flutter-demo.md)                       | Phase 12 Flutter demo client                                    |
 | [docs/phase-13-notifications-analytics.md](docs/phase-13-notifications-analytics.md) | Phase 13 notifications, reminders and analytics charts          |
 | [docs/phase-14-testing-hardening.md](docs/phase-14-testing-hardening.md)             | Phase 14 full-suite command, rate limits and accessibility pass |
+| [docs/phase-15-docker-cicd.md](docs/phase-15-docker-cicd.md)                         | Phase 15 Dockerfiles, full compose stack and CI image builds    |
 
 ## Working rules
 
