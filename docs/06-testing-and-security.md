@@ -33,7 +33,8 @@ per critical flow.
 | 13    | Notification fan-out tests; analytics math tests                                                           |
 | 14    | `npm run test:all` green; security checklist reviewed; no flaky tests; skip link and 429 limits tested     |
 | 15    | CI runs every suite; images build from a clean checkout                                                    |
-| 16    | Smoke tests against the deployed environment                                                               |
+| 16    | Deployment Blueprint reviewed and manual smoke steps documented                                            |
+| 17    | `npm run deploy:smoke` passes against the deployed environment                                             |
 
 ## 3. Testing rules
 
