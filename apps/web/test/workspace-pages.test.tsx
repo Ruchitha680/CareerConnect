@@ -4,6 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { AdminAnalyticsPage } from "../src/features/admin/AdminAnalyticsPage";
 import { useAuth } from "../src/features/auth/AuthProvider";
+import { ENGAGEMENT_ANALYTICS_QUERY } from "../src/features/graphql/notifications";
 import {
   ADMIN_ANALYTICS_QUERY,
   RECRUITER_POSTINGS_QUERY,
@@ -121,10 +122,33 @@ test("admin analytics page shows platform counts", async () => {
         },
       },
     },
+    {
+      request: { query: ENGAGEMENT_ANALYTICS_QUERY },
+      result: {
+        data: {
+          engagementAnalytics: {
+            __typename: "EngagementAnalytics",
+            notificationsTotal: 12,
+            unreadNotifications: 3,
+            deviceTokens: 4,
+            notificationsByType: [
+              { __typename: "NamedCount", key: "APPLICATION_STATUS", count: 8 },
+              { __typename: "NamedCount", key: "INTERVIEW_REMINDER", count: 4 },
+            ],
+            eventsByDay: [
+              { __typename: "NamedCount", key: "2026-02-01", count: 1 },
+              { __typename: "NamedCount", key: "2026-02-02", count: 2 },
+            ],
+          },
+        },
+      },
+    },
   ];
 
   renderWithMocks(<AdminAnalyticsPage />, mocks);
 
   expect(await screen.findByText("30")).toBeInTheDocument();
   expect(screen.getByText("APPLIED")).toBeInTheDocument();
+  expect(await screen.findByText("Notifications by type")).toBeInTheDocument();
+  expect(await screen.findByText("12")).toBeInTheDocument();
 });

@@ -1,0 +1,151 @@
+version: "1"
+
+databases:
+  - name: careerconnect-postgres
+    databaseName: careerconnect
+    user: careerconnect
+    region: oregon
+    plan: free
+    postgresMajorVersion: "18"
+
+services:
+  - type: cron
+    name: careerconnect-db-setup
+    runtime: docker
+    region: oregon
+    plan: starter
+    schedule: "0 3 * * *"
+    dockerfilePath: ./database/postgres/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: careerconnect-postgres
+          property: connectionString
+
+  - type: web
+    name: careerconnect-node-api
+    runtime: docker
+    region: oregon
+    plan: free
+    dockerfilePath: ./services/node-api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    disk:
+      name: careerconnect-jwt-keys
+      mountPath: /app/services/node-api/secrets
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "4000"
+      - key: NODE_API_PORT
+        value: "4000"
+      - key: NODE_ENV
+        value: production
+      - key: WEB_ORIGIN
+        sync: false
+      - key: DB_URL
+        fromDatabase:
+          name: careerconnect-postgres
+          property: connectionString
+      - key: DATABASE_URL
+        fromDatabase:
+          name: careerconnect-postgres
+          property: connectionString
+      - key: JAVA_SERVICE_URL
+        value: http://careerconnect-java-jobs:8081
+      - key: AI_SERVICE_URL
+        value: http://careerconnect-python-ai:8000
+      - key: JWT_ISSUER
+        value: careerconnect-node-api
+      - key: JWT_AUDIENCE
+        value: careerconnect-clients
+      - key: AI_UPLOAD_MAX_BYTES
+        value: "10485760"
+      - key: SMTP_ENABLED
+        value: "false"
+      - key: PUSH_ENABLED
+        value: "false"
+      - key: DEV_RETURN_EMAIL_TOKENS
+        value: "false"
+
+  - type: web
+    name: careerconnect-java-jobs
+    runtime: docker
+    region: oregon
+    plan: free
+    dockerfilePath: ./services/java-job-service/Dockerfile
+    dockerContext: .
+    healthCheckPath: /v3/api-docs
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PORT
+        value: "8081"
+      - key: JAVA_PORT
+        value: "8081"
+      - key: JAVA_DB_URL
+        sync: false
+      - key: DB_USER
+        fromDatabase:
+          name: careerconnect-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: careerconnect-postgres
+          property: password
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: JWKS_URI
+        value: http://careerconnect-node-api:4000/.well-known/jwks.json
+      - key: JWT_ISSUER
+        value: careerconnect-node-api
+      - key: JWT_AUDIENCE
+        value: careerconnect-clients
+
+  - type: web
+    name: careerconnect-python-ai
+    runtime: docker
+    region: oregon
+    plan: free
+    dockerfilePath: ./services/python-ai-service/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: JWKS_URL
+        value: http://careerconnect-node-api:4000/.well-known/jwks.json
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: careerconnect_ai
+      - key: AI_PROVIDER
+        value: offline
+      - key: JWT_ISSUER
+        value: careerconnect-node-api
+      - key: JWT_AUDIENCE
+        value: careerconnect-clients
+      - key: WEB_ORIGIN
+        sync: false
+      - key: UPLOAD_DIR
+        value: /app/uploads
+      - key: MAX_UPLOAD_BYTES
+        value: "10485760"
+
+  - type: web
+    name: careerconnect-web
+    runtime: static
+    buildCommand: npm ci && npm run web:build
+    staticPublishPath: ./apps/web/dist
+    autoDeployTrigger: checksPass
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_JAVA_URL
+        sync: false

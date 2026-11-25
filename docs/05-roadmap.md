@@ -3,24 +3,25 @@
 Each phase adds working code, tests, docs and a demo. The next phase does not start until the
 current one is verified. Branch names are used when branch-based work is requested.
 
-| #   | Phase                       | Branch                             | Main deliverables                                                                                                                               | Tag       | Status  |
-| --- | --------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- |
-| 1   | Foundation                  | `phase/01-foundation`              | Architecture, monorepo layout, tooling, checks, compose skeleton, CI skeleton, docs                                                             | `v0.1.0`  | Done    |
-| 2   | Database design             | `phase/02-database`                | Postgres/Mongo/MySQL schemas, migrations, seed data, ER diagrams, indexes                                                                       | `v0.2.0`  | Done    |
-| 3   | Java job service            | `phase/03-java-job-service`        | Spring Boot jobs CRUD, search/filters, pagination, validation, exceptions, Swagger, JUnit/Mockito                                               | `v0.3.0`  | Done    |
-| 4   | Node API                    | `phase/04-node-api`                | Express modular service, profiles, custom errors, logging, Postman collection                                                                   | `v0.4.0`  | Done    |
-| 5   | Auth and RBAC               | `phase/05-auth-rbac`               | Register/login/logout, email verification, reset, refresh rotation, RS256/JWKS, Google login (optional), Java resource server, protected routes | `v0.5.0`  | Done    |
-| 6   | Web foundation              | `phase/06-web-foundation`          | React app shell, Tailwind design system, routing, theme (dark/light), auth pages, loading/error/empty states                                    | `v0.6.0`  | Done    |
-| 7   | Jobs and tracker            | `phase/07-jobs-tracker`            | Job search UI, details, save, apply, tracker CRUD, notes, interview dates, saved jobs                                                           | `v0.7.0`  | Done    |
-| 8   | GraphQL and Apollo          | `phase/08-graphql-apollo`          | Schema, queries, mutations, resolvers, validation, error format, Apollo Client dashboard                                                        | `v0.8.0`  | Done    |
-| 9   | Resume and AI               | `phase/09-resume-ai`               | PDF upload/view, extraction, skills, scoring, suggestions, question generation, answer evaluation, history                                      | `v0.9.0`  | Done    |
-| 10  | Recruiter and admin         | `phase/10-recruiter-admin`         | Recruiter dashboard, postings, applicants, resume access, status updates, interviews; admin moderation and analytics                            | `v0.10.0` | Done    |
-| 11  | React Native app            | `phase/11-mobile-rn`               | Expo app: auth, jobs, apply, tracker, resume, interview prep, notifications, profile                                                            | `v0.11.0` | Planned |
-| 12  | Flutter demo                | `phase/12-mobile-flutter`          | Flutter login, search, details, apply against the same APIs                                                                                     | `v0.12.0` | Planned |
-| 13  | Notifications and analytics | `phase/13-notifications-analytics` | In-app/email/FCM notifications, reminders, analytics dashboard with charts                                                                      | `v0.13.0` | Planned |
-| 14  | Testing and hardening       | `phase/14-testing-hardening`       | Full unit/integration/auth suites, security review, accessibility and performance passes                                                        | `v0.14.0` | Planned |
-| 15  | Docker and CI/CD            | `phase/15-docker-cicd`             | Service Dockerfiles, full compose stack, multi-job GitHub Actions, image builds                                                                 | `v0.15.0` | Planned |
-| 16  | Deployment and docs         | `phase/16-deployment`              | Render deployment, environment guide, API/GraphQL docs, README, resume description, interview Q&A                                               | `v1.0.0`  | Planned |
+| #   | Phase                       | Branch                             | Main deliverables                                                                                                                               | Tag       | Status |
+| --- | --------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------ |
+| 1   | Foundation                  | `phase/01-foundation`              | Architecture, monorepo layout, tooling, checks, compose skeleton, CI skeleton, docs                                                             | `v0.1.0`  | Done   |
+| 2   | Database design             | `phase/02-database`                | Postgres/Mongo/MySQL schemas, migrations, seed data, ER diagrams, indexes                                                                       | `v0.2.0`  | Done   |
+| 3   | Java job service            | `phase/03-java-job-service`        | Spring Boot jobs CRUD, search/filters, pagination, validation, exceptions, Swagger, JUnit/Mockito                                               | `v0.3.0`  | Done   |
+| 4   | Node API                    | `phase/04-node-api`                | Express modular service, profiles, custom errors, logging, Postman collection                                                                   | `v0.4.0`  | Done   |
+| 5   | Auth and RBAC               | `phase/05-auth-rbac`               | Register/login/logout, email verification, reset, refresh rotation, RS256/JWKS, Google login (optional), Java resource server, protected routes | `v0.5.0`  | Done   |
+| 6   | Web foundation              | `phase/06-web-foundation`          | React app shell, Tailwind design system, routing, theme (dark/light), auth pages, loading/error/empty states                                    | `v0.6.0`  | Done   |
+| 7   | Jobs and tracker            | `phase/07-jobs-tracker`            | Job search UI, details, save, apply, tracker CRUD, notes, interview dates, saved jobs                                                           | `v0.7.0`  | Done   |
+| 8   | GraphQL and Apollo          | `phase/08-graphql-apollo`          | Schema, queries, mutations, resolvers, validation, error format, Apollo Client dashboard                                                        | `v0.8.0`  | Done   |
+| 9   | Resume and AI               | `phase/09-resume-ai`               | PDF upload/view, extraction, skills, scoring, suggestions, question generation, answer evaluation, history                                      | `v0.9.0`  | Done   |
+| 10  | Recruiter and admin         | `phase/10-recruiter-admin`         | Recruiter dashboard, postings, applicants, resume access, status updates, interviews; admin moderation and analytics                            | `v0.10.0` | Done   |
+| 11  | React Native app            | `phase/11-mobile-rn`               | Expo app: auth, jobs, apply, tracker, resume, interview prep, notifications, profile                                                            | `v0.11.0` | Done   |
+| 12  | Flutter demo                | `phase/12-mobile-flutter`          | Flutter login, search, details, apply against the same APIs                                                                                     | `v0.12.0` | Done   |
+| 13  | Notifications and analytics | `phase/13-notifications-analytics` | In-app/email/FCM notifications, reminders, analytics dashboard with charts                                                                      | `v0.13.0` | Done   |
+| 14  | Testing and hardening       | `phase/14-testing-hardening`       | Full unit/integration/auth suites, security review, accessibility and performance passes                                                        | `v0.14.0` | Done   |
+| 15  | Docker and CI/CD            | `phase/15-docker-cicd`             | Service Dockerfiles, full compose stack, multi-job GitHub Actions, image builds                                                                 | `v0.15.0` | Done   |
+| 16  | Deployment and docs         | `phase/16-deployment`              | Render deployment, environment guide, API/GraphQL docs, README, resume description, interview Q&A                                               | `v1.0.0`  | Done   |
+| 17  | Deployment smoke tests      | `phase/17-deployment-smoke`        | Automated HTTP checks for deployed Node, Java, Python and web URLs; configurable runner                                                         | `v1.1.0`  | Done   |
 
 ## Phase 1 exit criteria (met)
 
@@ -116,9 +117,75 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] Route-level role guards hide and protect recruiter/admin pages.
 - [x] Java, Node and web tests cover ownership, admin-only access and the new GraphQL/web flows.
 
+## Phase 11 exit criteria (met)
+
+- [x] Expo + TypeScript app is an npm workspace with typecheck, Jest and CI jobs.
+- [x] Refresh token is stored in SecureStore and the access token stays in memory.
+- [x] Protected routes cover login, register, jobs, apply, tracker and profile.
+- [x] Resume upload/analysis and interview practice call the existing Node BFF.
+- [x] Interview reminders and push-token registration use Expo Notifications.
+- [x] GraphQL dashboard counts use the existing Apollo schema.
+- [x] Mobile API, notification and UI tests pass (35 tests).
+
+## Phase 12 exit criteria (met)
+
+- [x] Flutter app runs with `http` and `provider`, and has analyze/test scripts in CI.
+- [x] Login, job search with filters, job details and apply work against the same APIs.
+- [x] Configurable Node/Java base URLs are supplied through `--dart-define`.
+- [x] Bearer auth and the shared error shape are handled in one injectable API client.
+- [x] Loading, empty and error states are explicit in the widgets.
+- [x] Flutter analyze is clean and 15 API/UI tests pass.
+
+## Phase 13 exit criteria (met)
+
+- [x] Notification repository adapters cover in-memory tests and the existing engagement tables.
+- [x] In-app, email (Nodemailer/Mailpit) and Expo push delivery are injectable and optional.
+- [x] Status and interview mutations publish deduplicated notifications.
+- [x] Interview reminders can be generated from upcoming Java interviews.
+- [x] Web inbox and Expo screen list, register and mark notifications read.
+- [x] Admin analytics shows Recharts charts for stages, notification types and daily events.
+- [x] Node 58, web 56 and Expo 41 tests pass with no cloud services required.
+
+## Phase 14 exit criteria (met)
+
+- [x] `npm run test:all` runs every typecheck and test suite from a clean checkout.
+- [x] Flaky admin analytics test waits for both GraphQL queries.
+- [x] Rate-limited requests return `429 RATE_LIMITED` with `Retry-After`; AI routes are limited.
+- [x] Rate-limit buckets expire and are capped to avoid unbounded memory use.
+- [x] Web layout has a working skip link and labelled navigation/theme controls.
+- [x] Node 60, web 57, Expo 41, Java 42, Python 26 and Flutter 15 tests pass.
+
+## Phase 15 exit criteria (met)
+
+- [x] Node, Java, Python and web have production-style multi-stage Dockerfiles.
+- [x] Compose starts databases, Mailpit, migrations, APIs and the web app as one stack.
+- [x] Database setup runs once before the APIs start; seed data is loaded automatically.
+- [x] `npm run images:build` builds all four images from the repository root.
+- [x] CI validates compose and builds every image from a clean checkout.
+- [x] No cloud credentials or paid services are required.
+
+## Phase 16 exit criteria (met)
+
+- [x] `render.yaml` defines PostgreSQL, setup cron, three Docker services and a static web site.
+- [x] Secret values are supplied through `sync: false` prompts or `fromDatabase` references.
+- [x] Health checks cover Node, Java and Python; the static site has an SPA rewrite.
+- [x] `npm run deploy:check` validates the Blueprint shape and is wired into `npm run check` and CI.
+- [x] Phase note covers environment variables, first-deploy order, operations and interview Q&A.
+- [x] API/GraphQL reference and resume description are written and linked from the README and docs index.
+- [x] No cloud credentials are committed and the no-Amazon-services rule still passes.
+
+## Phase 17 exit criteria (met)
+
+- [x] `npm run deploy:smoke` checks Node health/JWKS, Java docs, Python health and web/SPA routes.
+- [x] Base URLs and timeout are configurable through `SMOKE_*` environment variables.
+- [x] The runner reports each check and exits non-zero when any check fails.
+- [x] `.env.example`, README, docs index and testing guide document the new command.
+- [x] The runner passes against a local mock and `npm run check` passes.
+
 ## Sequencing notes
 
 - Phase 2 precedes code so every service starts against real schemas.
 - Phase 5 precedes UI features so nothing is built against temporary auth.
 - Phase 8 follows Phase 7 because GraphQL aggregates data that must already exist.
 - Phase 14 is a dedicated hardening pass, not a substitute for per-phase tests.
+- Phase 17 follows Phase 16 because it verifies the deployed stack described there.

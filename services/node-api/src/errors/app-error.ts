@@ -55,6 +55,12 @@ export class PayloadTooLargeError extends AppError {
   }
 }
 
+export class TooManyRequestsError extends AppError {
+  constructor(message = "Too many requests; try again shortly") {
+    super(429, "RATE_LIMITED", message);
+  }
+}
+
 export class ServiceUnavailableError extends AppError {
   constructor(message = "The AI service is unavailable; please try again") {
     super(503, "UPSTREAM_UNAVAILABLE", message);

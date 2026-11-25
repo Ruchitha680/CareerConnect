@@ -35,6 +35,13 @@ const envSchema = z.object({
   DEV_RETURN_EMAIL_TOKENS: z.enum(["true", "false"]).default("true"),
   AUTH_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(10),
   AUTH_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().min(1000).default(60000),
+  RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(100),
+  RATE_LIMIT_WINDOW_MS: z.coerce.number().int().min(1000).default(60000),
+  SMTP_ENABLED: z.enum(["true", "false"]).default("false"),
+  SMTP_HOST: z.string().min(1).default("localhost"),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(1025),
+  SMTP_FROM: z.string().min(1).default("no-reply@careerconnect.local"),
+  PUSH_ENABLED: z.enum(["true", "false"]).default("false"),
 });
 
 export type Env = z.infer<typeof envSchema> & { databaseUrl: string };

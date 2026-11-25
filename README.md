@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 10 (recruiter and admin) complete. Phase 11 (React Native app) is next.
+> **Status:** All 17 phases complete (v1.1.0). Verify a deployment with `npm run deploy:smoke`.
 
 ## What the platform will do
 
@@ -115,7 +115,7 @@ npm install                 # install root tooling and workspace packages
 cp .env.example .env        # local settings (optional; defaults are safe)
 python3 -m venv services/python-ai-service/.venv
 services/python-ai-service/.venv/bin/pip install -r services/python-ai-service/requirements.txt
-npm run check               # typecheck + structure + no-cloud rule + formatting
+npm run check               # typecheck + structure + no-cloud + deploy config + formatting
 npm run db:config           # validate the compose file
 npm run db:up               # start databases (requires Docker Desktop)
 
@@ -130,31 +130,52 @@ npm run node:test           # Express Jest + Supertest tests
 npm run web:typecheck       # React TypeScript types
 npm run web:test            # React Testing Library tests
 npm run web:build           # Production bundle in apps/web/dist
+npm run mobile:typecheck    # Expo TypeScript types
+npm run mobile:test         # Expo Jest tests
+npm run flutter:analyze     # Flutter static analysis
+npm run flutter:test        # Flutter widget/API tests
 ```
 
-Ports: web `5173`, Node API `4000`, Java `8081`, Python `8000`, Postgres `5433`,
+Ports: web `5173` (dev) / `8080` (stack), Node API `4000`, Java `8081`, Python `8000`, Postgres `5433`,
 MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 
 ## Documentation
 
-| Document                                                               | Contents                                                        |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------- |
-| [docs/01-architecture.md](docs/01-architecture.md)                     | System context, service boundaries, auth flow, data ownership   |
-| [docs/02-tech-choices.md](docs/02-tech-choices.md)                     | Every technology, where it is used, why                         |
-| [docs/03-decisions.md](docs/03-decisions.md)                           | Decision records and trade-offs                                 |
-| [docs/04-workflow.md](docs/04-workflow.md)                             | Branches, commits, checks, definition of done                   |
-| [docs/05-roadmap.md](docs/05-roadmap.md)                               | 16 phases, deliverables, tags                                   |
-| [docs/06-testing-and-security.md](docs/06-testing-and-security.md)     | Test strategy and security controls                             |
-| [docs/phase-01-foundation.md](docs/phase-01-foundation.md)             | Phase 1 teaching notes and interview Q&A                        |
-| [docs/phase-02-database.md](docs/phase-02-database.md)                 | Phase 2 schema design, migrations and interview Q&A             |
-| [docs/phase-03-java-job-service.md](docs/phase-03-java-job-service.md) | Phase 3 REST service, JPA mapping and interview Q&A             |
-| [docs/phase-04-node-api.md](docs/phase-04-node-api.md)                 | Phase 4 Express service, profiles, errors, logging, Q&A         |
-| [docs/phase-05-auth-rbac.md](docs/phase-05-auth-rbac.md)               | Phase 5 auth, JWT/JWKS, refresh rotation and RBAC               |
-| [docs/phase-06-web-foundation.md](docs/phase-06-web-foundation.md)     | Phase 6 React shell, theme, routing, auth pages and states      |
-| [docs/phase-07-jobs-tracker.md](docs/phase-07-jobs-tracker.md)         | Phase 7 jobs, saved jobs, apply, tracker, notes, interviews     |
-| [docs/phase-08-graphql-apollo.md](docs/phase-08-graphql-apollo.md)     | Phase 8 GraphQL BFF, Apollo dashboard, queries and mutations    |
-| [docs/phase-09-resume-ai.md](docs/phase-09-resume-ai.md)               | Phase 9 PDF upload, scoring, interview practice and history     |
-| [docs/phase-10-recruiter-admin.md](docs/phase-10-recruiter-admin.md)   | Phase 10 recruiter workspace, applicants, moderation, analytics |
+| Document                                                                             | Contents                                                        |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| [docs/01-architecture.md](docs/01-architecture.md)                                   | System context, service boundaries, auth flow, data ownership   |
+| [docs/02-tech-choices.md](docs/02-tech-choices.md)                                   | Every technology, where it is used, why                         |
+| [docs/03-decisions.md](docs/03-decisions.md)                                         | Decision records and trade-offs                                 |
+| [docs/04-workflow.md](docs/04-workflow.md)                                           | Branches, commits, checks, definition of done                   |
+| [docs/05-roadmap.md](docs/05-roadmap.md)                                             | 16 phases, deliverables, tags                                   |
+| [docs/06-testing-and-security.md](docs/06-testing-and-security.md)                   | Test strategy and security controls                             |
+| [docs/phase-01-foundation.md](docs/phase-01-foundation.md)                           | Phase 1 teaching notes and interview Q&A                        |
+| [docs/phase-02-database.md](docs/phase-02-database.md)                               | Phase 2 schema design, migrations and interview Q&A             |
+| [docs/phase-03-java-job-service.md](docs/phase-03-java-job-service.md)               | Phase 3 REST service, JPA mapping and interview Q&A             |
+| [docs/phase-04-node-api.md](docs/phase-04-node-api.md)                               | Phase 4 Express service, profiles, errors, logging, Q&A         |
+| [docs/phase-05-auth-rbac.md](docs/phase-05-auth-rbac.md)                             | Phase 5 auth, JWT/JWKS, refresh rotation and RBAC               |
+| [docs/phase-06-web-foundation.md](docs/phase-06-web-foundation.md)                   | Phase 6 React shell, theme, routing, auth pages and states      |
+| [docs/phase-07-jobs-tracker.md](docs/phase-07-jobs-tracker.md)                       | Phase 7 jobs, saved jobs, apply, tracker, notes, interviews     |
+| [docs/phase-08-graphql-apollo.md](docs/phase-08-graphql-apollo.md)                   | Phase 8 GraphQL BFF, Apollo dashboard, queries and mutations    |
+| [docs/phase-09-resume-ai.md](docs/phase-09-resume-ai.md)                             | Phase 9 PDF upload, scoring, interview practice and history     |
+| [docs/phase-10-recruiter-admin.md](docs/phase-10-recruiter-admin.md)                 | Phase 10 recruiter workspace, applicants, moderation, analytics |
+| [docs/phase-11-mobile-rn.md](docs/phase-11-mobile-rn.md)                             | Phase 11 Expo mobile client                                     |
+| [docs/phase-12-flutter-demo.md](docs/phase-12-flutter-demo.md)                       | Phase 12 Flutter demo client                                    |
+| [docs/phase-13-notifications-analytics.md](docs/phase-13-notifications-analytics.md) | Phase 13 notifications, reminders and analytics charts          |
+| [docs/phase-14-testing-hardening.md](docs/phase-14-testing-hardening.md)             | Phase 14 full-suite command, rate limits and accessibility pass |
+| [docs/phase-15-docker-cicd.md](docs/phase-15-docker-cicd.md)                         | Phase 15 Dockerfiles, full compose stack and CI image builds    |
+| [docs/phase-16-deployment.md](docs/phase-16-deployment.md)                           | Phase 16 Render Blueprint, env guide and interview Q&A          |
+| [docs/phase-17-deployment-smoke.md](docs/phase-17-deployment-smoke.md)               | Phase 17 post-deploy smoke runner                               |
+| [docs/api-reference.md](docs/api-reference.md)                                       | REST endpoints, GraphQL operations, auth and error shapes       |
+| [docs/resume-description.md](docs/resume-description.md)                             | Resume summary, bullets and interview-ready one-liner           |
+
+## Deployment
+
+`render.yaml` defines the Render Blueprint for managed PostgreSQL, the database setup cron,
+three Docker services and the static React site. Validate it locally with
+`npm run deploy:check`, then follow [docs/phase-16-deployment.md](docs/phase-16-deployment.md)
+for the environment prompts and first-deploy order. After deployment, run
+`npm run deploy:smoke` with the `SMOKE_*` URLs for your environment.
 
 ## Working rules
 

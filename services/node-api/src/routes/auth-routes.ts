@@ -19,7 +19,7 @@ export function authRoutes(env: Env, authService: AuthService, tokenService: Tok
   const router = Router();
   const controller = authController(authService, env);
 
-  router.use(rateLimit(env));
+  router.use(rateLimit({ max: env.AUTH_RATE_LIMIT_MAX, windowMs: env.AUTH_RATE_LIMIT_WINDOW_MS }));
 
   router.post("/register", validateBody(registerSchema), controller.register);
   router.post("/verify-email", validateBody(tokenSchema), controller.verifyEmail);

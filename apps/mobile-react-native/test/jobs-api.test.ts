@@ -1,0 +1,62 @@
+import {
+  getJob,
+  listSavedJobs,
+  saveJob,
+  searchJobs,
+  unsaveJob,
+} from "../src/features/jobs/jobs-api";
+import { fakeResponse, job } from "./fixtures";
+
+function mockFetch(response: Response): jest.Mock {
+  const mock = jest.fn().mockResolvedValue(response);
+  global.fetch = mock as unknown as typeof fetch;
+  return mock;
+}
+
+describe("jobs API", () => {
+  test("builds the Java search query with filters and skills", async () => {
+    const fetchMock = mockFetch(fakeResponse({ content: [job], totalElements: 1 }));
+
+    await searchJobs(
+      { query: "java", location: "remote", skills: ["Java", "Spring"], page: 2, size: 10 },
+      "access-1",
+    );
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      "http://localhost:8081/api/jobs?query=java&location=remote&page=2&size=10&skills=Java&skills=Spring",
+    );
+    const init = fetchMock.mock.calls[0][1] as RequestInit;
+    expect((init.headers as Record<string, string>).Authorization).toBe("Bearer access-1");
+  });
+
+  test("gets a job by encoded id", async () => {
+    const fetchMock = mockFetch(fakeResponse(job));
+
+    await getJob("job/1", "access-1");
+
+    expect(fetchMock.mock.calls[0][0]).toBe("http://localhost:8081/api/jobs/job%2F1");
+  });
+
+  test("lists saved jobs for a seeker", async () => {
+    const fetchMock = mockFetch(fakeResponse([job]));
+
+    await listSavedJobs("seeker 1", "access-1");
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      "http://localhost:8081/api/jobs/saved?userId=seeker%201",
+    );
+  });
+
+  test("saves and unsaves a job with the right methods", async () => {
+    const fetchMock = mockFetch(fakeResponse(null, 204));
+
+    await saveJob("job-1", "seeker-1", "access-1");
+    await unsaveJob("job-1", "seeker-1", "access-1");
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      "http://localhost:8081/api/jobs/job-1/save?userId=seeker-1",
+    );
+    expect((fetchMock.mock.calls[0][1] as RequestInit).method).toBe("POST");
+    expect((fetchMock.mock.calls[1][1] as RequestInit).method).toBe("DELETE");
+  });
+});

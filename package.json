@@ -5,6 +5,7 @@
   "description": "CareerConnect - smart job search and career management platform (monorepo)",
   "workspaces": [
     "apps/web",
+    "apps/mobile-react-native",
     "packages/*",
     "services/node-api"
   ],
@@ -17,10 +18,16 @@
     "format:check": "prettier --check .",
     "check:structure": "node scripts/check-structure.mjs",
     "check:no-aws": "node scripts/check-no-aws.mjs",
-    "check": "npm run typecheck && npm run check:structure && npm run check:no-aws && npm run format:check",
+    "deploy:check": "node scripts/check-deploy-config.mjs",
+    "deploy:smoke": "node scripts/smoke-deployment.mjs",
+    "check": "npm run typecheck && npm run check:structure && npm run check:no-aws && npm run deploy:check && npm run format:check",
     "db:config": "docker compose -f infrastructure/docker/docker-compose.yml config",
     "db:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
     "db:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
+    "images:build": "docker build -f services/node-api/Dockerfile -t careerconnect/node-api:local . && docker build -f services/java-job-service/Dockerfile -t careerconnect/java-job-service:local . && docker build -f services/python-ai-service/Dockerfile -t careerconnect/python-ai-service:local . && docker build -f apps/web/Dockerfile -t careerconnect/web:local .",
+    "stack:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d --build",
+    "stack:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
+    "stack:logs": "docker compose -f infrastructure/docker/docker-compose.yml logs -f",
     "db:setup": "node database/postgres/setup.mjs",
     "db:setup:fresh": "node database/postgres/setup.mjs --fresh",
     "db:verify": "node database/postgres/verify.mjs",
@@ -40,7 +47,14 @@
     "web:build": "npm run build --workspace @careerconnect/web",
     "web:typecheck": "npm run typecheck --workspace @careerconnect/web",
     "web:test": "npm run test --workspace @careerconnect/web",
-    "web:dev": "npm run dev --workspace @careerconnect/web"
+    "web:dev": "npm run dev --workspace @careerconnect/web",
+    "mobile:typecheck": "npm run typecheck --workspace @careerconnect/mobile",
+    "mobile:test": "npm run test --workspace @careerconnect/mobile",
+    "test:all": "npm run node:typecheck && npm run node:test && npm run web:typecheck && npm run web:test && npm run mobile:typecheck && npm run mobile:test && npm run java:test && npm run ai:test && npm run flutter:analyze && npm run flutter:test",
+    "mobile:start": "npm run start --workspace @careerconnect/mobile",
+    "flutter:analyze": "cd apps/mobile-flutter && flutter analyze",
+    "flutter:test": "cd apps/mobile-flutter && flutter test",
+    "flutter:run": "cd apps/mobile-flutter && flutter run"
   },
   "devDependencies": {
     "mysql2": "^3.14.0",

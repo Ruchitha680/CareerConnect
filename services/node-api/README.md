@@ -4,7 +4,7 @@ Owns platform services and acts as the **identity provider** for the whole syste
 
 **Phase:** 4 (Express foundation, profiles, errors, logging), 5 (auth/RBAC), 7 (tracker),
 8 (GraphQL), 9 (resume and AI BFF), 10 (recruiter/admin BFF), 13 (notifications). Phases 4, 5, 7,
-8, 9 and 10 are implemented.
+8, 9, 10 and 13 are implemented.
 
 ## Phases 4 and 5 are implemented
 
@@ -45,6 +45,16 @@ Owns platform services and acts as the **identity provider** for the whole syste
 - `jobPostingInputSchema` and `jobStatusSchema` validate new mutation inputs.
 - `JavaService` forwards the bearer token to `/api/recruiter/**` and `/api/admin/**`; Java remains
   the owner of recruiter-data authorization.
+
+## Phase 13 notifications and analytics
+
+- `/api/notifications` exposes list, unread count, read, device-token, event, reminder-sync and
+  admin analytics endpoints; GraphQL exposes matching operations.
+- `NotificationService` creates deduplicated in-app records and best-effort email/push deliveries.
+- `PgNotificationRepository` uses the existing `engagement` schema; `createApp` defaults to the
+  in-memory adapter so tests and local UI work without a database.
+- `SMTP_ENABLED`, `SMTP_PORT`, `SMTP_FROM` and `PUSH_ENABLED` control optional delivery adapters.
+- Status and interview mutations publish notifications without failing the originating mutation.
 
 ## Responsibilities
 
