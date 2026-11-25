@@ -68,7 +68,8 @@ flowchart LR
 5. Open `careerconnect-db-setup` in the Render dashboard and trigger the cron once manually.
    It runs `node database/postgres/setup.mjs`, which creates `identity`, `engagement` and `jobs`
    schemas plus demo data. It also runs nightly at 03:00 UTC.
-6. Check `GET /health` on Node, `GET /v3/api-docs` on Java and `GET /health` on Python.
+6. Check `GET /health` on Node, `GET /v3/api-docs` on Java and `GET /health` on Python, or run
+   `npm run deploy:smoke` with the four `SMOKE_*` URLs from Phase 17.
 7. Update the prompted URL values with the real Render URLs and redeploy web if they changed.
 8. Register a user, log in, search jobs, save a job and submit a resume to confirm the flows.
 
@@ -137,4 +138,4 @@ missing database references and missing secret prompts. CI runs it with the repo
 
 **Q: What would you improve for real production?**
 A: Add a managed MongoDB and file storage, attach a disk to Python, use paid always-on services,
-add custom domains/TLS, and add smoke tests after deploy.
+and add custom domains/TLS. Phase 17 adds the automated smoke runner.
