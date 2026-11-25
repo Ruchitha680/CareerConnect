@@ -21,6 +21,7 @@ current one is verified. Branch names are used when branch-based work is request
 | 14  | Testing and hardening       | `phase/14-testing-hardening`       | Full unit/integration/auth suites, security review, accessibility and performance passes                                                        | `v0.14.0` | Done   |
 | 15  | Docker and CI/CD            | `phase/15-docker-cicd`             | Service Dockerfiles, full compose stack, multi-job GitHub Actions, image builds                                                                 | `v0.15.0` | Done   |
 | 16  | Deployment and docs         | `phase/16-deployment`              | Render deployment, environment guide, API/GraphQL docs, README, resume description, interview Q&A                                               | `v1.0.0`  | Done   |
+| 17  | Deployment smoke tests      | `phase/17-deployment-smoke`        | Automated HTTP checks for deployed Node, Java, Python and web URLs; configurable runner                                                         | `v1.1.0`  | Done   |
 
 ## Phase 1 exit criteria (met)
 
@@ -173,9 +174,18 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] API/GraphQL reference and resume description are written and linked from the README and docs index.
 - [x] No cloud credentials are committed and the no-Amazon-services rule still passes.
 
+## Phase 17 exit criteria (met)
+
+- [x] `npm run deploy:smoke` checks Node health/JWKS, Java docs, Python health and web/SPA routes.
+- [x] Base URLs and timeout are configurable through `SMOKE_*` environment variables.
+- [x] The runner reports each check and exits non-zero when any check fails.
+- [x] `.env.example`, README, docs index and testing guide document the new command.
+- [x] The runner passes against a local mock and `npm run check` passes.
+
 ## Sequencing notes
 
 - Phase 2 precedes code so every service starts against real schemas.
 - Phase 5 precedes UI features so nothing is built against temporary auth.
 - Phase 8 follows Phase 7 because GraphQL aggregates data that must already exist.
 - Phase 14 is a dedicated hardening pass, not a substitute for per-phase tests.
+- Phase 17 follows Phase 16 because it verifies the deployed stack described there.
