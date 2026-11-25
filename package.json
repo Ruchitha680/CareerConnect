@@ -44,7 +44,10 @@
     "web:dev": "npm run dev --workspace @careerconnect/web",
     "mobile:typecheck": "npm run typecheck --workspace @careerconnect/mobile",
     "mobile:test": "npm run test --workspace @careerconnect/mobile",
-    "mobile:start": "npm run start --workspace @careerconnect/mobile"
+    "mobile:start": "npm run start --workspace @careerconnect/mobile",
+    "flutter:analyze": "cd apps/mobile-flutter && flutter analyze",
+    "flutter:test": "cd apps/mobile-flutter && flutter test",
+    "flutter:run": "cd apps/mobile-flutter && flutter run"
   },
   "devDependencies": {
     "mysql2": "^3.14.0",

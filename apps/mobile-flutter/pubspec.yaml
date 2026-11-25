@@ -1,0 +1,21 @@
+name: careerconnect_demo
+description: Focused Flutter client demonstrating CareerConnect API reuse.
+publish_to: "none"
+version: 0.12.0+12
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.6.0
+  provider: ^6.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^6.1.0
+
+flutter:
+  uses-material-design: true

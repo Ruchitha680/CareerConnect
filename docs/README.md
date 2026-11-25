@@ -21,6 +21,7 @@ Start with the architecture, then read the phase note for what was actually buil
 | [phase-09-resume-ai.md](phase-09-resume-ai.md)               | Phase 9 PDF upload, scoring, interview practice and private history  |
 | [phase-10-recruiter-admin.md](phase-10-recruiter-admin.md)   | Phase 10 recruiter workspace, applicants, moderation and analytics   |
 | [phase-11-mobile-rn.md](phase-11-mobile-rn.md)               | Phase 11 Expo client, secure tokens, jobs, tracker and AI flows      |
+| [phase-12-flutter-demo.md](phase-12-flutter-demo.md)         | Phase 12 Flutter demo, API reuse, login, search and apply            |
 
 Phase notes are added as each phase completes:
 

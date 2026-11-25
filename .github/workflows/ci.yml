@@ -111,6 +111,32 @@ jobs:
       - name: Run Jest and React Native Testing Library tests
         run: npm run mobile:test
 
+  flutter-demo-tests:
+    name: Flutter demo tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Flutter 3.41.8
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.41.8"
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        working-directory: apps/mobile-flutter
+        run: flutter pub get
+
+      - name: Analyze Flutter demo
+        working-directory: apps/mobile-flutter
+        run: flutter analyze
+
+      - name: Run Flutter tests
+        working-directory: apps/mobile-flutter
+        run: flutter test
+
   java-tests:
     name: Java job service tests
     runs-on: ubuntu-latest

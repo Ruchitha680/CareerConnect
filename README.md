@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 11 (React Native app) complete. Phase 12 (Flutter demo) is next.
+> **Status:** Phase 12 (Flutter demo) complete. Phase 13 (notifications and analytics) is next.
 
 ## What the platform will do
 
