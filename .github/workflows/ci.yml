@@ -33,6 +33,9 @@ jobs:
       - name: Verify no Amazon-hosted services
         run: npm run check:no-aws
 
+      - name: Validate Render Blueprint
+        run: npm run deploy:check
+
       - name: Check formatting
         run: npm run format:check
 
