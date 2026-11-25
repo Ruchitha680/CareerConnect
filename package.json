@@ -19,6 +19,7 @@
     "check:structure": "node scripts/check-structure.mjs",
     "check:no-aws": "node scripts/check-no-aws.mjs",
     "deploy:check": "node scripts/check-deploy-config.mjs",
+    "deploy:smoke": "node scripts/smoke-deployment.mjs",
     "check": "npm run typecheck && npm run check:structure && npm run check:no-aws && npm run deploy:check && npm run format:check",
     "db:config": "docker compose -f infrastructure/docker/docker-compose.yml config",
     "db:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
