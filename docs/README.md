@@ -25,10 +25,13 @@ Start with the architecture, then read the phase note for what was actually buil
 | [phase-13-notifications-analytics.md](phase-13-notifications-analytics.md) | Phase 13 notifications, reminders, delivery adapters and charts      |
 | [phase-14-testing-hardening.md](phase-14-testing-hardening.md)             | Phase 14 full suite, 429 rate limits and accessibility pass          |
 | [phase-15-docker-cicd.md](phase-15-docker-cicd.md)                         | Phase 15 Dockerfiles, full compose stack and CI image builds         |
+| [phase-16-deployment.md](phase-16-deployment.md)                           | Phase 16 Render Blueprint, env guide, deploy steps and interview Q&A |
+| [api-reference.md](api-reference.md)                                       | REST endpoints, GraphQL queries/mutations, auth and error shapes     |
+| [resume-description.md](resume-description.md)                             | Resume summary, bullets and interview-ready one-liner                |
 
 Phase notes are added as each phase completes:
 
-- ... through `phase-16-deployment.md`
+- All 16 phases are documented.
 
 Each note follows the same structure: what we built, why, which technology, how it works,
 how the frontend reaches the backend, how the backend reaches the database, and how to verify it.
