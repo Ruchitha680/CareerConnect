@@ -15,7 +15,7 @@ current one is verified. Branch names are used when branch-based work is request
 | 8   | GraphQL and Apollo          | `phase/08-graphql-apollo`          | Schema, queries, mutations, resolvers, validation, error format, Apollo Client dashboard                                                        | `v0.8.0`  | Done    |
 | 9   | Resume and AI               | `phase/09-resume-ai`               | PDF upload/view, extraction, skills, scoring, suggestions, question generation, answer evaluation, history                                      | `v0.9.0`  | Done    |
 | 10  | Recruiter and admin         | `phase/10-recruiter-admin`         | Recruiter dashboard, postings, applicants, resume access, status updates, interviews; admin moderation and analytics                            | `v0.10.0` | Done    |
-| 11  | React Native app            | `phase/11-mobile-rn`               | Expo app: auth, jobs, apply, tracker, resume, interview prep, notifications, profile                                                            | `v0.11.0` | Planned |
+| 11  | React Native app            | `phase/11-mobile-rn`               | Expo app: auth, jobs, apply, tracker, resume, interview prep, notifications, profile                                                            | `v0.11.0` | Done    |
 | 12  | Flutter demo                | `phase/12-mobile-flutter`          | Flutter login, search, details, apply against the same APIs                                                                                     | `v0.12.0` | Planned |
 | 13  | Notifications and analytics | `phase/13-notifications-analytics` | In-app/email/FCM notifications, reminders, analytics dashboard with charts                                                                      | `v0.13.0` | Planned |
 | 14  | Testing and hardening       | `phase/14-testing-hardening`       | Full unit/integration/auth suites, security review, accessibility and performance passes                                                        | `v0.14.0` | Planned |
@@ -115,6 +115,16 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] Admins can view analytics, review reported jobs and publish or close moderated postings.
 - [x] Route-level role guards hide and protect recruiter/admin pages.
 - [x] Java, Node and web tests cover ownership, admin-only access and the new GraphQL/web flows.
+
+## Phase 11 exit criteria (met)
+
+- [x] Expo + TypeScript app is an npm workspace with typecheck, Jest and CI jobs.
+- [x] Refresh token is stored in SecureStore and the access token stays in memory.
+- [x] Protected routes cover login, register, jobs, apply, tracker and profile.
+- [x] Resume upload/analysis and interview practice call the existing Node BFF.
+- [x] Interview reminders and push-token registration use Expo Notifications.
+- [x] GraphQL dashboard counts use the existing Apollo schema.
+- [x] Mobile API, notification and UI tests pass (35 tests).
 
 ## Sequencing notes
 

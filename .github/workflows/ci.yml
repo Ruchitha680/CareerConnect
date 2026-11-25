@@ -89,6 +89,28 @@ jobs:
       - name: Run Jest and Testing Library tests
         run: npm run web:test
 
+  mobile-tests:
+    name: Expo mobile app tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck mobile app
+        run: npm run mobile:typecheck
+
+      - name: Run Jest and React Native Testing Library tests
+        run: npm run mobile:test
+
   java-tests:
     name: Java job service tests
     runs-on: ubuntu-latest
