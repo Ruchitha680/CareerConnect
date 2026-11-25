@@ -18,7 +18,7 @@ current one is verified. Branch names are used when branch-based work is request
 | 11  | React Native app            | `phase/11-mobile-rn`               | Expo app: auth, jobs, apply, tracker, resume, interview prep, notifications, profile                                                            | `v0.11.0` | Done    |
 | 12  | Flutter demo                | `phase/12-mobile-flutter`          | Flutter login, search, details, apply against the same APIs                                                                                     | `v0.12.0` | Done    |
 | 13  | Notifications and analytics | `phase/13-notifications-analytics` | In-app/email/FCM notifications, reminders, analytics dashboard with charts                                                                      | `v0.13.0` | Done    |
-| 14  | Testing and hardening       | `phase/14-testing-hardening`       | Full unit/integration/auth suites, security review, accessibility and performance passes                                                        | `v0.14.0` | Planned |
+| 14  | Testing and hardening       | `phase/14-testing-hardening`       | Full unit/integration/auth suites, security review, accessibility and performance passes                                                        | `v0.14.0` | Done    |
 | 15  | Docker and CI/CD            | `phase/15-docker-cicd`             | Service Dockerfiles, full compose stack, multi-job GitHub Actions, image builds                                                                 | `v0.15.0` | Planned |
 | 16  | Deployment and docs         | `phase/16-deployment`              | Render deployment, environment guide, API/GraphQL docs, README, resume description, interview Q&A                                               | `v1.0.0`  | Planned |
 
@@ -144,6 +144,15 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] Web inbox and Expo screen list, register and mark notifications read.
 - [x] Admin analytics shows Recharts charts for stages, notification types and daily events.
 - [x] Node 58, web 56 and Expo 41 tests pass with no cloud services required.
+
+## Phase 14 exit criteria (met)
+
+- [x] `npm run test:all` runs every typecheck and test suite from a clean checkout.
+- [x] Flaky admin analytics test waits for both GraphQL queries.
+- [x] Rate-limited requests return `429 RATE_LIMITED` with `Retry-After`; AI routes are limited.
+- [x] Rate-limit buckets expire and are capped to avoid unbounded memory use.
+- [x] Web layout has a working skip link and labelled navigation/theme controls.
+- [x] Node 60, web 57, Expo 41, Java 42, Python 26 and Flutter 15 tests pass.
 
 ## Sequencing notes
 
