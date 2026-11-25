@@ -181,6 +181,34 @@ export const typeDefs = `
     applicationsByStatus: [StatusCount!]!
   }
 
+  type Notification {
+    id: ID!
+    type: String!
+    title: String!
+    body: String!
+    readAt: String
+    createdAt: String!
+  }
+
+  type DeviceToken {
+    token: String!
+    platform: String!
+    createdAt: String!
+  }
+
+  type NamedCount {
+    key: String!
+    count: Int!
+  }
+
+  type EngagementAnalytics {
+    notificationsTotal: Int!
+    unreadNotifications: Int!
+    deviceTokens: Int!
+    notificationsByType: [NamedCount!]!
+    eventsByDay: [NamedCount!]!
+  }
+
   input JobFiltersInput {
     query: String
     location: String
@@ -263,6 +291,9 @@ export const typeDefs = `
     recruiterInterviews(recruiterId: ID!): [Interview!]!
     adminAnalytics: AdminAnalytics!
     moderatedJobs(status: JobStatus): [Job!]!
+    notifications(limit: Int = 50): [Notification!]!
+    notificationUnreadCount: Int!
+    engagementAnalytics: EngagementAnalytics!
   }
 
   type Mutation {
@@ -280,5 +311,9 @@ export const typeDefs = `
     scheduleRecruiterInterview(input: InterviewInput!): Interview!
     updateRecruiterInterviewStatus(id: ID!, status: InterviewStatus!): Interview!
     moderateJob(id: ID!, status: JobStatus!): Job!
+    markNotificationRead(id: ID!): Boolean!
+    markAllNotificationsRead: Int!
+    registerDeviceToken(token: String!, platform: String!): Boolean!
+    recordActivityEvent(eventType: String!, metadata: String): Boolean!
   }
 `;

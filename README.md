@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** Phase 12 (Flutter demo) complete. Phase 13 (notifications and analytics) is next.
+> **Status:** Phase 13 (notifications and analytics) complete. Phase 14 (testing and hardening) is next.
 
 ## What the platform will do
 
@@ -130,6 +130,10 @@ npm run node:test           # Express Jest + Supertest tests
 npm run web:typecheck       # React TypeScript types
 npm run web:test            # React Testing Library tests
 npm run web:build           # Production bundle in apps/web/dist
+npm run mobile:typecheck    # Expo TypeScript types
+npm run mobile:test         # Expo Jest tests
+npm run flutter:analyze     # Flutter static analysis
+npm run flutter:test        # Flutter widget/API tests
 ```
 
 Ports: web `5173`, Node API `4000`, Java `8081`, Python `8000`, Postgres `5433`,
@@ -137,24 +141,27 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 
 ## Documentation
 
-| Document                                                               | Contents                                                        |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------- |
-| [docs/01-architecture.md](docs/01-architecture.md)                     | System context, service boundaries, auth flow, data ownership   |
-| [docs/02-tech-choices.md](docs/02-tech-choices.md)                     | Every technology, where it is used, why                         |
-| [docs/03-decisions.md](docs/03-decisions.md)                           | Decision records and trade-offs                                 |
-| [docs/04-workflow.md](docs/04-workflow.md)                             | Branches, commits, checks, definition of done                   |
-| [docs/05-roadmap.md](docs/05-roadmap.md)                               | 16 phases, deliverables, tags                                   |
-| [docs/06-testing-and-security.md](docs/06-testing-and-security.md)     | Test strategy and security controls                             |
-| [docs/phase-01-foundation.md](docs/phase-01-foundation.md)             | Phase 1 teaching notes and interview Q&A                        |
-| [docs/phase-02-database.md](docs/phase-02-database.md)                 | Phase 2 schema design, migrations and interview Q&A             |
-| [docs/phase-03-java-job-service.md](docs/phase-03-java-job-service.md) | Phase 3 REST service, JPA mapping and interview Q&A             |
-| [docs/phase-04-node-api.md](docs/phase-04-node-api.md)                 | Phase 4 Express service, profiles, errors, logging, Q&A         |
-| [docs/phase-05-auth-rbac.md](docs/phase-05-auth-rbac.md)               | Phase 5 auth, JWT/JWKS, refresh rotation and RBAC               |
-| [docs/phase-06-web-foundation.md](docs/phase-06-web-foundation.md)     | Phase 6 React shell, theme, routing, auth pages and states      |
-| [docs/phase-07-jobs-tracker.md](docs/phase-07-jobs-tracker.md)         | Phase 7 jobs, saved jobs, apply, tracker, notes, interviews     |
-| [docs/phase-08-graphql-apollo.md](docs/phase-08-graphql-apollo.md)     | Phase 8 GraphQL BFF, Apollo dashboard, queries and mutations    |
-| [docs/phase-09-resume-ai.md](docs/phase-09-resume-ai.md)               | Phase 9 PDF upload, scoring, interview practice and history     |
-| [docs/phase-10-recruiter-admin.md](docs/phase-10-recruiter-admin.md)   | Phase 10 recruiter workspace, applicants, moderation, analytics |
+| Document                                                                             | Contents                                                        |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| [docs/01-architecture.md](docs/01-architecture.md)                                   | System context, service boundaries, auth flow, data ownership   |
+| [docs/02-tech-choices.md](docs/02-tech-choices.md)                                   | Every technology, where it is used, why                         |
+| [docs/03-decisions.md](docs/03-decisions.md)                                         | Decision records and trade-offs                                 |
+| [docs/04-workflow.md](docs/04-workflow.md)                                           | Branches, commits, checks, definition of done                   |
+| [docs/05-roadmap.md](docs/05-roadmap.md)                                             | 16 phases, deliverables, tags                                   |
+| [docs/06-testing-and-security.md](docs/06-testing-and-security.md)                   | Test strategy and security controls                             |
+| [docs/phase-01-foundation.md](docs/phase-01-foundation.md)                           | Phase 1 teaching notes and interview Q&A                        |
+| [docs/phase-02-database.md](docs/phase-02-database.md)                               | Phase 2 schema design, migrations and interview Q&A             |
+| [docs/phase-03-java-job-service.md](docs/phase-03-java-job-service.md)               | Phase 3 REST service, JPA mapping and interview Q&A             |
+| [docs/phase-04-node-api.md](docs/phase-04-node-api.md)                               | Phase 4 Express service, profiles, errors, logging, Q&A         |
+| [docs/phase-05-auth-rbac.md](docs/phase-05-auth-rbac.md)                             | Phase 5 auth, JWT/JWKS, refresh rotation and RBAC               |
+| [docs/phase-06-web-foundation.md](docs/phase-06-web-foundation.md)                   | Phase 6 React shell, theme, routing, auth pages and states      |
+| [docs/phase-07-jobs-tracker.md](docs/phase-07-jobs-tracker.md)                       | Phase 7 jobs, saved jobs, apply, tracker, notes, interviews     |
+| [docs/phase-08-graphql-apollo.md](docs/phase-08-graphql-apollo.md)                   | Phase 8 GraphQL BFF, Apollo dashboard, queries and mutations    |
+| [docs/phase-09-resume-ai.md](docs/phase-09-resume-ai.md)                             | Phase 9 PDF upload, scoring, interview practice and history     |
+| [docs/phase-10-recruiter-admin.md](docs/phase-10-recruiter-admin.md)                 | Phase 10 recruiter workspace, applicants, moderation, analytics |
+| [docs/phase-11-mobile-rn.md](docs/phase-11-mobile-rn.md)                             | Phase 11 Expo mobile client                                     |
+| [docs/phase-12-flutter-demo.md](docs/phase-12-flutter-demo.md)                       | Phase 12 Flutter demo client                                    |
+| [docs/phase-13-notifications-analytics.md](docs/phase-13-notifications-analytics.md) | Phase 13 notifications, reminders and analytics charts          |
 
 ## Working rules
 

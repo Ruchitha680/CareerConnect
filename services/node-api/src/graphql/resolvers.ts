@@ -1,8 +1,10 @@
-import { ForbiddenError } from "../errors/app-error";
+import { BadRequestError, ForbiddenError } from "../errors/app-error";
 import type { ProfileResponse } from "../models/profile";
 import type { ProfileRepository } from "../repositories/profile-repository";
 import type { JavaService } from "../services/java-service";
+import type { NotificationService } from "../services/notification-service";
 import { ProfileService } from "../services/profile-service";
+import { notificationListQuerySchema, registerDeviceTokenSchema } from "../validators/notification";
 import { profilePatchSchema } from "../validators/profile";
 import type { GraphQLContext } from "./context";
 import {
@@ -28,6 +30,7 @@ type Resolver = (
 export interface ResolverDependencies {
   profileRepository: ProfileRepository;
   javaService: JavaService;
+  notificationService: NotificationService;
 }
 
 function hasRole(context: GraphQLContext, role: "JOB_SEEKER" | "RECRUITER" | "ADMIN"): boolean {
@@ -62,6 +65,32 @@ function optionalId(value: unknown): string | undefined {
   return value === undefined || value === null ? undefined : idSchema.parse(value);
 }
 
+async function bestEffort(task: Promise<unknown>): Promise<void> {
+  try {
+    await task;
+  } catch {
+    return;
+  }
+}
+
+function parseMetadata(value: unknown): Record<string, unknown> {
+  if (value === undefined || value === null) {
+    return {};
+  }
+  if (typeof value !== "string") {
+    throw new BadRequestError("metadata must be a JSON string");
+  }
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      throw new Error("invalid metadata");
+    }
+    return parsed as Record<string, unknown>;
+  } catch {
+    throw new BadRequestError("metadata must be a JSON object");
+  }
+}
+
 function assertSelfOrAdmin(userId: string, context: GraphQLContext): void {
   if (context.identity.userId !== userId && !hasRole(context, "ADMIN")) {
     throw new ForbiddenError("You can only change your own records");
@@ -76,7 +105,7 @@ export function createResolvers(
   dependencies: ResolverDependencies,
 ): Record<string, Record<string, Resolver>> {
   const profileService = new ProfileService(dependencies.profileRepository);
-  const { javaService } = dependencies;
+  const { javaService, notificationService } = dependencies;
 
   return {
     Query: {
@@ -150,6 +179,16 @@ export function createResolvers(
         requireAdmin(context);
         return javaService.getAdminAnalytics(context.token);
       },
+      notifications: (_parent, args, context) => {
+        const limit = notificationListQuerySchema.parse({ limit: args.limit ?? 50 }).limit;
+        return notificationService.list(context.identity.userId, limit, false);
+      },
+      notificationUnreadCount: (_parent, _args, context) =>
+        notificationService.unreadCount(context.identity.userId),
+      engagementAnalytics: (_parent, _args, context) => {
+        requireAdmin(context);
+        return notificationService.analytics();
+      },
       moderatedJobs: (_parent, args, context) => {
         requireAdmin(context);
         const status =
@@ -193,11 +232,13 @@ export function createResolvers(
         assertSelfOrAdmin(input.seekerId, context);
         return javaService.applyToJob(input, context.token);
       },
-      updateApplicationStatus: (_parent, args, context) => {
+      updateApplicationStatus: async (_parent, args, context) => {
         requireManager(context);
         const id = idSchema.parse(args.id);
         const status = applicationStatusSchema.parse(args.status);
-        return javaService.updateApplicationStatus(id, status, context.token);
+        const application = await javaService.updateApplicationStatus(id, status, context.token);
+        await bestEffort(notificationService.notifyApplicationStatus(application));
+        return application;
       },
       addApplicationNote: (_parent, args, context) => {
         const id = idSchema.parse(args.id);
@@ -205,16 +246,21 @@ export function createResolvers(
         assertSelfOrAdmin(input.authorId, context);
         return javaService.addNote(id, input, context.token);
       },
-      scheduleInterview: (_parent, args, context) => {
+      scheduleInterview: async (_parent, args, context) => {
         requireManager(context);
         const input = interviewInputSchema.parse(args.input);
-        return javaService.scheduleInterview(input, context.token);
+        const interview = await javaService.scheduleInterview(input, context.token);
+        await bestEffort(notificationService.notifyInterview(interview, "scheduled"));
+        return interview;
       },
-      updateInterviewStatus: (_parent, args, context) => {
+      updateInterviewStatus: async (_parent, args, context) => {
         requireManager(context);
         const id = idSchema.parse(args.id);
         const status = interviewStatusSchema.parse(args.status);
-        return javaService.updateInterviewStatus(id, status, context.token);
+        const interview = await javaService.updateInterviewStatus(id, status, context.token);
+        const action = status === "CANCELLED" ? "cancelled" : "updated";
+        await bestEffort(notificationService.notifyInterview(interview, action));
+        return interview;
       },
       createJobPosting: (_parent, args, context) => {
         requireRecruiter(context);
@@ -227,28 +273,66 @@ export function createResolvers(
         const status = jobStatusSchema.parse(args.status);
         return javaService.setJobPostingStatus(id, status, context.token);
       },
-      updateApplicantStatus: (_parent, args, context) => {
+      updateApplicantStatus: async (_parent, args, context) => {
         requireRecruiter(context);
         const id = idSchema.parse(args.id);
         const status = applicationStatusSchema.parse(args.status);
-        return javaService.updateRecruiterApplicationStatus(id, status, context.token);
+        const application = await javaService.updateRecruiterApplicationStatus(
+          id,
+          status,
+          context.token,
+        );
+        await bestEffort(notificationService.notifyApplicationStatus(application));
+        return application;
       },
-      scheduleRecruiterInterview: (_parent, args, context) => {
+      scheduleRecruiterInterview: async (_parent, args, context) => {
         requireRecruiter(context);
         const input = interviewInputSchema.parse(args.input);
-        return javaService.scheduleRecruiterInterview(input, context.token);
+        const interview = await javaService.scheduleRecruiterInterview(input, context.token);
+        await bestEffort(notificationService.notifyInterview(interview, "scheduled"));
+        return interview;
       },
-      updateRecruiterInterviewStatus: (_parent, args, context) => {
+      updateRecruiterInterviewStatus: async (_parent, args, context) => {
         requireRecruiter(context);
         const id = idSchema.parse(args.id);
         const status = interviewStatusSchema.parse(args.status);
-        return javaService.updateRecruiterInterviewStatus(id, status, context.token);
+        const interview = await javaService.updateRecruiterInterviewStatus(
+          id,
+          status,
+          context.token,
+        );
+        const action = status === "CANCELLED" ? "cancelled" : "updated";
+        await bestEffort(notificationService.notifyInterview(interview, action));
+        return interview;
       },
       moderateJob: (_parent, args, context) => {
         requireAdmin(context);
         const id = idSchema.parse(args.id);
         const status = jobStatusSchema.parse(args.status);
         return javaService.moderateJob(id, status, context.token);
+      },
+      markNotificationRead: async (_parent, args, context) => {
+        await notificationService.markRead(context.identity.userId, idSchema.parse(args.id));
+        return true;
+      },
+      markAllNotificationsRead: (_parent, _args, context) =>
+        notificationService.markAllRead(context.identity.userId),
+      registerDeviceToken: async (_parent, args, context) => {
+        const input = registerDeviceTokenSchema.parse(args);
+        await notificationService.registerDeviceToken(
+          context.identity.userId,
+          input.token,
+          input.platform,
+        );
+        return true;
+      },
+      recordActivityEvent: async (_parent, args, context) => {
+        await notificationService.recordEvent(
+          context.identity.userId,
+          String(args.eventType),
+          parseMetadata(args.metadata),
+        );
+        return true;
       },
     },
     Profile: {

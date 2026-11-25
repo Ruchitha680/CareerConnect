@@ -52,6 +52,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   Tracker
                 </NavLink>
                 <NavLink
+                  to="/notifications"
+                  className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Notifications
+                </NavLink>
+                <NavLink
                   to="/resume"
                   className="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
