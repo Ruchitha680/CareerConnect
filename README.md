@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** All 16 phases complete (v1.0.0). Deployment is defined in `render.yaml`.
+> **Status:** All 17 phases complete (v1.1.0). Verify a deployment with `npm run deploy:smoke`.
 
 ## What the platform will do
 
@@ -136,7 +136,7 @@ npm run flutter:analyze     # Flutter static analysis
 npm run flutter:test        # Flutter widget/API tests
 ```
 
-Ports: web `5173`, Node API `4000`, Java `8081`, Python `8000`, Postgres `5433`,
+Ports: web `5173` (dev) / `8080` (stack), Node API `4000`, Java `8081`, Python `8000`, Postgres `5433`,
 MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 
 ## Documentation
@@ -165,6 +165,7 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 | [docs/phase-14-testing-hardening.md](docs/phase-14-testing-hardening.md)             | Phase 14 full-suite command, rate limits and accessibility pass |
 | [docs/phase-15-docker-cicd.md](docs/phase-15-docker-cicd.md)                         | Phase 15 Dockerfiles, full compose stack and CI image builds    |
 | [docs/phase-16-deployment.md](docs/phase-16-deployment.md)                           | Phase 16 Render Blueprint, env guide and interview Q&A          |
+| [docs/phase-17-deployment-smoke.md](docs/phase-17-deployment-smoke.md)               | Phase 17 post-deploy smoke runner                               |
 | [docs/api-reference.md](docs/api-reference.md)                                       | REST endpoints, GraphQL operations, auth and error shapes       |
 | [docs/resume-description.md](docs/resume-description.md)                             | Resume summary, bullets and interview-ready one-liner           |
 
@@ -173,7 +174,8 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 `render.yaml` defines the Render Blueprint for managed PostgreSQL, the database setup cron,
 three Docker services and the static React site. Validate it locally with
 `npm run deploy:check`, then follow [docs/phase-16-deployment.md](docs/phase-16-deployment.md)
-for the environment prompts and first-deploy order.
+for the environment prompts and first-deploy order. After deployment, run
+`npm run deploy:smoke` with the `SMOKE_*` URLs for your environment.
 
 ## Working rules
 
