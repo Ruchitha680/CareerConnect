@@ -23,7 +23,10 @@ export function Field({
 }: FieldProps) {
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-sm font-medium text-slate-700 dark:text-slate-200">
+      <label
+        htmlFor={id}
+        className="block text-sm font-semibold text-slate-800 dark:text-slate-100"
+      >
         {label}
       </label>
       <input

@@ -22,22 +22,22 @@ export function AuthShell({ children }: { children: ReactNode }) {
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-center bg-cover opacity-90"
+          className="absolute inset-0 bg-center bg-cover opacity-40"
           style={{ backgroundImage: "url(/images/jobs-backdrop.svg)" }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/75 to-brand-900/35"
+          className="absolute inset-0 bg-gradient-to-b from-brand-950/90 via-brand-950/75 to-brand-950/95"
         />
         <div className="relative flex min-h-56 flex-col justify-between gap-6 lg:min-h-[34rem]">
-          <div>
+          <div className="max-w-md rounded-2xl border border-white/10 bg-brand-950/45 p-5 shadow-lg backdrop-blur-sm">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-200">
               CareerConnect
             </p>
-            <h2 className="mt-8 max-w-md text-2xl font-bold sm:text-3xl lg:mt-20">
+            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
               Your next opportunity, organised.
             </h2>
-            <p className="mt-3 max-w-sm text-sm text-brand-100 sm:text-base">
+            <p className="mt-2 text-sm text-brand-100 sm:text-base">
               Search jobs, follow applications and prepare for interviews in one calm workspace.
             </p>
           </div>
@@ -51,7 +51,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
                   src={highlight.image}
                   alt=""
                   aria-hidden="true"
-                  className="h-12 w-12 rounded-xl"
+                  className="h-12 w-12 rounded-xl opacity-80"
                 />
                 <h3 className="mt-3 text-sm font-semibold">{highlight.title}</h3>
                 <p className="mt-1 text-xs text-brand-100">{highlight.description}</p>
