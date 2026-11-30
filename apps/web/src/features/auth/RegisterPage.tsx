@@ -8,6 +8,7 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { Field } from "../../components/ui/Field";
 import { errorMessage } from "../../lib/api";
+import { AuthShell } from "./AuthShell";
 import { useAuth } from "./AuthProvider";
 
 const roleLabels: Record<Role, string> = {
@@ -16,30 +17,51 @@ const roleLabels: Record<Role, string> = {
   ADMIN: "Admin",
 };
 
+interface FormErrors {
+  fullName?: string;
+  email?: string;
+  password?: string;
+  confirmPassword?: string;
+  submit?: string;
+}
+
 export function RegisterPage() {
   const { register } = useAuth();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [role, setRole] = useState<Role>("JOB_SEEKER");
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState<FormErrors>({});
   const [verificationToken, setVerificationToken] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
+    const nextErrors: FormErrors = {};
 
     if (fullName.trim().length < 2) {
-      setError("Enter your full name");
-      return;
+      nextErrors.fullName = "Enter your full name";
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError("Enter a valid email address");
-      return;
+      nextErrors.email = "Enter a valid email address";
     }
     if (password.length < 12) {
-      setError("Password must be at least 12 characters");
+      nextErrors.password = "Password must be at least 12 characters";
+    }
+    if (!confirmPassword) {
+      nextErrors.confirmPassword = "Confirm your password";
+    } else if (confirmPassword !== password) {
+      nextErrors.confirmPassword = "Passwords do not match";
+    }
+
+    setErrors(nextErrors);
+    if (
+      nextErrors.fullName ||
+      nextErrors.email ||
+      nextErrors.password ||
+      nextErrors.confirmPassword
+    ) {
       return;
     }
 
@@ -53,7 +75,7 @@ export function RegisterPage() {
       });
       setVerificationToken(result.verificationToken ?? null);
     } catch (cause) {
-      setError(errorMessage(cause));
+      setErrors({ submit: errorMessage(cause) });
     } finally {
       setSubmitting(false);
     }
@@ -61,8 +83,8 @@ export function RegisterPage() {
 
   if (verificationToken !== null) {
     return (
-      <div className="mx-auto max-w-md">
-        <Card title="Account created">
+      <AuthShell>
+        <Card title="Account created" className="w-full shadow-lg">
           <Alert tone="success" title="Check your email">
             We created your account. Verify your email before signing in.
           </Alert>
@@ -70,32 +92,33 @@ export function RegisterPage() {
             Local development returns the token in the response:
           </p>
           <Link
-            className="mt-2 block break-all text-sm text-indigo-600 dark:text-indigo-400"
+            className="mt-2 block break-all text-sm text-brand-600 dark:text-brand-300"
             to={`/verify-email?token=${encodeURIComponent(verificationToken)}`}
           >
             Verify {verificationToken}
           </Link>
           <Link
             to="/login"
-            className="mt-4 inline-block text-sm text-indigo-600 dark:text-indigo-400"
+            className="mt-4 inline-block text-sm text-brand-600 dark:text-brand-300"
           >
             Back to sign in
           </Link>
         </Card>
-      </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="mx-auto max-w-md">
+    <AuthShell>
       <Card
         title="Create your account"
         description="Choose the role that matches how you will use CareerConnect."
+        className="w-full shadow-lg"
       >
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {error ? (
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          {errors.submit ? (
             <Alert tone="error" title="Registration failed">
-              {error}
+              {errors.submit}
             </Alert>
           ) : null}
           <Field
@@ -104,6 +127,7 @@ export function RegisterPage() {
             value={fullName}
             onChange={setFullName}
             autoComplete="name"
+            error={errors.fullName}
             required
           />
           <Field
@@ -113,6 +137,7 @@ export function RegisterPage() {
             value={email}
             onChange={setEmail}
             autoComplete="email"
+            error={errors.email}
             required
           />
           <Field
@@ -122,6 +147,17 @@ export function RegisterPage() {
             value={password}
             onChange={setPassword}
             autoComplete="new-password"
+            error={errors.password}
+            required
+          />
+          <Field
+            id="confirmPassword"
+            label="Confirm password"
+            type="password"
+            value={confirmPassword}
+            onChange={setConfirmPassword}
+            autoComplete="new-password"
+            error={errors.confirmPassword}
             required
           />
           <div className="space-y-1">
@@ -151,11 +187,11 @@ export function RegisterPage() {
         </form>
         <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
           Already registered?{" "}
-          <Link to="/login" className="text-indigo-600 dark:text-indigo-400">
+          <Link to="/login" className="text-brand-600 dark:text-brand-300">
             Sign in
           </Link>
         </p>
       </Card>
-    </div>
+    </AuthShell>
   );
 }

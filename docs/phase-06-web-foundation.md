@@ -58,7 +58,9 @@ state, and otherwise renders the protected page.
 
 Pages validate input before calling the API, show server messages in `Alert`, and disable
 their submit button while a request is in flight. Registration and password reset show the
-local-development token returned by the Node API, with a link to the next step.
+local-development token returned by the Node API, with a link to the next step. Registration checks
+a matching confirm-password field locally, and the split layout uses local job-themed SVG artwork
+instead of remote images.
 
 ### 6. Dashboard states
 
