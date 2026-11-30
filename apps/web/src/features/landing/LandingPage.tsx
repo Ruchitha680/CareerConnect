@@ -20,7 +20,7 @@ export function LandingPage() {
             <Button variant="secondary">Create an account</Button>
           </Link>
           <Link to="/login">
-            <Button className="bg-white text-indigo-700 hover:bg-indigo-50">Sign in</Button>
+            <Button variant="onDark">Sign in</Button>
           </Link>
         </div>
       </section>
