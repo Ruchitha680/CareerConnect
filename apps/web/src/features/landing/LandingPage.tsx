@@ -5,14 +5,14 @@ import { Card } from "../../components/ui/Card";
 export function LandingPage() {
   return (
     <div className="space-y-10">
-      <section className="rounded-3xl bg-indigo-600 px-8 py-14 text-white dark:bg-indigo-900">
-        <p className="text-sm font-semibold uppercase tracking-widest text-indigo-200">
+      <section className="rounded-3xl bg-brand-600 px-5 py-10 text-white dark:bg-brand-900 sm:px-8 sm:py-14">
+        <p className="text-sm font-semibold uppercase tracking-widest text-brand-200">
           CareerConnect
         </p>
-        <h1 className="mt-3 max-w-2xl text-4xl font-bold leading-tight">
+        <h1 className="mt-3 max-w-2xl text-3xl font-bold leading-tight sm:text-4xl">
           Find the right role, track every step, prepare with confidence.
         </h1>
-        <p className="mt-4 max-w-xl text-indigo-100">
+        <p className="mt-4 max-w-xl text-brand-100">
           Search jobs, manage applications and practise interviews in one focused workspace.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -25,7 +25,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
         <Card title="Job search" description="Filter roles by location, work mode and skills.">
           <p className="text-sm text-slate-600 dark:text-slate-300">
             Search screens and filters arrive in the next phase.

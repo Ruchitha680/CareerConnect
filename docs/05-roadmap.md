@@ -73,7 +73,7 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] Vite + React + TypeScript web workspace builds and is wired into root scripts and CI.
 - [x] Tailwind design system with reusable button, card, field, alert, spinner and state components.
 - [x] Client routing with public pages, one protected route and a not-found page.
-- [x] Dark/light theme toggle persisted in local storage.
+- [x] Theme follows the device system setting on web, Expo and Flutter.
 - [x] Register, verify, login, forgot/reset password and logout call the real Node API.
 - [x] Session restoration via refresh cookie, with access token kept only in memory.
 - [x] Auth form, protected-route, API, theme and UI-state tests pass (13 tests).
