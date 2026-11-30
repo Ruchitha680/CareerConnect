@@ -102,7 +102,6 @@ services:
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       WEB_ORIGIN: ${STACK_WEB_ORIGIN:-http://localhost:8080}
-      DATABASE_URL: ""
       DB_URL: postgresql://${POSTGRES_USER:-careerconnect}:${POSTGRES_PASSWORD:-careerconnect_dev}@postgres:5432/${POSTGRES_DB:-careerconnect}
       JAVA_SERVICE_URL: http://java-job-service:8081
       AI_SERVICE_URL: http://python-ai-service:8000
