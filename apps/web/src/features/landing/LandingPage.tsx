@@ -17,7 +17,7 @@ export function LandingPage() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/register">
-            <Button variant="secondary">Create an account</Button>
+            <Button variant="onDark">Create an account</Button>
           </Link>
           <Link to="/login">
             <Button variant="onDark">Sign in</Button>

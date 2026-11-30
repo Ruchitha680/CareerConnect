@@ -12,16 +12,19 @@ test("onDark button keeps black text on a white background in both themes", () =
   expect(button).not.toHaveClass("text-white");
 });
 
-test("landing page sign in button uses the onDark variant", () => {
+test("landing page hero buttons share the onDark variant", () => {
   render(
     <MemoryRouter>
       <LandingPage />
     </MemoryRouter>,
   );
 
-  expect(screen.getByRole("button", { name: "Sign in" })).toHaveClass(
-    "bg-white",
-    "text-black",
-    "dark:text-black",
-  );
+  for (const name of ["Create an account", "Sign in"]) {
+    expect(screen.getByRole("button", { name })).toHaveClass(
+      "bg-white",
+      "text-black",
+      "dark:bg-white",
+      "dark:text-black",
+    );
+  }
 });
