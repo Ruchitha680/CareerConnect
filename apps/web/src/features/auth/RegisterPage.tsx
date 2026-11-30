@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
-import { Field } from "../../components/ui/Field";
+import { Field, SelectField } from "../../components/ui/Field";
 import { errorMessage } from "../../lib/api";
 import { AuthShell } from "./AuthShell";
 import { useAuth } from "./AuthProvider";
@@ -148,6 +148,7 @@ export function RegisterPage() {
             onChange={setPassword}
             autoComplete="new-password"
             error={errors.password}
+            revealable
             required
           />
           <Field
@@ -158,29 +159,21 @@ export function RegisterPage() {
             onChange={setConfirmPassword}
             autoComplete="new-password"
             error={errors.confirmPassword}
+            revealable
             required
           />
-          <div className="space-y-1">
-            <label
-              htmlFor="role"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-200"
-            >
-              Role
-            </label>
-            <select
-              id="role"
-              name="role"
-              value={role}
-              onChange={(event) => setRole(event.target.value as Role)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-            >
-              {ROLES.map((option) => (
-                <option key={option} value={option}>
-                  {roleLabels[option]}
-                </option>
-              ))}
-            </select>
-          </div>
+          <SelectField
+            id="role"
+            label="Role"
+            value={role}
+            onChange={(value) => setRole(value as Role)}
+          >
+            {ROLES.map((option) => (
+              <option key={option} value={option}>
+                {roleLabels[option]}
+              </option>
+            ))}
+          </SelectField>
           <Button type="submit" className="w-full" disabled={submitting}>
             {submitting ? "Creating account…" : "Create account"}
           </Button>

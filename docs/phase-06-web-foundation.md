@@ -60,7 +60,8 @@ Pages validate input before calling the API, show server messages in `Alert`, an
 their submit button while a request is in flight. Registration and password reset show the
 local-development token returned by the Node API, with a link to the next step. Registration checks
 a matching confirm-password field locally, and the split layout uses local job-themed SVG artwork
-instead of remote images.
+instead of remote images. Shared fields use floating labels, branded focus and error states, and
+show/hide password controls.
 
 ### 6. Dashboard states
 

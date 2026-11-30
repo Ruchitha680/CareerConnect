@@ -77,6 +77,7 @@ export function LoginPage() {
             onChange={setPassword}
             autoComplete="current-password"
             error={errors.password}
+            revealable
             required
           />
           <Button type="submit" className="w-full" disabled={submitting}>
