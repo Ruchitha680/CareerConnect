@@ -6,6 +6,7 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { Field } from "../../components/ui/Field";
 import { errorMessage } from "../../lib/api";
+import { AuthShell } from "./AuthShell";
 import { useAuth } from "./AuthProvider";
 
 interface FormErrors {
@@ -51,8 +52,12 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md">
-      <Card title="Welcome back" description="Sign in to continue to CareerConnect.">
+    <AuthShell>
+      <Card
+        title="Welcome back"
+        description="Sign in to continue to CareerConnect."
+        className="w-full shadow-lg"
+      >
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {errors.submit ? (
             <Alert tone="error" title="Sign in failed">
@@ -84,11 +89,11 @@ export function LoginPage() {
             {submitting ? "Signing in…" : "Sign in"}
           </Button>
         </form>
-        <div className="mt-4 flex justify-between text-sm text-indigo-600 dark:text-indigo-400">
+        <div className="mt-4 flex justify-between text-sm text-brand-600 dark:text-brand-400">
           <Link to="/forgot-password">Forgot password?</Link>
           <Link to="/register">Create an account</Link>
         </div>
       </Card>
-    </div>
+    </AuthShell>
   );
 }

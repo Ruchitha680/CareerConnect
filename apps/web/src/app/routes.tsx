@@ -16,6 +16,9 @@ import { JobsPage } from "../features/jobs/JobsPage";
 import { SavedJobsPage } from "../features/jobs/SavedJobsPage";
 import { LandingPage } from "../features/landing/LandingPage";
 import { NotificationsPage } from "../features/notifications/NotificationsPage";
+import { AboutPage } from "../features/pages/AboutPage";
+import { ContactPage } from "../features/pages/ContactPage";
+import { FeaturesPage } from "../features/pages/FeaturesPage";
 import { ApplicantsPage } from "../features/recruiter/ApplicantsPage";
 import { InterviewsPage } from "../features/recruiter/InterviewsPage";
 import { PostingsPage } from "../features/recruiter/PostingsPage";
@@ -30,6 +33,9 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/features" element={<FeaturesPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/verify-email" element={<VerifyEmailPage />} />
