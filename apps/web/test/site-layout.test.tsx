@@ -1,15 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { SiteLayout } from "../src/app/SiteLayout";
-import { useTheme } from "../src/app/ThemeProvider";
 import { useAuth } from "../src/features/auth/AuthProvider";
 import { mockAuth } from "./auth-mock";
 
-jest.mock("../src/app/ThemeProvider", () => ({ useTheme: jest.fn() }));
 jest.mock("../src/features/auth/AuthProvider", () => ({ useAuth: jest.fn() }));
 
 beforeEach(() => {
-  jest.mocked(useTheme).mockReturnValue({ theme: "light", toggleTheme: jest.fn() });
   jest.mocked(useAuth).mockReturnValue(mockAuth({ status: "anonymous", user: null }));
 });
 
@@ -28,5 +25,5 @@ test("site layout exposes a skip link and labelled controls", () => {
   );
   expect(document.getElementById("main-content")).toHaveTextContent("Page content");
   expect(screen.getByRole("navigation", { name: "Main navigation" })).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Switch to dark mode" })).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: /Switch to (dark|light) mode/ })).toBeNull();
 });
