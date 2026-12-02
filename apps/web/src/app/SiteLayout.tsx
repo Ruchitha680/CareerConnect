@@ -29,6 +29,12 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
       <NavLink to="/features" className={cls} {...click}>
         Features
       </NavLink>
+      <NavLink to="/pricing" className={cls} {...click}>
+        Pricing
+      </NavLink>
+      <NavLink to="/resources" className={cls} {...click}>
+        Resources
+      </NavLink>
       <NavLink to="/about" className={cls} {...click}>
         About
       </NavLink>
@@ -171,7 +177,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="text-lg font-bold text-brand-600 dark:text-brand-400">CareerConnect</p>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
@@ -179,19 +185,33 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </p>
           </div>
           <div>
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Explore</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">Product</p>
             <div className="mt-3 flex flex-col gap-2 text-sm text-slate-600 dark:text-slate-400">
               <Link to="/features" className="hover:text-brand-600">
                 Features
               </Link>
+              <Link to="/pricing" className="hover:text-brand-600">
+                Pricing
+              </Link>
+              <Link to="/resources" className="hover:text-brand-600">
+                Resources
+              </Link>
+              <Link to="/jobs" className="hover:text-brand-600">
+                Jobs
+              </Link>
+            </div>
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">Company</p>
+            <div className="mt-3 flex flex-col gap-2 text-sm text-slate-600 dark:text-slate-400">
               <Link to="/about" className="hover:text-brand-600">
                 About
               </Link>
               <Link to="/contact" className="hover:text-brand-600">
                 Contact
               </Link>
-              <Link to="/jobs" className="hover:text-brand-600">
-                Jobs
+              <Link to="/faq" className="hover:text-brand-600">
+                FAQ
               </Link>
             </div>
           </div>
@@ -210,8 +230,21 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </div>
           </div>
         </div>
-        <div className="border-t border-slate-200 py-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          CareerConnect · Web app
+        <div className="border-t border-slate-200 dark:border-slate-800">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:px-6">
+            <p>CareerConnect · Web app</p>
+            <div className="flex items-center gap-4">
+              <Link to="/privacy" className="hover:text-brand-600">
+                Privacy
+              </Link>
+              <Link to="/terms" className="hover:text-brand-600">
+                Terms
+              </Link>
+              <Link to="/faq" className="hover:text-brand-600">
+                Help
+              </Link>
+            </div>
+          </div>
         </div>
       </footer>
     </div>

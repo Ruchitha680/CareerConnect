@@ -18,7 +18,12 @@ import { LandingPage } from "../features/landing/LandingPage";
 import { NotificationsPage } from "../features/notifications/NotificationsPage";
 import { AboutPage } from "../features/pages/AboutPage";
 import { ContactPage } from "../features/pages/ContactPage";
+import { FaqPage } from "../features/pages/FaqPage";
 import { FeaturesPage } from "../features/pages/FeaturesPage";
+import { PricingPage } from "../features/pages/PricingPage";
+import { PrivacyPage } from "../features/pages/PrivacyPage";
+import { ResourcesPage } from "../features/pages/ResourcesPage";
+import { TermsPage } from "../features/pages/TermsPage";
 import { ApplicantsPage } from "../features/recruiter/ApplicantsPage";
 import { InterviewsPage } from "../features/recruiter/InterviewsPage";
 import { PostingsPage } from "../features/recruiter/PostingsPage";
@@ -34,8 +39,13 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/features" element={<FeaturesPage />} />
+      <Route path="/pricing" element={<PricingPage />} />
+      <Route path="/resources" element={<ResourcesPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
+      <Route path="/faq" element={<FaqPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/terms" element={<TermsPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/verify-email" element={<VerifyEmailPage />} />

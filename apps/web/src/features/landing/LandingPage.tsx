@@ -23,6 +23,27 @@ const steps = [
   },
 ];
 
+const testimonials = [
+  {
+    quote:
+      "I stopped juggling spreadsheets and finally had one place for every application, note, and interview.",
+    name: "Priya S.",
+    role: "Product designer",
+  },
+  {
+    quote:
+      "The resume scan caught gaps I had been missing for months. I tailored faster and got more replies.",
+    name: "Marcus L.",
+    role: "Backend engineer",
+  },
+  {
+    quote:
+      "Interview practice with instant feedback made my first technical rounds far less nerve-wracking.",
+    name: "Ananya R.",
+    role: "New grad, data science",
+  },
+];
+
 export function LandingPage() {
   return (
     <div className="space-y-12 sm:space-y-16">
@@ -130,6 +151,33 @@ export function LandingPage() {
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
+            Loved by seekers
+          </p>
+          <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Built around real job searches</h2>
+        </div>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {testimonials.map((testimonial) => (
+            <figure
+              key={testimonial.name}
+              className="rounded-2xl bg-slate-50 p-5 dark:bg-slate-800/60"
+            >
+              <blockquote className="text-sm text-slate-700 dark:text-slate-200">
+                “{testimonial.quote}”
+              </blockquote>
+              <figcaption className="mt-4 text-sm">
+                <span className="font-semibold text-slate-900 dark:text-white">
+                  {testimonial.name}
+                </span>
+                <span className="block text-slate-500 dark:text-slate-400">{testimonial.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-xl font-bold sm:text-2xl">Ready to organize your job search?</h2>
@@ -140,6 +188,12 @@ export function LandingPage() {
           <div className="flex flex-wrap gap-3">
             <Link to="/register">
               <Button>Get started</Button>
+            </Link>
+            <Link to="/pricing">
+              <Button variant="secondary">See pricing</Button>
+            </Link>
+            <Link to="/resources">
+              <Button variant="secondary">Career guides</Button>
             </Link>
             <Link to="/contact">
               <Button variant="secondary">Contact us</Button>
