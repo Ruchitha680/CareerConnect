@@ -3,6 +3,7 @@ import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { Field } from "../../components/ui/Field";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 export function ContactPage() {
   const [name, setName] = useState("");
@@ -31,15 +32,11 @@ export function ContactPage() {
 
   return (
     <div className="space-y-10">
-      <section className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-          Contact
-        </p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Get in touch</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-300">
-          Have a question or feedback? Send us a message.
-        </p>
-      </section>
+      <PageHeader
+        eyebrow="Contact"
+        title="Get in touch"
+        description="Have a question or feedback? Send us a message."
+      />
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-4">
           <Card title="Email">
