@@ -1,9 +1,5 @@
-import { apiFetch } from "../../lib/api";
+import { apiFetch, authHeaders } from "../../lib/api";
 import type { AnswerInput, InterviewSession, QuestionInput } from "../../types/ai";
-
-function authHeaders(accessToken: string): Record<string, string> {
-  return { Authorization: `Bearer ${accessToken}` };
-}
 
 export function generateQuestions(
   input: QuestionInput,
