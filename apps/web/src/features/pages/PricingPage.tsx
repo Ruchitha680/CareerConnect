@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "../../components/ui/Button";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 const plans = [
   {
@@ -70,15 +71,11 @@ const faqs = [
 export function PricingPage() {
   return (
     <div className="space-y-12">
-      <section className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-          Pricing
-        </p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Plans that grow with your search</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-300">
-          Start free, upgrade when you need more. No hidden fees and cancel whenever you like.
-        </p>
-      </section>
+      <PageHeader
+        eyebrow="Pricing"
+        title="Plans that grow with your search"
+        description="Start free, upgrade when you need more. No hidden fees and cancel whenever you like."
+      />
 
       <section className="grid gap-6 lg:grid-cols-3">
         {plans.map((plan) => (
