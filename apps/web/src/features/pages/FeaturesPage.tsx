@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 const features = [
   {
@@ -49,18 +50,11 @@ const features = [
 export function FeaturesPage() {
   return (
     <div className="space-y-10">
-      <section className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-          Features
-        </p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-          Everything you need for your job search
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-300">
-          CareerConnect brings search, tracking, preparation, and collaboration into one focused
-          platform.
-        </p>
-      </section>
+      <PageHeader
+        eyebrow="Features"
+        title="Everything you need for your job search"
+        description="CareerConnect brings search, tracking, preparation, and collaboration into one focused platform."
+      />
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {features.map((feature) => (
           <Card key={feature.title} title={feature.title}>
