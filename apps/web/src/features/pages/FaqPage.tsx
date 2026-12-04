@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "../../components/ui/Button";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 const groups = [
   {
@@ -87,15 +88,11 @@ const groups = [
 export function FaqPage() {
   return (
     <div className="space-y-10">
-      <section className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-          Help center
-        </p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Frequently asked questions</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-300">
-          Quick answers about your account, jobs, resumes, interviews, and team workspaces.
-        </p>
-      </section>
+      <PageHeader
+        eyebrow="Help center"
+        title="Frequently asked questions"
+        description="Quick answers about your account, jobs, resumes, interviews, and team workspaces."
+      />
 
       <div className="mx-auto max-w-3xl space-y-8">
         {groups.map((group) => (
