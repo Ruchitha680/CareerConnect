@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { formatSalaryRange, humanize } from "../../lib/format";
@@ -21,15 +22,9 @@ export function JobCard({ job, saved = false, onToggleSave, saving = false }: Jo
       description={`${job.companyName} · ${job.location || "Location flexible"}`}
     >
       <div className="flex flex-wrap gap-2 text-xs font-semibold">
-        <span className="rounded-full bg-indigo-100 px-2 py-1 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-          {humanize(job.workMode)}
-        </span>
-        <span className="rounded-full bg-slate-100 px-2 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-          {humanize(job.employmentType)}
-        </span>
-        <span className="rounded-full bg-slate-100 px-2 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-          {humanize(job.experienceLevel)}
-        </span>
+        <Badge tone="brand">{humanize(job.workMode)}</Badge>
+        <Badge>{humanize(job.employmentType)}</Badge>
+        <Badge>{humanize(job.experienceLevel)}</Badge>
       </div>
       <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{summary}</p>
       <p className="mt-2 text-sm font-medium text-slate-800 dark:text-slate-100">
