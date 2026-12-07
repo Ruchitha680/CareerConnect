@@ -1,11 +1,20 @@
+import type { ReactNode } from "react";
+
 interface PageHeaderProps {
   eyebrow: string;
   title: string;
   description?: string;
+  meta?: ReactNode;
   align?: "left" | "center";
 }
 
-export function PageHeader({ eyebrow, title, description, align = "center" }: PageHeaderProps) {
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  meta,
+  align = "center",
+}: PageHeaderProps) {
   const centered = align === "center";
 
   return (
@@ -14,6 +23,7 @@ export function PageHeader({ eyebrow, title, description, align = "center" }: Pa
         {eyebrow}
       </p>
       <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{title}</h1>
+      {meta}
       {description ? (
         <p
           className={
