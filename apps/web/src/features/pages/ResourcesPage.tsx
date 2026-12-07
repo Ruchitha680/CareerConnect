@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Badge } from "../../components/ui/Badge";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { PageHeader } from "../../components/ui/PageHeader";
@@ -128,9 +129,7 @@ export function ResourcesPage() {
           {visible.map((article) => (
             <Card key={article.title} title={article.title} description={article.summary}>
               <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                <span className="rounded-full bg-slate-100 px-2.5 py-1 font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                  {article.category}
-                </span>
+                <Badge>{article.category}</Badge>
                 <span>{article.readTime}</span>
               </div>
             </Card>
