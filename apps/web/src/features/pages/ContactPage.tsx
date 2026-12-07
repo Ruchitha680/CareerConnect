@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
-import { Field } from "../../components/ui/Field";
+import { Field, TextareaField } from "../../components/ui/Field";
 import { PageHeader } from "../../components/ui/PageHeader";
 
 export function ContactPage() {
@@ -84,23 +84,15 @@ export function ContactPage() {
                 autoComplete="email"
                 required
               />
-              <div className="space-y-1">
-                <label
-                  htmlFor="contactMessage"
-                  className="block text-sm font-semibold text-slate-800 dark:text-slate-100"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="contactMessage"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  rows={5}
-                  required
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-brand-950"
-                  placeholder="How can we help?"
-                />
-              </div>
+              <TextareaField
+                id="contactMessage"
+                label="Message"
+                value={message}
+                onChange={setMessage}
+                rows={5}
+                required
+                placeholder="How can we help?"
+              />
               <Button type="submit">Send message</Button>
             </form>
           )}
