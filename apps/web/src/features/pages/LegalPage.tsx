@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 export interface LegalSection {
   title: string;
@@ -17,14 +18,15 @@ interface LegalPageProps {
 export function LegalPage({ title, updated, intro, idPrefix, sections, footer }: LegalPageProps) {
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <header>
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-          Legal
-        </p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{title}</h1>
-        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Last updated: {updated}</p>
-        <p className="mt-4 text-slate-600 dark:text-slate-300">{intro}</p>
-      </header>
+      <PageHeader
+        align="left"
+        eyebrow="Legal"
+        title={title}
+        meta={
+          <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Last updated: {updated}</p>
+        }
+        description={intro}
+      />
 
       <nav
         aria-label="On this page"
