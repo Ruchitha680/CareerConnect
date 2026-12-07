@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { PageHeader } from "../../components/ui/PageHeader";
 
@@ -90,9 +91,9 @@ export function PricingPage() {
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">{plan.name}</h2>
               {plan.featured ? (
-                <span className="rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                <Badge tone="brand" uppercase className="px-3">
                   Most popular
-                </span>
+                </Badge>
               ) : null}
             </div>
             <p className="mt-4 flex items-baseline gap-1">
