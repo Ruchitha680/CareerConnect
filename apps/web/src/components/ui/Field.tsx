@@ -17,6 +17,12 @@ interface FieldProps {
 const controlClass =
   "peer w-full rounded-xl border bg-white text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-transparent focus:ring-4 dark:bg-slate-950 dark:text-slate-100";
 
+const textareaClass =
+  "w-full rounded-xl border bg-white text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500";
+
+export const selectClassName =
+  "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-brand-950";
+
 function controlTone(error?: string) {
   return error
     ? "border-red-500 focus:border-red-500 focus:ring-red-100 dark:border-red-400 dark:focus:ring-red-950"
@@ -168,6 +174,61 @@ export function SelectField({ id, label, value, onChange, children, error }: Sel
           />
         </svg>
       </div>
+      {error ? (
+        <p id={`${id}-error`} className="text-sm text-red-600 dark:text-red-400">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+interface TextareaFieldProps {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  rows?: number;
+  placeholder?: string;
+  required?: boolean;
+  maxLength?: number;
+  error?: string;
+  className?: string;
+}
+
+export function TextareaField({
+  id,
+  label,
+  value,
+  onChange,
+  rows,
+  placeholder,
+  required = false,
+  maxLength,
+  error,
+  className = "",
+}: TextareaFieldProps) {
+  return (
+    <div className="space-y-1">
+      <label
+        htmlFor={id}
+        className="block text-sm font-semibold text-slate-800 dark:text-slate-100"
+      >
+        {label}
+      </label>
+      <textarea
+        id={id}
+        name={id}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        rows={rows}
+        placeholder={placeholder}
+        required={required}
+        maxLength={maxLength}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={`${textareaClass} ${controlTone(error)} resize-y px-3 py-2.5 ${className}`}
+      />
       {error ? (
         <p id={`${id}-error`} className="text-sm text-red-600 dark:text-red-400">
           {error}
