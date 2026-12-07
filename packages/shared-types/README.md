@@ -13,8 +13,12 @@ source of truth.
 | Export                                          | Used by                    |
 | ----------------------------------------------- | -------------------------- |
 | `Role`, `ROLES`                                 | Auth, RBAC, dashboards     |
+| `AuthUser`, `LoginResponse`, `RegisterInput`    | Web + mobile auth          |
 | `ApplicationStatus`, `APPLICATION_STATUSES`     | Tracker, recruiter screens |
 | `EmploymentType`, `WorkMode`, `ExperienceLevel` | Job search filters         |
+| `Job`, `JobFilters`, `PagedJobs`                | Web + mobile job search    |
+| `Application`, `Interview`, notes               | Web + mobile tracker       |
+| `ResumeAnalysis`, `InterviewSession`, AI types  | Web + mobile resume/AI     |
 | `ApiError`                                      | HTTP + GraphQL error shape |
 | `Page<T>`                                       | Paginated REST responses   |
 

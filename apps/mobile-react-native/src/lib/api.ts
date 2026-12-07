@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "./config";
+import { API_BASE_URL, JAVA_BASE_URL } from "./config";
 
 export class ApiRequestError extends Error {
   constructor(
@@ -66,6 +66,14 @@ export async function apiFetch<T>(path: string, init: ApiRequestInit = {}): Prom
     return undefined as T;
   }
   return (await response.json()) as T;
+}
+
+export function javaFetch<T>(
+  path: string,
+  accessToken: string,
+  init: Omit<ApiRequestInit, "baseUrl" | "accessToken"> = {},
+): Promise<T> {
+  return apiFetch<T>(path, { ...init, baseUrl: JAVA_BASE_URL, accessToken });
 }
 
 export interface UploadFile {

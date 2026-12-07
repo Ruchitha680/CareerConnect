@@ -6,7 +6,7 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
-import { Field } from "../../components/ui/Field";
+import { Field, selectClassName } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { errorMessage } from "../../lib/api";
 import { formatDateTime, humanize } from "../../lib/format";
@@ -19,9 +19,6 @@ import {
 } from "../../types/ai";
 import { useAuth } from "../auth/AuthProvider";
 import { generateQuestions, listSessions } from "./interview-api";
-
-const selectClass =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-indigo-900";
 
 export function InterviewPrepPage() {
   const { accessToken, user } = useAuth();
@@ -116,7 +113,7 @@ export function InterviewPrepPage() {
               id="category"
               value={category}
               onChange={(event) => setCategory(event.target.value as AiCategory)}
-              className={selectClass}
+              className={selectClassName}
             >
               {AI_CATEGORIES.map((item) => (
                 <option key={item} value={item}>
@@ -136,7 +133,7 @@ export function InterviewPrepPage() {
               id="level"
               value={level}
               onChange={(event) => setLevel(event.target.value as AiLevel)}
-              className={selectClass}
+              className={selectClassName}
             >
               {AI_LEVELS.map((item) => (
                 <option key={item} value={item}>

@@ -17,7 +17,7 @@ behave correctly, and the web layout has a keyboard-friendly skip link.
   - AI routes now have their own limit (`RATE_LIMIT_MAX` / `RATE_LIMIT_WINDOW_MS`) in addition
     to the existing auth-route limit.
 - Added a "Skip to content" link to the web layout and an accessibility test for labelled
-  navigation, main content and the theme toggle.
+  navigation and main content.
 - Added tests for rate-limit responses and for the AI-route limit.
 
 ## Why this design

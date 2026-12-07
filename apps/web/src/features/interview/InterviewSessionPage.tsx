@@ -5,6 +5,7 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
+import { TextareaField } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { errorMessage } from "../../lib/api";
 import { formatDateTime, humanize } from "../../lib/format";
@@ -157,22 +158,16 @@ export function InterviewSessionPage() {
               ) : null}
 
               <div className="mt-4 space-y-2">
-                <label
-                  htmlFor={`answer-${question.id}`}
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-200"
-                >
-                  {answer ? "Improve your answer" : "Your answer"}
-                </label>
-                <textarea
+                <TextareaField
                   id={`answer-${question.id}`}
+                  label={answer ? "Improve your answer" : "Your answer"}
                   value={drafts[question.id] ?? ""}
-                  onChange={(event) =>
-                    setDrafts((current) => ({ ...current, [question.id]: event.target.value }))
+                  onChange={(value) =>
+                    setDrafts((current) => ({ ...current, [question.id]: value }))
                   }
                   rows={4}
                   maxLength={4000}
                   placeholder="Explain your answer with a concrete example."
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-indigo-900"
                 />
                 <Button
                   disabled={savingId === question.id}
