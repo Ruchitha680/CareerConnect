@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
@@ -72,9 +73,9 @@ export function DashboardPage() {
           Your workspace is ready. Start from one of the actions below.
         </p>
         {user ? (
-          <span className="mt-3 inline-block rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+          <Badge tone="brand" className="mt-3">
             {user.role.replace("_", " ")}
-          </span>
+          </Badge>
         ) : null}
       </div>
 
@@ -114,12 +115,9 @@ export function DashboardPage() {
           >
             <div className="flex flex-wrap gap-2">
               {dashboard.profile.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                >
+                <Badge key={skill} className="px-3 font-medium">
                   {skill}
-                </span>
+                </Badge>
               ))}
             </div>
           </Card>
