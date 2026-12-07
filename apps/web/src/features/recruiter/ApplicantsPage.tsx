@@ -4,6 +4,7 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
+import { Field, SelectField, selectClassName } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { useAuth } from "../auth/AuthProvider";
 import {
@@ -76,36 +77,21 @@ export function ApplicantsPage() {
 
       <Card title="Filter" description="Narrow the list by posting or application status">
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-1">
-            <label htmlFor="jobId" className="block text-sm font-medium">
-              Job ID
-            </label>
-            <input
-              id="jobId"
-              value={jobId}
-              onChange={(event) => setJobId(event.target.value)}
-              placeholder="Optional job UUID"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor="status" className="block text-sm font-medium">
-              Status
-            </label>
-            <select
-              id="status"
-              value={status}
-              onChange={(event) => setStatus(event.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            >
-              <option value="">All statuses</option>
-              <option value="APPLIED">APPLIED</option>
-              <option value="ASSESSMENT">ASSESSMENT</option>
-              <option value="INTERVIEW">INTERVIEW</option>
-              <option value="SELECTED">SELECTED</option>
-              <option value="REJECTED">REJECTED</option>
-            </select>
-          </div>
+          <Field
+            id="jobId"
+            label="Job ID"
+            value={jobId}
+            onChange={setJobId}
+            placeholder="Optional job UUID"
+          />
+          <SelectField id="status" label="Status" value={status} onChange={setStatus}>
+            <option value="">All statuses</option>
+            <option value="APPLIED">APPLIED</option>
+            <option value="ASSESSMENT">ASSESSMENT</option>
+            <option value="INTERVIEW">INTERVIEW</option>
+            <option value="SELECTED">SELECTED</option>
+            <option value="REJECTED">REJECTED</option>
+          </SelectField>
         </div>
       </Card>
 
@@ -144,7 +130,7 @@ export function ApplicantsPage() {
                     id={`status-${applicant.id}`}
                     value={applicant.status}
                     onChange={(event) => void changeStatus(applicant.id, event.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                    className={selectClassName}
                   >
                     <option value="APPLIED">APPLIED</option>
                     <option value="ASSESSMENT">ASSESSMENT</option>
