@@ -3,6 +3,7 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
+import { selectClassName } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { useModerateJobMutation, useModeratedJobsQuery } from "../graphql/workspace";
 
@@ -32,7 +33,7 @@ export function AdminModerationPage() {
           aria-label="Moderation status filter"
           value={status}
           onChange={(event) => setStatus(event.target.value)}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+          className={selectClassName}
         >
           <option value="REPORTED">REPORTED</option>
           <option value="PUBLISHED">PUBLISHED</option>
