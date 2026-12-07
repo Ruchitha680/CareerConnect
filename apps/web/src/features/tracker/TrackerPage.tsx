@@ -7,11 +7,12 @@ import {
   type InterviewStatus,
 } from "@careerconnect/shared-types";
 import { Alert } from "../../components/ui/Alert";
+import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
-import { Field } from "../../components/ui/Field";
+import { Field, selectClassName } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { errorMessage } from "../../lib/api";
 import { formatDateTime, humanize } from "../../lib/format";
@@ -41,9 +42,6 @@ const initialDraft: InterviewDraft = {
   locationOrLink: "",
   notes: "",
 };
-
-const selectClass =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-indigo-900";
 
 export function TrackerPage() {
   const { accessToken, user } = useAuth();
@@ -166,9 +164,7 @@ export function TrackerPage() {
           {applications.map((application) => (
             <Card key={application.id} title={application.jobTitle}>
               <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="rounded-full bg-indigo-100 px-2 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-                  {humanize(application.status)}
-                </span>
+                <Badge tone="brand">{humanize(application.status)}</Badge>
                 <span className="text-xs text-slate-500 dark:text-slate-400">
                   Applied {formatDateTime(application.appliedAt)}
                 </span>
@@ -232,7 +228,7 @@ export function TrackerPage() {
                           event.target.value as InterviewStatus,
                         )
                       }
-                      className={selectClass}
+                      className={selectClassName}
                     >
                       {["SCHEDULED", "COMPLETED", "CANCELLED"].map((status) => (
                         <option key={status} value={status}>
@@ -241,9 +237,7 @@ export function TrackerPage() {
                       ))}
                     </select>
                   ) : (
-                    <span className="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                      {humanize(interview.status)}
-                    </span>
+                    <Badge>{humanize(interview.status)}</Badge>
                   )}
                 </div>
               </div>
@@ -266,7 +260,7 @@ export function TrackerPage() {
                 id="applicationId"
                 value={draft.applicationId}
                 onChange={(event) => updateDraft("applicationId", event.target.value)}
-                className={selectClass}
+                className={selectClassName}
               >
                 <option value="">Select an application</option>
                 {applications.map((application) => (
@@ -301,7 +295,7 @@ export function TrackerPage() {
                 id="mode"
                 value={draft.mode}
                 onChange={(event) => updateDraft("mode", event.target.value as InterviewMode)}
-                className={selectClass}
+                className={selectClassName}
               >
                 {INTERVIEW_MODES.map((mode) => (
                   <option key={mode} value={mode}>
