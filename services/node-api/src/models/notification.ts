@@ -56,3 +56,32 @@ export interface EngagementAnalytics {
   notificationsByType: NamedCount[];
   eventsByDay: NamedCount[];
 }
+
+export interface JobAlertRecord {
+  id: string;
+  userId: string;
+  name: string;
+  query: string | null;
+  location: string | null;
+  workMode: string | null;
+  employmentType: string | null;
+  experienceLevel: string | null;
+  minSalary: number | null;
+  skills: string[];
+  isActive: boolean;
+  lastNotifiedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface JobAlertInput {
+  name: string;
+  query?: string | null;
+  location?: string | null;
+  workMode?: string | null;
+  employmentType?: string | null;
+  experienceLevel?: string | null;
+  minSalary?: number | null;
+  skills?: string[];
+  isActive?: boolean;
+}

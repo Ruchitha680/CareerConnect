@@ -3,6 +3,8 @@ import type {
   DevicePlatform,
   DeviceTokenRecord,
   EngagementAnalytics,
+  JobAlertInput,
+  JobAlertRecord,
   NotificationInput,
   NotificationRecord,
 } from "../models/notification";
@@ -27,4 +29,10 @@ export interface NotificationRepository {
     metadata: Record<string, unknown>,
   ): Promise<ActivityEventRecord>;
   analytics(): Promise<EngagementAnalytics>;
+
+  listJobAlerts(userId: string): Promise<JobAlertRecord[]>;
+  listActiveJobAlerts(): Promise<JobAlertRecord[]>;
+  createJobAlert(userId: string, input: JobAlertInput): Promise<JobAlertRecord>;
+  deleteJobAlert(userId: string, alertId: string): Promise<boolean>;
+  markJobAlertNotified(alertId: string, when: Date): Promise<void>;
 }
