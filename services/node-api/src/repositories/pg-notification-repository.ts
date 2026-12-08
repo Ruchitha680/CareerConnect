@@ -4,6 +4,8 @@ import type {
   DevicePlatform,
   DeviceTokenRecord,
   EngagementAnalytics,
+  JobAlertInput,
+  JobAlertRecord,
   NamedCount,
   NotificationInput,
   NotificationRecord,
@@ -35,6 +37,42 @@ interface ActivityEventRow {
   event_type: string;
   metadata: Record<string, unknown>;
   created_at: Date;
+}
+
+interface JobAlertRow {
+  id: string;
+  user_id: string;
+  name: string;
+  query: string | null;
+  location: string | null;
+  work_mode: string | null;
+  employment_type: string | null;
+  experience_level: string | null;
+  min_salary: number | null;
+  skills: string[] | null;
+  is_active: boolean;
+  last_notified_at: Date | null;
+  created_at: Date;
+  updated_at: Date;
+}
+
+function mapJobAlert(row: JobAlertRow): JobAlertRecord {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    name: row.name,
+    query: row.query,
+    location: row.location,
+    workMode: row.work_mode,
+    employmentType: row.employment_type,
+    experienceLevel: row.experience_level,
+    minSalary: row.min_salary,
+    skills: row.skills ?? [],
+    isActive: row.is_active,
+    lastNotifiedAt: row.last_notified_at ? row.last_notified_at.toISOString() : null,
+    createdAt: row.created_at.toISOString(),
+    updatedAt: row.updated_at.toISOString(),
+  };
 }
 
 interface CountRow {
@@ -245,5 +283,57 @@ export class PgNotificationRepository implements NotificationRepository {
       notificationsByType,
       eventsByDay,
     };
+  }
+
+  async listJobAlerts(userId: string): Promise<JobAlertRecord[]> {
+    const result = await this.pool.query<JobAlertRow>(
+      `SELECT * FROM engagement.saved_job_searches WHERE user_id = $1 ORDER BY created_at DESC`,
+      [userId],
+    );
+    return result.rows.map(mapJobAlert);
+  }
+
+  async listActiveJobAlerts(): Promise<JobAlertRecord[]> {
+    const result = await this.pool.query<JobAlertRow>(
+      `SELECT * FROM engagement.saved_job_searches WHERE is_active = true ORDER BY created_at DESC`,
+    );
+    return result.rows.map(mapJobAlert);
+  }
+
+  async createJobAlert(userId: string, input: JobAlertInput): Promise<JobAlertRecord> {
+    const result = await this.pool.query<JobAlertRow>(
+      `INSERT INTO engagement.saved_job_searches
+        (user_id, name, query, location, work_mode, employment_type, experience_level, min_salary, skills, is_active)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+       RETURNING *`,
+      [
+        userId,
+        input.name,
+        input.query ?? null,
+        input.location ?? null,
+        input.workMode ?? null,
+        input.employmentType ?? null,
+        input.experienceLevel ?? null,
+        input.minSalary ?? null,
+        input.skills ?? [],
+        input.isActive ?? true,
+      ],
+    );
+    return mapJobAlert(result.rows[0]!);
+  }
+
+  async deleteJobAlert(userId: string, alertId: string): Promise<boolean> {
+    const result = await this.pool.query(
+      `DELETE FROM engagement.saved_job_searches WHERE id = $1 AND user_id = $2`,
+      [alertId, userId],
+    );
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  async markJobAlertNotified(alertId: string, when: Date): Promise<void> {
+    await this.pool.query(
+      `UPDATE engagement.saved_job_searches SET last_notified_at = $2, updated_at = now() WHERE id = $1`,
+      [alertId, when],
+    );
   }
 }

@@ -55,6 +55,25 @@ export function notificationController(service: NotificationService, javaService
     res.json({ created });
   });
 
+  const listJobAlerts: RequestHandler = asyncHandler(async (req, res) => {
+    res.json(await service.listJobAlerts(req.identity!.userId));
+  });
+
+  const createJobAlert: RequestHandler = asyncHandler(async (req, res) => {
+    res.status(201).json(await service.createJobAlert(req.identity!.userId, req.body));
+  });
+
+  const deleteJobAlert: RequestHandler = asyncHandler(async (req, res) => {
+    await service.deleteJobAlert(req.identity!.userId, req.params.id ?? "");
+    res.status(204).end();
+  });
+
+  const syncJobAlerts: RequestHandler = asyncHandler(async (req, res) => {
+    const token = req.header("authorization")?.slice(7).trim() ?? "";
+    const created = await service.syncJobAlerts(token, javaService);
+    res.json({ created });
+  });
+
   return {
     list,
     unreadCount,
@@ -65,5 +84,9 @@ export function notificationController(service: NotificationService, javaService
     recordEvent,
     analytics,
     syncReminders,
+    listJobAlerts,
+    createJobAlert,
+    deleteJobAlert,
+    syncJobAlerts,
   };
 }

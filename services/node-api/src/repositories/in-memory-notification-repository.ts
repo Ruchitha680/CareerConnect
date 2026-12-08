@@ -3,6 +3,8 @@ import type {
   DevicePlatform,
   DeviceTokenRecord,
   EngagementAnalytics,
+  JobAlertInput,
+  JobAlertRecord,
   NotificationInput,
   NotificationRecord,
 } from "../models/notification";
@@ -14,6 +16,8 @@ export class InMemoryNotificationRepository implements NotificationRepository {
   private readonly events: ActivityEventRecord[] = [];
   private notificationCounter = 0;
   private eventCounter = 0;
+  private readonly jobAlerts: JobAlertRecord[] = [];
+  private alertCounter = 0;
 
   async create(input: NotificationInput): Promise<NotificationRecord> {
     this.notificationCounter += 1;
@@ -130,6 +134,45 @@ export class InMemoryNotificationRepository implements NotificationRepository {
     };
     this.events.push(record);
     return record;
+  }
+
+  async listJobAlerts(userId: string): Promise<JobAlertRecord[]> {
+    return this.jobAlerts.filter((a) => a.userId === userId).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  }
+  async listActiveJobAlerts(): Promise<JobAlertRecord[]> {
+    return this.jobAlerts.filter((a) => a.isActive);
+  }
+  async createJobAlert(userId: string, input: JobAlertInput): Promise<JobAlertRecord> {
+    this.alertCounter += 1;
+    const now = new Date().toISOString();
+    const record: JobAlertRecord = {
+      id: `alert-${this.alertCounter}`,
+      userId,
+      name: input.name,
+      query: input.query ?? null,
+      location: input.location ?? null,
+      workMode: input.workMode ?? null,
+      employmentType: input.employmentType ?? null,
+      experienceLevel: input.experienceLevel ?? null,
+      minSalary: input.minSalary ?? null,
+      skills: input.skills ?? [],
+      isActive: input.isActive ?? true,
+      lastNotifiedAt: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.jobAlerts.push(record);
+    return record;
+  }
+  async deleteJobAlert(userId: string, alertId: string): Promise<boolean> {
+    const i = this.jobAlerts.findIndex((a) => a.id === alertId && a.userId === userId);
+    if (i < 0) return false;
+    this.jobAlerts.splice(i,1);
+    return true;
+  }
+  async markJobAlertNotified(alertId: string, when: Date): Promise<void> {
+    const a = this.jobAlerts.find((x) => x.id === alertId);
+    if (a) { a.lastNotifiedAt = when.toISOString(); a.updatedAt = when.toISOString(); }
   }
 
   async analytics(): Promise<EngagementAnalytics> {

@@ -5,9 +5,12 @@ import type {
   DevicePlatform,
   DeviceTokenRecord,
   EngagementAnalytics,
+  JobAlertInput,
+  JobAlertRecord,
   NotificationInput,
   NotificationRecord,
 } from "../models/notification";
+import type { JobRecord } from "./java-service";
 import type { NotificationRepository } from "../repositories/notification-repository";
 import type { ProfileRepository } from "../repositories/profile-repository";
 import { createDeliveryAdapters, type DeliveryAdapter } from "./delivery";
@@ -77,6 +80,69 @@ export class NotificationService {
       data: { applicationId: record.id, jobId: record.jobId, status: record.status },
       dedupeKey: `application:${record.id}:${record.status}`,
     });
+  }
+
+  async notifyNewJobMatch(alert: JobAlertRecord, job: JobRecord): Promise<NotificationRecord> {
+    return this.publish({
+      userId: alert.userId,
+      type: "NEW_JOB",
+      title: "New job matches your alert",
+      body: `${job.title} at ${job.companyName} matches "${alert.name}"`,
+      data: { jobId: job.id, alertId: alert.id, companyName: job.companyName },
+      dedupeKey: `job-alert:${alert.id}:job:${job.id}`,
+    });
+  }
+
+  listJobAlerts(userId: string): Promise<JobAlertRecord[]> {
+    return this.dependencies.repository.listJobAlerts(userId);
+  }
+
+  createJobAlert(userId: string, input: JobAlertInput): Promise<JobAlertRecord> {
+    return this.dependencies.repository.createJobAlert(userId, input);
+  }
+
+  async deleteJobAlert(userId: string, alertId: string): Promise<void> {
+    const ok = await this.dependencies.repository.deleteJobAlert(userId, alertId);
+    if (!ok) throw new NotFoundError("Job alert not found");
+  }
+
+  async syncJobAlerts(token: string, javaService: JavaService): Promise<number> {
+    const alerts = await this.dependencies.repository.listActiveJobAlerts();
+    let created = 0;
+    const now = new Date();
+    for (const alert of alerts) {
+      let jobs;
+      try {
+        jobs = await javaService.getJobs(
+          {
+            query: alert.query ?? undefined,
+            location: alert.location ?? undefined,
+            workMode: (alert.workMode as any) ?? undefined,
+            employmentType: (alert.employmentType as any) ?? undefined,
+            experienceLevel: (alert.experienceLevel as any) ?? undefined,
+            minSalary: alert.minSalary ?? undefined,
+            skills: alert.skills?.length ? alert.skills : undefined,
+            size: 10,
+            page: 0,
+          },
+          token,
+        );
+      } catch {
+        continue;
+      }
+      for (const job of jobs.content ?? []) {
+        const before = created;
+        const dedupeKey = `job-alert:${alert.id}:job:${job.id}`;
+        const existing = await this.dependencies.repository.findByDedupeKey(alert.userId, dedupeKey);
+        if (!existing) {
+          await this.notifyNewJobMatch(alert, job);
+          created += 1;
+        }
+        if (created !== before) { /* notified */ }
+      }
+      await this.dependencies.repository.markJobAlertNotified(alert.id, now);
+    }
+    return created;
   }
 
   async notifyInterview(
