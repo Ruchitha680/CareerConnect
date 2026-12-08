@@ -25,4 +25,6 @@ public interface JobService {
   void unsaveJob(UUID jobId, UUID userId);
 
   List<JobResponse> listSavedJobs(UUID userId);
+
+  List<JobResponse> recommend(List<String> skills, int limit);
 }
