@@ -69,6 +69,13 @@ public class JobController {
     return jobService.listSavedJobs(userId);
   }
 
+  @GetMapping("/recommended")
+  public List<JobResponse> recommended(
+      @RequestParam(required = false) List<String> skills,
+      @RequestParam(defaultValue = "6") int limit) {
+    return jobService.recommend(skills, limit);
+  }
+
   @GetMapping("/{id}")
   public JobResponse get(@PathVariable UUID id) {
     return jobService.get(id);

@@ -27,15 +27,17 @@ Protected route: `/dashboard`. Anything else renders `NotFoundPage`.
 ### 3. Design system
 
 Tailwind CSS v4 is loaded by the Vite plugin. `styles/index.css` imports Tailwind and defines a
-class-based `dark` variant, so the toggle simply adds or removes `dark` on `<html>`.
+class-based `dark` variant, so `ThemeProvider` adds or removes `dark` on `<html>`.
 Small UI pieces live in `components/ui`: `Button`, `Card`, `Field`, `Alert`, `Spinner`,
 `EmptyState` and `ErrorState`. Pages compose these pieces instead of repeating markup.
 
 ### 4. Theme
 
-`ThemeProvider` reads `careerconnect-theme` from local storage, falls back to the browser
-preference, applies the class to `<html>`, and saves the choice on every toggle. The header
-button calls `useTheme().toggleTheme()`.
+`ThemeProvider` follows `(prefers-color-scheme: dark)` in the browser, applies the `dark`
+class to `<html>`, and listens for system changes so the theme updates without a manual toggle.
+The same system setting drives the Expo and Flutter clients. Fraunces is bundled through
+`@fontsource/fraunces`, and the `brand-*` colour tokens are defined once in `styles/index.css` so
+buttons, links and the landing hero share one palette.
 
 ### 5. Real authentication pages
 
@@ -56,7 +58,10 @@ state, and otherwise renders the protected page.
 
 Pages validate input before calling the API, show server messages in `Alert`, and disable
 their submit button while a request is in flight. Registration and password reset show the
-local-development token returned by the Node API, with a link to the next step.
+local-development token returned by the Node API, with a link to the next step. Registration checks
+a matching confirm-password field locally, and the split layout uses local job-themed SVG artwork
+instead of remote images. Shared fields use floating labels, branded focus and error states, and
+show/hide password controls.
 
 ### 6. Dashboard states
 

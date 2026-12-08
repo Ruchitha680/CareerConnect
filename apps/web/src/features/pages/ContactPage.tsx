@@ -1,0 +1,103 @@
+import { useState, type FormEvent } from "react";
+import { Alert } from "../../components/ui/Alert";
+import { Button } from "../../components/ui/Button";
+import { Card } from "../../components/ui/Card";
+import { Field, TextareaField } from "../../components/ui/Field";
+import { PageHeader } from "../../components/ui/PageHeader";
+
+export function ContactPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (name.trim().length < 2) {
+      setError("Enter your name.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Enter a valid email.");
+      return;
+    }
+    if (message.trim().length < 10) {
+      setError("Message should be at least 10 characters.");
+      return;
+    }
+    setError("");
+    setSubmitted(true);
+  }
+
+  return (
+    <div className="space-y-10">
+      <PageHeader
+        eyebrow="Contact"
+        title="Get in touch"
+        description="Have a question or feedback? Send us a message."
+      />
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+        <div className="space-y-4">
+          <Card title="Email">
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              support@careerconnect.local
+            </p>
+          </Card>
+          <Card title="Office">
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              Bengaluru, India · Remote-friendly
+            </p>
+          </Card>
+          <Card title="Response time">
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              We usually respond within 1-2 business days.
+            </p>
+          </Card>
+        </div>
+        <Card title="Send a message" description="We'd love to hear from you.">
+          {submitted ? (
+            <Alert tone="success" title="Message sent">
+              Thanks for reaching out. This demo form confirms your message was captured.
+            </Alert>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              {error ? (
+                <Alert tone="error" title="Check your message">
+                  {error}
+                </Alert>
+              ) : null}
+              <Field
+                id="contactName"
+                label="Name"
+                value={name}
+                onChange={setName}
+                autoComplete="name"
+                required
+              />
+              <Field
+                id="contactEmail"
+                label="Email"
+                type="email"
+                value={email}
+                onChange={setEmail}
+                autoComplete="email"
+                required
+              />
+              <TextareaField
+                id="contactMessage"
+                label="Message"
+                value={message}
+                onChange={setMessage}
+                rows={5}
+                required
+                placeholder="How can we help?"
+              />
+              <Button type="submit">Send message</Button>
+            </form>
+          )}
+        </Card>
+      </div>
+    </div>
+  );
+}

@@ -113,18 +113,18 @@ export function createResolvers(
         profileService.get(context.identity.userId, context.identity),
       dashboard: async (_parent, _args, context) => {
         const profile = await profileService.get(context.identity.userId, context.identity);
-        const [savedJobs, applications, interviews, jobs] = await Promise.all([
+        const [savedJobs, applications, interviews, recommendedJobs] = await Promise.all([
           javaService.getSavedJobs(context.identity.userId, context.token),
           javaService.getApplications(context.identity.userId, context.token),
           javaService.getInterviews(context.identity.userId, context.token),
-          javaService.getJobs({ size: 6 }, context.token),
+          javaService.getRecommendedJobs(profile.skills, context.token, 6),
         ]);
         return {
           profile,
           savedJobs,
           applications,
           interviews,
-          recommendedJobs: jobs.content,
+          recommendedJobs,
         };
       },
       jobs: (_parent, args, context) => {
@@ -132,6 +132,14 @@ export function createResolvers(
         return javaService.getJobs(filters, context.token);
       },
       job: (_parent, args, context) => javaService.getJob(idSchema.parse(args.id), context.token),
+      recommendedJobs: async (_parent, args, context) => {
+        const limit = typeof args.limit === "number" ? Math.max(1, Math.min(args.limit, 20)) : 6;
+        const skills =
+          Array.isArray(args.skills) && args.skills.length > 0
+            ? (args.skills as string[])
+            : (await profileService.get(context.identity.userId, context.identity)).skills;
+        return javaService.getRecommendedJobs(skills, context.token, limit);
+      },
       savedJobs: (_parent, _args, context) =>
         javaService.getSavedJobs(context.identity.userId, context.token),
       applications: (_parent, _args, context) =>

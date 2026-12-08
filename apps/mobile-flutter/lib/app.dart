@@ -47,7 +47,19 @@ class _AppView extends StatelessWidget {
     return MaterialApp(
       title: 'CareerConnect Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.indigo),
+      themeMode: ThemeMode.system,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.indigo,
+        brightness: Brightness.light,
+        fontFamily: 'Fraunces',
+      ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.indigo,
+        brightness: Brightness.dark,
+        fontFamily: 'Fraunces',
+      ),
       home:
           session == null
               ? const LoginScreen()

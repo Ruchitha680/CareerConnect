@@ -1,4 +1,4 @@
-import { apiFetch } from "../../lib/api";
+import { apiFetch, authHeaders } from "../../lib/api";
 import { JAVA_BASE_URL } from "../../lib/config";
 
 interface JavaRequestInit {
@@ -15,6 +15,6 @@ export function javaFetch<T>(
     baseUrl: JAVA_BASE_URL,
     method: init.method,
     body: init.body === undefined ? undefined : JSON.stringify(init.body),
-    headers: { Authorization: `Bearer ${accessToken}` },
+    headers: authHeaders(accessToken),
   });
 }
