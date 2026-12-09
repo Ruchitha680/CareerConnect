@@ -11,6 +11,7 @@ import { RequireRole } from "../features/auth/RequireRole";
 import { RegisterPage } from "../features/auth/RegisterPage";
 import { ResetPasswordPage } from "../features/auth/ResetPasswordPage";
 import { VerifyEmailPage } from "../features/auth/VerifyEmailPage";
+import { CompanyProfilePage } from "../features/companies/CompanyProfilePage";
 import { JobDetailsPage } from "../features/jobs/JobDetailsPage";
 import { JobsPage } from "../features/jobs/JobsPage";
 import { SavedJobsPage } from "../features/jobs/SavedJobsPage";
@@ -39,6 +40,7 @@ export function AppRoutes() {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/jobs" element={<JobsPage />} />
         <Route path="/jobs/:id" element={<JobDetailsPage />} />
+        <Route path="/companies/:id" element={<CompanyProfilePage />} />
         <Route path="/saved" element={<SavedJobsPage />} />
         <Route path="/tracker" element={<TrackerPage />} />
         <Route path="/tracker/:id" element={<ApplicationDetailPage />} />
