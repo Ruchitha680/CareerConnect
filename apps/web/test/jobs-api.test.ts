@@ -28,6 +28,7 @@ test("searchJobs sends filters and pagination to the Java service", async () => 
       query: "java",
       workMode: "REMOTE",
       skills: ["Java", "Spring Boot"],
+      companyId: "company-1",
       page: 1,
       size: 10,
     },
@@ -41,6 +42,7 @@ test("searchJobs sends filters and pagination to the Java service", async () => 
   expect(lastUrl()).toContain("size=10");
   expect(lastUrl()).toContain("skills=Java");
   expect(lastUrl()).toContain("skills=Spring+Boot");
+  expect(lastUrl()).toContain("companyId=company-1");
   expect(global.fetch).toHaveBeenCalledWith(
     lastUrl(),
     expect.objectContaining({
