@@ -102,13 +102,18 @@ export function JobDetailsPage() {
             {job.companyName} · {job.location || "Location flexible"} · {humanize(job.workMode)}
           </p>
         </div>
-        <Button
-          variant="secondary"
-          onClick={() => void saved.toggleSave(job.id)}
-          disabled={saved.loading}
-        >
-          {saved.savedIds.has(job.id) ? "Saved" : "Save job"}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Link to={`/companies/${job.companyId}`}>
+            <Button variant="ghost">View company</Button>
+          </Link>
+          <Button
+            variant="secondary"
+            onClick={() => void saved.toggleSave(job.id)}
+            disabled={saved.loading}
+          >
+            {saved.savedIds.has(job.id) ? "Saved" : "Save job"}
+          </Button>
+        </div>
       </div>
 
       {saved.error ? <p className="text-sm text-red-600 dark:text-red-400">{saved.error}</p> : null}
