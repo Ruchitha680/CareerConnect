@@ -126,6 +126,9 @@ Swagger UI is at `/swagger-ui.html` and the OpenAPI document is at `/v3/api-docs
 | GET    | `/api/admin/jobs`                        | Jobs for moderation                 |
 | PATCH  | `/api/admin/jobs/:id/status`             | Publish/close moderated job         |
 
+`GET /api/jobs` accepts `query`, `location`, `workMode`, `employmentType`, `experienceLevel`,
+`minSalary`, `maxSalary`, `skills`, `companyId`, `page`, `size` and `sort`.
+
 ## Python REST
 
 | Method | Path                          | Purpose               |
