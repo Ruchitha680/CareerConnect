@@ -12,6 +12,7 @@ export const jobFiltersSchema = z
     minSalary: z.number().int().min(0).optional(),
     maxSalary: z.number().int().min(0).optional(),
     skills: z.array(z.string().trim().min(1).max(60)).max(20).optional(),
+    companyId: idSchema.optional(),
     page: z.number().int().min(0).default(0),
     size: z.number().int().min(1).max(50).default(12),
   })
