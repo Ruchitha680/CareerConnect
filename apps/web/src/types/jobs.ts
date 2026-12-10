@@ -47,8 +47,18 @@ export interface JobFilters {
   minSalary?: number;
   maxSalary?: number;
   skills?: string[];
+  companyId?: string;
   page?: number;
   size?: number;
+}
+
+export interface Company {
+  id: string;
+  name: string;
+  website: string | null;
+  logoUrl: string | null;
+  description: string | null;
+  createdAt: string;
 }
 
 export interface Application {

@@ -44,6 +44,9 @@ export function JobCard({ job, saved = false, onToggleSave, saving = false }: Jo
         <Link to={`/jobs/${job.id}`}>
           <Button variant="secondary">View details</Button>
         </Link>
+        <Link to={`/companies/${job.companyId}`}>
+          <Button variant="ghost">View company</Button>
+        </Link>
         {onToggleSave ? (
           <Button onClick={() => onToggleSave(job.id)} disabled={saving} variant="ghost">
             {saved ? "Saved" : "Save job"}

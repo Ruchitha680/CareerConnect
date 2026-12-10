@@ -72,7 +72,9 @@ class JobServiceTest {
         .thenReturn(new PageImpl<>(List.of(sampleJob()), pageable, 1));
 
     PagedResponse<JobResponse> result =
-        service.search(new JobSearchRequest("java", null, null, null, null, null, null, Set.of()), pageable);
+        service.search(
+            new JobSearchRequest("java", null, null, null, null, null, null, Set.of(), null),
+            pageable);
 
     assertEquals(1, result.content().size());
     assertEquals(1, result.totalElements());
