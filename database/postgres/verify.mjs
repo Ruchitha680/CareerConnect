@@ -61,6 +61,7 @@ async function main() {
       "application_notes",
       "saved_jobs",
       "interviews",
+      "company_reviews",
     ],
   };
 
@@ -93,6 +94,7 @@ async function main() {
   for (const name of [
     "ux_users_email",
     "ux_application_job_seeker",
+    "ux_company_reviews_company_seeker",
     "ix_job_skills_skill",
     "ix_notifications_unread",
   ]) {
@@ -109,6 +111,7 @@ async function main() {
       (SELECT count(*)::int FROM jobs.applications) AS applications,
       (SELECT count(*)::int FROM jobs.interviews) AS interviews,
       (SELECT count(*)::int FROM jobs.saved_jobs) AS saved,
+      (SELECT count(*)::int FROM jobs.company_reviews) AS reviews,
       (SELECT count(*)::int FROM engagement.notifications) AS notifications
   `);
   const values = counts.rows[0];
@@ -121,6 +124,7 @@ async function main() {
     values.applications >= 5 && values.interviews >= 1 && values.saved >= 2,
     "demo applications are seeded",
   );
+  check(values.reviews >= 3, "demo company reviews are seeded");
   check(values.notifications >= 3, "demo notifications are seeded");
 
   await expectFailure(
@@ -164,6 +168,19 @@ async function main() {
     "INSERT INTO jobs.applications (job_id, seeker_id) VALUES ($1, $2)",
     ["30000000-0000-4000-8000-000000000001", "10000000-0000-4000-8000-000000000001"],
     "23505",
+  );
+  await expectFailure(
+    client,
+    "rating range is checked",
+    `INSERT INTO jobs.company_reviews (company_id, seeker_id, rating, body)
+     VALUES ($1, $2, $3, $4)`,
+    [
+      "20000000-0000-4000-8000-000000000001",
+      "90000000-0000-4000-8000-000000000004",
+      6,
+      "Out of range rating",
+    ],
+    "23514",
   );
 
   const analytics = await client.query(`
