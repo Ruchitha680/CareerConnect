@@ -93,6 +93,8 @@ Swagger UI is at `/swagger-ui.html` and the OpenAPI document is at `/v3/api-docs
 | GET    | `/api/companies`                         | List companies                      |
 | POST   | `/api/companies`                         | Create company                      |
 | GET    | `/api/companies/:id`                     | Read company                        |
+| GET    | `/api/companies/:id/reviews`             | List company reviews + average      |
+| POST   | `/api/companies/:id/reviews`             | Submit a company review             |
 | GET    | `/api/recruiters`                        | List recruiters                     |
 | POST   | `/api/recruiters`                        | Create recruiter                    |
 | GET    | `/api/recruiters/:id`                    | Read recruiter                      |
@@ -128,6 +130,10 @@ Swagger UI is at `/swagger-ui.html` and the OpenAPI document is at `/v3/api-docs
 
 `GET /api/jobs` accepts `query`, `location`, `workMode`, `employmentType`, `experienceLevel`,
 `minSalary`, `maxSalary`, `skills`, `companyId`, `page`, `size` and `sort`.
+
+`GET /api/companies/:id/reviews` returns `{ companyId, averageRating, reviewCount, reviews }`
+with reviews newest first. `POST /api/companies/:id/reviews` accepts
+`{ seekerId, rating (1-5), title, body }` and rejects a second review from the same seeker.
 
 ## Python REST
 
