@@ -57,6 +57,8 @@ public class SecurityConfig {
                     .hasAnyAuthority(SEEKER, RECRUITER, ADMIN)
                     .requestMatchers(HttpMethod.DELETE, "/api/jobs/*/save")
                     .hasAnyAuthority(SEEKER, RECRUITER, ADMIN)
+                    .requestMatchers(HttpMethod.POST, "/api/companies/*/reviews")
+                    .hasAnyAuthority(SEEKER, RECRUITER, ADMIN)
                     .requestMatchers("/api/jobs", "/api/jobs/**", "/api/companies", "/api/companies/**", "/api/recruiters", "/api/recruiters/**")
                     .hasAnyAuthority(RECRUITER, ADMIN)
                     .requestMatchers("/api/recruiter/**")
