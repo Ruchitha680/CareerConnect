@@ -1,0 +1,13 @@
+package com.careerconnect.jobs.service;
+
+import com.careerconnect.jobs.dto.CompanyReviewRequest;
+import com.careerconnect.jobs.dto.CompanyReviewResponse;
+import com.careerconnect.jobs.dto.CompanyReviewsResponse;
+import java.util.UUID;
+
+public interface CompanyReviewService {
+
+  CompanyReviewsResponse listForCompany(UUID companyId);
+
+  CompanyReviewResponse create(UUID companyId, CompanyReviewRequest request);
+}
