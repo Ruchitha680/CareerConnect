@@ -39,9 +39,219 @@ export interface ApiError {
   details?: unknown;
 }
 
+export type UserStatus = "ACTIVE" | "SUSPENDED" | "DELETED";
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  fullName: string;
+  role: Role;
+  status: UserStatus;
+  emailVerified: boolean;
+}
+
+export interface LoginResponse {
+  user: AuthUser;
+  accessToken: string;
+  expiresIn: number;
+}
+
+export interface RefreshResponse {
+  accessToken: string;
+  expiresIn: number;
+}
+
+export interface RegisterInput {
+  email: string;
+  password: string;
+  fullName: string;
+  role: Role;
+}
+
+export interface RegisterResponse {
+  user: AuthUser;
+  verificationToken?: string;
+}
+
+export interface ForgotPasswordResponse {
+  token?: string;
+}
+
 export interface Page<T> {
   items: T[];
   page: number;
   size: number;
   total: number;
+}
+
+export interface Job {
+  id: string;
+  companyId: string;
+  companyName: string;
+  recruiterId: string;
+  recruiterName: string;
+  title: string;
+  description: string;
+  location: string;
+  workMode: WorkMode;
+  employmentType: EmploymentType;
+  experienceLevel: ExperienceLevel;
+  salaryMin: number | null;
+  salaryMax: number | null;
+  status: JobStatus;
+  postedAt: string | null;
+  closesAt: string | null;
+  skills: string[];
+}
+
+export interface PagedJobs {
+  content: Job[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+  last: boolean;
+}
+
+export interface JobFilters {
+  query?: string;
+  location?: string;
+  workMode?: WorkMode;
+  employmentType?: EmploymentType;
+  experienceLevel?: ExperienceLevel;
+  minSalary?: number;
+  maxSalary?: number;
+  skills?: string[];
+  page?: number;
+  size?: number;
+}
+
+export interface Application {
+  id: string;
+  jobId: string;
+  jobTitle: string;
+  seekerId: string;
+  resumeUrl: string;
+  coverLetter: string;
+  status: ApplicationStatus;
+  appliedAt: string;
+  updatedAt: string;
+}
+
+export interface ApplyInput {
+  jobId: string;
+  seekerId: string;
+  resumeUrl: string;
+  coverLetter: string;
+}
+
+export interface ApplicationNote {
+  id: string;
+  applicationId: string;
+  authorId: string;
+  authorRole: Role;
+  note: string;
+  createdAt: string;
+}
+
+export interface NoteInput {
+  authorId: string;
+  authorRole: Role;
+  note: string;
+}
+
+export interface Interview {
+  id: string;
+  applicationId: string;
+  jobId: string;
+  jobTitle: string;
+  seekerId: string;
+  scheduledAt: string;
+  durationMinutes: number;
+  mode: InterviewMode;
+  locationOrLink: string;
+  notes: string;
+  status: InterviewStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface InterviewInput {
+  applicationId: string;
+  scheduledAt: string;
+  durationMinutes: number;
+  mode: InterviewMode;
+  locationOrLink: string;
+  notes: string;
+}
+
+export type AiCategory = "JAVA" | "SPRING_BOOT" | "SQL" | "PYTHON" | "REACT" | "GENERAL";
+export type AiLevel = "BASIC" | "INTERMEDIATE" | "ADVANCED";
+
+export interface ScorePart {
+  section: string;
+  score: number;
+  maximum: number;
+  reason: string;
+}
+
+export interface ResumeAnalysis {
+  id: string;
+  userId: string;
+  fileName: string;
+  objectKey: string;
+  targetJobId: string | null;
+  extractedSkills: string[];
+  experienceSummary: string;
+  score: number;
+  scoreBreakdown: ScorePart[];
+  missingSkills: string[];
+  suggestions: string[];
+  provider: string;
+  createdAt: string;
+}
+
+export interface AnalyseInput {
+  targetJobId?: string;
+  targetDescription?: string;
+}
+
+export interface InterviewQuestion {
+  id: string;
+  prompt: string;
+  sampleAnswer: string;
+}
+
+export interface InterviewAnswer {
+  questionId: string;
+  answer: string;
+  score: number;
+  feedback: string;
+  missingKeywords: string[];
+}
+
+export interface InterviewSession {
+  id: string;
+  userId: string;
+  category: AiCategory;
+  level: AiLevel;
+  targetJobId: string | null;
+  status: string;
+  questions: InterviewQuestion[];
+  answers: InterviewAnswer[];
+  averageScore: number | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface QuestionInput {
+  category: AiCategory;
+  level: AiLevel;
+  targetJobId?: string;
+  count?: number;
+}
+
+export interface AnswerInput {
+  questionId: string;
+  answer: string;
 }

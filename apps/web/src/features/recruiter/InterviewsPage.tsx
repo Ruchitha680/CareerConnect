@@ -4,7 +4,7 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
-import { Field } from "../../components/ui/Field";
+import { Field, selectClassName, TextareaField } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { useAuth } from "../auth/AuthProvider";
 import {
@@ -114,7 +114,7 @@ export function InterviewsPage() {
               id="mode"
               value={form.mode}
               onChange={(event) => setForm({ ...form, mode: event.target.value })}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+              className={selectClassName}
             >
               <option value="ONLINE">ONLINE</option>
               <option value="PHONE">PHONE</option>
@@ -128,17 +128,12 @@ export function InterviewsPage() {
             onChange={(locationOrLink) => setForm({ ...form, locationOrLink })}
             required
           />
-          <div className="space-y-1">
-            <label htmlFor="notes" className="block text-sm font-medium">
-              Notes
-            </label>
-            <textarea
-              id="notes"
-              value={form.notes}
-              onChange={(event) => setForm({ ...form, notes: event.target.value })}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-          </div>
+          <TextareaField
+            id="notes"
+            label="Notes"
+            value={form.notes}
+            onChange={(notes) => setForm({ ...form, notes })}
+          />
           <div className="md:col-span-2">
             <Button type="submit" disabled={scheduling}>
               {scheduling ? "Scheduling…" : "Schedule interview"}
@@ -168,7 +163,7 @@ export function InterviewsPage() {
                   aria-label={`Status for ${interview.jobTitle}`}
                   value={interview.status}
                   onChange={(event) => void changeStatus(interview.id, event.target.value)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={selectClassName}
                 >
                   <option value="SCHEDULED">SCHEDULED</option>
                   <option value="COMPLETED">COMPLETED</option>

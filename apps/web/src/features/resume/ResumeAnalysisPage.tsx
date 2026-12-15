@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert } from "../../components/ui/Alert";
+import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
@@ -151,12 +152,9 @@ export function ResumeAnalysisPage() {
           ) : (
             <div className="flex flex-wrap gap-2">
               {analysis.extractedSkills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-                >
+                <Badge key={skill} tone="success" className="px-3">
                   {skill}
-                </span>
+                </Badge>
               ))}
             </div>
           )}
@@ -169,12 +167,9 @@ export function ResumeAnalysisPage() {
           ) : (
             <div className="flex flex-wrap gap-2">
               {analysis.missingSkills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-950 dark:text-amber-300"
-                >
+                <Badge key={skill} tone="warning" className="px-3">
                   {skill}
-                </span>
+                </Badge>
               ))}
             </div>
           )}

@@ -4,7 +4,7 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
-import { Field } from "../../components/ui/Field";
+import { Field, selectClassName, TextareaField } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { useAuth } from "../auth/AuthProvider";
 import {
@@ -137,18 +137,13 @@ export function PostingsPage() {
             value={form.salaryMax}
             onChange={(salaryMax) => setForm({ ...form, salaryMax })}
           />
-          <div className="space-y-1">
-            <label htmlFor="description" className="block text-sm font-medium">
-              Description
-            </label>
-            <textarea
-              id="description"
-              required
-              value={form.description}
-              onChange={(event) => setForm({ ...form, description: event.target.value })}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-          </div>
+          <TextareaField
+            id="description"
+            label="Description"
+            value={form.description}
+            onChange={(description) => setForm({ ...form, description })}
+            required
+          />
           <div className="md:col-span-2">
             <Button type="submit" disabled={creating}>
               {creating ? "Saving…" : "Create draft"}
@@ -178,7 +173,7 @@ export function PostingsPage() {
                     aria-label={`Status for ${posting.title}`}
                     value={posting.status}
                     onChange={(event) => void changeStatus(posting.id, event.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                    className={selectClassName}
                   >
                     <option value="DRAFT">DRAFT</option>
                     <option value="PUBLISHED">PUBLISHED</option>

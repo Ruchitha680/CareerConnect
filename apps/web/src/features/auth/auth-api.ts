@@ -1,4 +1,4 @@
-import { apiFetch } from "../../lib/api";
+import { apiFetch, authHeaders } from "../../lib/api";
 import type {
   AuthUser,
   ForgotPasswordResponse,
@@ -24,7 +24,7 @@ export function refreshSession(): Promise<RefreshResponse> {
 
 export function getCurrentUser(accessToken: string): Promise<AuthUser> {
   return apiFetch<AuthUser>("/api/auth/me", {
-    headers: { Authorization: `Bearer ${accessToken}` },
+    headers: authHeaders(accessToken),
   });
 }
 
@@ -59,6 +59,6 @@ export function resetPassword(token: string, password: string): Promise<void> {
 export function logout(accessToken: string): Promise<void> {
   return apiFetch<void>("/api/auth/logout", {
     method: "POST",
-    headers: { Authorization: `Bearer ${accessToken}` },
+    headers: authHeaders(accessToken),
   });
 }

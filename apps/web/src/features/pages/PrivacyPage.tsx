@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { LegalPage } from "./LegalPage";
 
 const sections = [
   {
@@ -54,70 +55,31 @@ const sections = [
 
 export function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
-      <header>
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-          Legal
-        </p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Privacy Policy</h1>
-        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-          Last updated: December 2, 2026
-        </p>
-        <p className="mt-4 text-slate-600 dark:text-slate-300">
-          This policy explains what information CareerConnect collects, how we use it, and the
-          choices you have. We aim to collect only what we need to run your job search.
-        </p>
-      </header>
-
-      <nav
-        aria-label="On this page"
-        className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
-      >
-        <p className="text-sm font-semibold">On this page</p>
-        <ol className="mt-2 grid gap-1 text-sm text-slate-600 dark:text-slate-300 sm:grid-cols-2">
-          {sections.map((section, index) => (
-            <li key={section.title}>
-              <a
-                href={`#privacy-${index}`}
-                className="hover:text-brand-600 dark:hover:text-brand-300"
-              >
-                {index + 1}. {section.title}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-
-      <div className="space-y-8">
-        {sections.map((section, index) => (
-          <section key={section.title} id={`privacy-${index}`} className="scroll-mt-24">
-            <h2 className="text-xl font-bold">{section.title}</h2>
-            {section.body.map((paragraph) => (
-              <p key={paragraph} className="mt-3 text-sm text-slate-600 dark:text-slate-300">
-                {paragraph}
-              </p>
-            ))}
-          </section>
-        ))}
-      </div>
-
-      <footer className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-        Questions about your data? Visit the{" "}
-        <Link
-          to="/contact"
-          className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
-        >
-          contact page
-        </Link>{" "}
-        or read our{" "}
-        <Link
-          to="/terms"
-          className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
-        >
-          Terms of Service
-        </Link>
-        .
-      </footer>
-    </div>
+    <LegalPage
+      title="Privacy Policy"
+      updated="December 2, 2026"
+      intro="This policy explains what information CareerConnect collects, how we use it, and the choices you have. We aim to collect only what we need to run your job search."
+      idPrefix="privacy"
+      sections={sections}
+      footer={
+        <>
+          Questions about your data? Visit the{" "}
+          <Link
+            to="/contact"
+            className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
+          >
+            contact page
+          </Link>{" "}
+          or read our{" "}
+          <Link
+            to="/terms"
+            className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
+          >
+            Terms of Service
+          </Link>
+          .
+        </>
+      }
+    />
   );
 }

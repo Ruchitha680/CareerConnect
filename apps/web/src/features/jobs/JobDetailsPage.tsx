@@ -5,7 +5,7 @@ import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { ErrorState } from "../../components/ui/ErrorState";
-import { Field } from "../../components/ui/Field";
+import { Field, TextareaField } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { errorMessage } from "../../lib/api";
 import { formatDate, formatSalaryRange, humanize } from "../../lib/format";
@@ -169,21 +169,13 @@ export function JobDetailsPage() {
                 placeholder="https://example.com/my-resume.pdf"
                 required
               />
-              <div className="space-y-1">
-                <label
-                  htmlFor="coverLetter"
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-200"
-                >
-                  Cover letter
-                </label>
-                <textarea
-                  id="coverLetter"
-                  value={coverLetter}
-                  onChange={(event) => setCoverLetter(event.target.value)}
-                  rows={5}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-indigo-900"
-                />
-              </div>
+              <TextareaField
+                id="coverLetter"
+                label="Cover letter"
+                value={coverLetter}
+                onChange={setCoverLetter}
+                rows={5}
+              />
               {formError ? (
                 <Alert tone="error" title="Application not submitted">
                   <p>{formError}</p>

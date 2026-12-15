@@ -66,6 +66,10 @@ export async function apiFetchBlob(path: string, init: ApiRequestInit = {}): Pro
   return response.blob();
 }
 
+export function authHeaders(accessToken: string): Record<string, string> {
+  return { Authorization: `Bearer ${accessToken}` };
+}
+
 export function errorMessage(error: unknown): string {
   if (error instanceof ApiRequestError || error instanceof Error) {
     return error.message;

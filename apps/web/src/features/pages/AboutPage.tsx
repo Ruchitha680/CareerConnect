@@ -1,4 +1,5 @@
 import { Card } from "../../components/ui/Card";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 const values = [
   {
@@ -23,17 +24,12 @@ export function AboutPage() {
     <div className="space-y-10">
       <section className="grid gap-8 lg:grid-cols-2 lg:items-center">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-            About CareerConnect
-          </p>
-          <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-            Built to make job searching manageable
-          </h1>
-          <p className="mt-4 text-slate-600 dark:text-slate-300">
-            CareerConnect is a career management platform where job seekers can discover roles,
-            track applications, analyze resumes, and practice interviews. Recruiters and admins get
-            dedicated workspaces for hiring and moderation.
-          </p>
+          <PageHeader
+            align="left"
+            eyebrow="About CareerConnect"
+            title="Built to make job searching manageable"
+            description="CareerConnect is a career management platform where job seekers can discover roles, track applications, analyze resumes, and practice interviews. Recruiters and admins get dedicated workspaces for hiring and moderation."
+          />
           <p className="mt-3 text-slate-600 dark:text-slate-300">
             The platform is designed as a practical monorepo with web, mobile, API, and AI services
             working together through clear contracts.

@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
+import { Badge } from "../../components/ui/Badge";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 interface Article {
   title: string;
@@ -80,15 +82,11 @@ export function ResourcesPage() {
 
   return (
     <div className="space-y-10">
-      <section className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-          Resources
-        </p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Career guides and playbooks</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-300">
-          Practical, no-fluff advice for searching, applying, interviewing, and negotiating.
-        </p>
-      </section>
+      <PageHeader
+        eyebrow="Resources"
+        title="Career guides and playbooks"
+        description="Practical, no-fluff advice for searching, applying, interviewing, and negotiating."
+      />
 
       <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-brand-800 px-6 py-10 text-white dark:from-brand-900 dark:to-slate-900 sm:px-10">
         <p className="text-sm font-semibold uppercase tracking-widest text-brand-200">
@@ -131,9 +129,7 @@ export function ResourcesPage() {
           {visible.map((article) => (
             <Card key={article.title} title={article.title} description={article.summary}>
               <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                <span className="rounded-full bg-slate-100 px-2.5 py-1 font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                  {article.category}
-                </span>
+                <Badge>{article.category}</Badge>
                 <span>{article.readTime}</span>
               </div>
             </Card>
