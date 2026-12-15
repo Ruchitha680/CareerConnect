@@ -73,6 +73,7 @@ const interview: InterviewRecord = {
 function fakeJavaService(overrides: Partial<JavaService> = {}): JavaService {
   return {
     getJobs: jest.fn(async () => pagedJobs),
+    getRecommendedJobs: jest.fn(async () => [job]),
     getJob: jest.fn(async () => job),
     getSavedJobs: jest.fn(async () => [job]),
     saveJob: jest.fn(async () => undefined),
@@ -152,7 +153,11 @@ describe("GraphQL BFF", () => {
     expect(javaService.getSavedJobs).toHaveBeenCalledWith(USER_ID, expect.any(String));
     expect(javaService.getApplications).toHaveBeenCalledWith(USER_ID, expect.any(String));
     expect(javaService.getInterviews).toHaveBeenCalledWith(USER_ID, expect.any(String));
-    expect(javaService.getJobs).toHaveBeenCalledWith({ size: 6 }, expect.any(String));
+    expect(javaService.getRecommendedJobs).toHaveBeenCalledWith(
+      ["Java", "SQL"],
+      expect.any(String),
+      6,
+    );
   });
 
   it("saves a job for the signed-in seeker", async () => {
