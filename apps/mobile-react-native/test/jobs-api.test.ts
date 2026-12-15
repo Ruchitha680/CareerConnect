@@ -64,34 +64,37 @@ describe("jobs API", () => {
   });
 });
 
-  test("loads a company profile and reviews", async () => {
-    const fetchMock = mockFetch(fakeResponse({ id: "company-1", name: "Acme" }));
+test("loads a company profile and reviews", async () => {
+  const fetchMock = mockFetch(fakeResponse({ id: "company-1", name: "Acme" }));
 
-    await getCompany("company-1", "access-1");
-    await listCompanyReviews("company-1", "access-1");
+  await getCompany("company-1", "access-1");
+  await listCompanyReviews("company-1", "access-1");
 
-    expect(fetchMock.mock.calls[0][0]).toBe("http://localhost:8081/api/companies/company-1");
-    expect(fetchMock.mock.calls[1][0]).toBe("http://localhost:8081/api/companies/company-1/reviews");
+  expect(fetchMock.mock.calls[0][0]).toBe("http://localhost:8081/api/companies/company-1");
+  expect(fetchMock.mock.calls[1][0]).toBe("http://localhost:8081/api/companies/company-1/reviews");
+});
+
+test("posts a company review as JSON", async () => {
+  const fetchMock = mockFetch(
+    fakeResponse(
+      { id: "review-1", companyId: "company-1", seekerId: "seeker-1", rating: 5, body: "Great" },
+      201,
+    ),
+  );
+
+  await createCompanyReview(
+    "company-1",
+    { seekerId: "seeker-1", rating: 5, title: "Great", body: "Loved it" },
+    "access-1",
+  );
+
+  expect(fetchMock.mock.calls[0][0]).toBe("http://localhost:8081/api/companies/company-1/reviews");
+  const init = fetchMock.mock.calls[0][1] as RequestInit;
+  expect(init.method).toBe("POST");
+  expect(JSON.parse(init.body as string)).toEqual({
+    seekerId: "seeker-1",
+    rating: 5,
+    title: "Great",
+    body: "Loved it",
   });
-
-  test("posts a company review as JSON", async () => {
-    const fetchMock = mockFetch(
-      fakeResponse({ id: "review-1", companyId: "company-1", seekerId: "seeker-1", rating: 5, body: "Great" }, 201),
-    );
-
-    await createCompanyReview(
-      "company-1",
-      { seekerId: "seeker-1", rating: 5, title: "Great", body: "Loved it" },
-      "access-1",
-    );
-
-    expect(fetchMock.mock.calls[0][0]).toBe("http://localhost:8081/api/companies/company-1/reviews");
-    const init = fetchMock.mock.calls[0][1] as RequestInit;
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(init.body as string)).toEqual({
-      seekerId: "seeker-1",
-      rating: 5,
-      title: "Great",
-      body: "Loved it",
-    });
-  });
+});
