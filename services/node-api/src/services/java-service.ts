@@ -179,6 +179,11 @@ export class JavaService {
     return this.request<PagedJobs>(`/api/jobs${query}`, token);
   }
 
+  async getRecommendedJobs(skills: string[], token: string, limit = 6): Promise<JobRecord[]> {
+    const query = this.query({ skills, limit });
+    return this.request<JobRecord[]>(`/api/jobs/recommended${query}`, token);
+  }
+
   async getJob(id: string, token: string): Promise<JobRecord> {
     return this.request<JobRecord>(`/api/jobs/${encodeURIComponent(id)}`, token);
   }
