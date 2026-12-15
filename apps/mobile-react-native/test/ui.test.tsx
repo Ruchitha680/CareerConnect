@@ -1,5 +1,6 @@
-import { fireEvent, render } from "@testing-library/react-native";
-import { Button, EmptyState, ErrorState, LoadingState } from "../src/components/ui";
+import { fireEvent, render, renderHook } from "@testing-library/react-native";
+import * as ReactNative from "react-native";
+import { Button, EmptyState, ErrorState, LoadingState, useColors } from "../src/components/ui";
 
 describe("shared mobile UI", () => {
   test("button calls onPress with its label", async () => {
@@ -41,5 +42,17 @@ describe("shared mobile UI", () => {
     fireEvent.press(getByRole("button", { name: "Try again" }));
 
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  test("palette follows the system color scheme", async () => {
+    const scheme = jest.spyOn(ReactNative, "useColorScheme").mockReturnValue("light");
+    const light = await renderHook(() => useColors());
+    expect(light.result.current.background).toBe("#f9fafb");
+
+    scheme.mockReturnValue("dark");
+    const dark = await renderHook(() => useColors());
+    expect(dark.result.current.background).toBe("#111827");
+
+    scheme.mockRestore();
   });
 });
