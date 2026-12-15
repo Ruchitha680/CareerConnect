@@ -1,4 +1,12 @@
-import type { JobFilters, Job, PagedJobs } from "../../types/jobs";
+import type {
+  Company,
+  CompanyReview,
+  CompanyReviewInput,
+  CompanyReviews,
+  JobFilters,
+  Job,
+  PagedJobs,
+} from "../../types/jobs";
 import { JAVA_BASE_URL } from "../../lib/config";
 import { apiFetch } from "../../lib/api";
 
@@ -72,4 +80,31 @@ export function unsaveJob(jobId: string, userId: string, accessToken: string): P
       method: "DELETE",
     },
   );
+}
+
+export function getCompany(id: string, accessToken: string): Promise<Company> {
+  return apiFetch<Company>(`/api/companies/${encodeURIComponent(id)}`, {
+    baseUrl: JAVA_BASE_URL,
+    accessToken,
+  });
+}
+
+export function listCompanyReviews(id: string, accessToken: string): Promise<CompanyReviews> {
+  return apiFetch<CompanyReviews>(`/api/companies/${encodeURIComponent(id)}/reviews`, {
+    baseUrl: JAVA_BASE_URL,
+    accessToken,
+  });
+}
+
+export function createCompanyReview(
+  id: string,
+  input: CompanyReviewInput,
+  accessToken: string,
+): Promise<CompanyReview> {
+  return apiFetch<CompanyReview>(`/api/companies/${encodeURIComponent(id)}/reviews`, {
+    baseUrl: JAVA_BASE_URL,
+    accessToken,
+    method: "POST",
+    body: JSON.stringify(input),
+  });
 }
