@@ -27,6 +27,7 @@ export default function AppLayout() {
       <Tabs.Screen name="notifications" options={{ title: "Alerts" }} />
       <Tabs.Screen name="profile" options={{ title: "Profile" }} />
       <Tabs.Screen name="job-details" options={{ href: null, title: "Job details" }} />
+      <Tabs.Screen name="company-profile" options={{ href: null, title: "Company" }} />
     </Tabs>
   );
 }
