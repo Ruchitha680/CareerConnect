@@ -133,12 +133,17 @@ export class NotificationService {
       for (const job of jobs.content ?? []) {
         const before = created;
         const dedupeKey = `job-alert:${alert.id}:job:${job.id}`;
-        const existing = await this.dependencies.repository.findByDedupeKey(alert.userId, dedupeKey);
+        const existing = await this.dependencies.repository.findByDedupeKey(
+          alert.userId,
+          dedupeKey,
+        );
         if (!existing) {
           await this.notifyNewJobMatch(alert, job);
           created += 1;
         }
-        if (created !== before) { /* notified */ }
+        if (created !== before) {
+          /* notified */
+        }
       }
       await this.dependencies.repository.markJobAlertNotified(alert.id, now);
     }
