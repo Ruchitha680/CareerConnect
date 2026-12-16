@@ -47,6 +47,9 @@ public final class JobSpecifications {
       if (request.maxSalary() != null) {
         predicates.add(builder.lessThanOrEqualTo(root.get("salaryMin"), request.maxSalary()));
       }
+      if (request.companyId() != null) {
+        predicates.add(builder.equal(root.get("company").get("id"), request.companyId()));
+      }
       if (request.skills() != null && !request.skills().isEmpty()) {
         for (String skill : request.skills()) {
           if (StringUtils.hasText(skill)) {

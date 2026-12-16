@@ -49,6 +49,7 @@ public class JobController {
       @RequestParam(required = false) BigDecimal minSalary,
       @RequestParam(required = false) BigDecimal maxSalary,
       @RequestParam(required = false) Set<String> skills,
+      @RequestParam(required = false) UUID companyId,
       @PageableDefault(size = 20, sort = "postedAt", direction = Sort.Direction.DESC)
           Pageable pageable) {
     return jobService.search(
@@ -60,7 +61,8 @@ public class JobController {
             experienceLevel,
             minSalary,
             maxSalary,
-            skills),
+            skills,
+            companyId),
         pageable);
   }
 

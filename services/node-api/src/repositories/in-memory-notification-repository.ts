@@ -137,7 +137,9 @@ export class InMemoryNotificationRepository implements NotificationRepository {
   }
 
   async listJobAlerts(userId: string): Promise<JobAlertRecord[]> {
-    return this.jobAlerts.filter((a) => a.userId === userId).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+    return this.jobAlerts
+      .filter((a) => a.userId === userId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
   async listActiveJobAlerts(): Promise<JobAlertRecord[]> {
     return this.jobAlerts.filter((a) => a.isActive);
@@ -167,12 +169,15 @@ export class InMemoryNotificationRepository implements NotificationRepository {
   async deleteJobAlert(userId: string, alertId: string): Promise<boolean> {
     const i = this.jobAlerts.findIndex((a) => a.id === alertId && a.userId === userId);
     if (i < 0) return false;
-    this.jobAlerts.splice(i,1);
+    this.jobAlerts.splice(i, 1);
     return true;
   }
   async markJobAlertNotified(alertId: string, when: Date): Promise<void> {
     const a = this.jobAlerts.find((x) => x.id === alertId);
-    if (a) { a.lastNotifiedAt = when.toISOString(); a.updatedAt = when.toISOString(); }
+    if (a) {
+      a.lastNotifiedAt = when.toISOString();
+      a.updatedAt = when.toISOString();
+    }
   }
 
   async analytics(): Promise<EngagementAnalytics> {

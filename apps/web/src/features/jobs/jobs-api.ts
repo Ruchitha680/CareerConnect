@@ -11,6 +11,7 @@ function buildQuery(filters: JobFilters): string {
     ["experienceLevel", filters.experienceLevel],
     ["minSalary", filters.minSalary],
     ["maxSalary", filters.maxSalary],
+    ["companyId", filters.companyId],
     ["page", filters.page],
     ["size", filters.size],
   ];

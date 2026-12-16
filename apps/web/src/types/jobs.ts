@@ -2,6 +2,7 @@ export type {
   Application,
   ApplicationNote,
   ApplyInput,
+  Company,
   Interview,
   InterviewInput,
   Job,

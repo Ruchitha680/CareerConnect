@@ -25,6 +25,7 @@ export interface JobFilters {
   minSalary?: number;
   maxSalary?: number;
   skills?: string[];
+  companyId?: string;
   page?: number;
   size?: number;
 }
@@ -173,6 +174,7 @@ export class JavaService {
       minSalary: filters.minSalary,
       maxSalary: filters.maxSalary,
       skills: filters.skills,
+      companyId: filters.companyId,
       page: filters.page,
       size: filters.size,
     });

@@ -6,7 +6,11 @@ import { validateBody } from "../middleware/validate";
 import type { TokenService } from "../security/token-service";
 import type { JavaService } from "../services/java-service";
 import type { NotificationService } from "../services/notification-service";
-import { jobAlertSchema, recordEventSchema, registerDeviceTokenSchema } from "../validators/notification";
+import {
+  jobAlertSchema,
+  recordEventSchema,
+  registerDeviceTokenSchema,
+} from "../validators/notification";
 
 export function notificationRoutes(
   tokenService: TokenService,

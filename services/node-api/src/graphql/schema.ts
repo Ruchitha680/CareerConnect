@@ -218,6 +218,7 @@ export const typeDefs = `
     minSalary: Int
     maxSalary: Int
     skills: [String!]
+    companyId: ID
     page: Int
     size: Int
   }
