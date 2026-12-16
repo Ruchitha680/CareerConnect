@@ -125,6 +125,53 @@ public class JobServiceImpl implements JobService {
     return jobRepository.findAllById(jobIds).stream().map(mapper::toJobResponse).toList();
   }
 
+  @Override
+  @Transactional(readOnly = true)
+  public List<JobResponse> recommend(List<String> skills, int limit) {
+    int safeLimit = Math.max(1, Math.min(limit, 20));
+    List<String> wanted = skills == null ? List.of() : skills.stream()
+        .filter(s -> s != null && !s.isBlank())
+        .map(s -> s.trim().toLowerCase())
+        .distinct()
+        .toList();
+    List<Job> published = jobRepository.findByStatusOrderByPostedAtDesc(com.careerconnect.jobs.entity.JobStatus.PUBLISHED);
+    return published.stream()
+        .map(job -> new ScoredJob(job, score(job, wanted)))
+        .sorted((a, b) -> {
+          int byScore = Integer.compare(b.score, a.score);
+          if (byScore != 0) return byScore;
+          if (a.job.getPostedAt() == null && b.job.getPostedAt() == null) return 0;
+          if (a.job.getPostedAt() == null) return 1;
+          if (b.job.getPostedAt() == null) return -1;
+          return b.job.getPostedAt().compareTo(a.job.getPostedAt());
+        })
+        .limit(safeLimit)
+        .map(scored -> mapper.toJobResponse(scored.job))
+        .toList();
+  }
+
+  private int score(Job job, List<String> wanted) {
+    if (wanted.isEmpty() || job.getSkills() == null) return 0;
+    int score = 0;
+    for (String skill : job.getSkills()) {
+      if (skill == null) continue;
+      String normalized = skill.trim().toLowerCase();
+      if (wanted.contains(normalized)) {
+        score += 3;
+      } else {
+        for (String want : wanted) {
+          if (!want.isBlank() && (normalized.contains(want) || want.contains(normalized))) {
+            score += 1;
+            break;
+          }
+        }
+      }
+    }
+    return score;
+  }
+
+  private record ScoredJob(Job job, int score) {}
+
   private Company findCompany(UUID id) {
     return companyRepository
         .findById(id)

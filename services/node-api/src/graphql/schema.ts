@@ -282,6 +282,7 @@ export const typeDefs = `
     dashboard: Dashboard!
     jobs(filters: JobFiltersInput): JobConnection!
     job(id: ID!): Job
+    recommendedJobs(skills: [String!], limit: Int): [Job!]!
     savedJobs: [Job!]!
     applications: [Application!]!
     interviews: [Interview!]!

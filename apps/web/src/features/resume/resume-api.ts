@@ -1,9 +1,5 @@
-import { apiFetch, apiFetchBlob } from "../../lib/api";
+import { apiFetch, apiFetchBlob, authHeaders } from "../../lib/api";
 import type { AnalyseInput, ResumeAnalysis } from "../../types/ai";
-
-function authHeaders(accessToken: string): Record<string, string> {
-  return { Authorization: `Bearer ${accessToken}` };
-}
 
 function analysePath(input: AnalyseInput): string {
   const params = new URLSearchParams();

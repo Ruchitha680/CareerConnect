@@ -60,6 +60,8 @@ web app; job-seeker flows now work away from the desktop, and recruiter/admin pa
 - Private resume files are downloaded to the app cache with a bearer header and shown as a local
   file URI.
 - Device base URLs come from `EXPO_PUBLIC_*` values. On a physical device, use a LAN IP.
+- `useColorScheme()` selects the shared palette in `src/components/ui.tsx`, and Fraunces is loaded
+  once in the root layout from `src/theme/typography.ts`.
 
 ## Edge cases covered
 

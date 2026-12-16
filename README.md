@@ -94,6 +94,9 @@ scripts/                  Repository checks
 | DevOps             | Docker, Docker Compose, GitHub Actions, Render                                | Reproducible local/dev/prod runs                                              |
 | Testing            | JUnit 5, Mockito, Jest, Supertest, React Testing Library, pytest, Postman     | Unit, integration and API tests                                               |
 
+All clients use the same bundled Fraunces font and follow the device's light/dark setting; the web
+app exposes one shared set of brand colour tokens in `apps/web/src/styles/index.css`.
+
 Every choice, with reasons and alternatives, is documented in
 [docs/02-tech-choices.md](docs/02-tech-choices.md). Recorded decisions:
 [docs/03-decisions.md](docs/03-decisions.md).

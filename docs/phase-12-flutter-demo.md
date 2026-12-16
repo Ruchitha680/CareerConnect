@@ -41,6 +41,8 @@ widgets, async state and shared contracts.
 - Tokens are **in memory only**. This is a demo client; the Expo app is the reference for secure
   refresh-token storage. Closing and reopening the Flutter app requires signing in again.
 - No mobile secure storage, deep links or push notifications: those belong to Phase 11 and Phase 13.
+- `ThemeMode.system` selects the light or dark indigo theme, both using the bundled Fraunces font;
+  the jobs filters wrap instead of overflowing on narrow screens.
 
 ## Edge cases covered
 

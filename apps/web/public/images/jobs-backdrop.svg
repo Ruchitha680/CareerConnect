@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="760" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4338CA" />
+      <stop offset="0.55" stop-color="#312E81" />
+      <stop offset="1" stop-color="#1E1B4B" />
+    </linearGradient>
+    <linearGradient id="shine" x1="120" y1="120" x2="620" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C7D2FE" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#818CF8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="card" x1="90" y1="160" x2="570" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#EEF2FF" />
+    </linearGradient>
+    <linearGradient id="suitcase" x1="460" y1="520" x2="720" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A5B4FC" />
+      <stop offset="1" stop-color="#6366F1" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="900" fill="url(#bg)" />
+  <circle cx="120" cy="90" r="260" fill="url(#shine)" />
+  <circle cx="760" cy="820" r="220" fill="#6366F1" fill-opacity="0.28" />
+  <circle cx="690" cy="100" r="90" fill="#A5B4FC" fill-opacity="0.18" />
+  <circle cx="70" cy="820" r="120" fill="#818CF8" fill-opacity="0.14" />
+
+  <g transform="translate(64 132)">
+    <rect width="520" height="294" rx="30" fill="url(#card)" fill-opacity="0.96" />
+    <rect x="32" y="34" width="456" height="226" rx="20" fill="#EEF2FF" />
+    <circle cx="62" cy="66" r="8" fill="#818CF8" />
+    <circle cx="88" cy="66" r="8" fill="#C7D2FE" />
+    <circle cx="114" cy="66" r="8" fill="#A5B4FC" />
+    <rect x="60" y="104" width="210" height="18" rx="9" fill="#4F46E5" />
+    <rect x="60" y="142" width="312" height="12" rx="6" fill="#A5B4FC" />
+    <rect x="60" y="170" width="270" height="12" rx="6" fill="#C7D2FE" />
+    <rect x="60" y="212" width="150" height="12" rx="6" fill="#A5B4FC" />
+    <circle cx="398" cy="178" r="48" stroke="#6366F1" stroke-width="14" />
+    <path d="M434 214L472 252" stroke="#6366F1" stroke-width="14" stroke-linecap="round" />
+  </g>
+
+  <g transform="translate(430 500)">
+    <rect x="34" y="54" width="262" height="174" rx="28" fill="url(#suitcase)" />
+    <path d="M104 54V34C104 16 118 2 136 2H194C212 2 226 16 226 34V54" stroke="#EEF2FF" stroke-width="16" stroke-linecap="round" />
+    <rect x="34" y="116" width="262" height="14" fill="#EEF2FF" fill-opacity="0.85" />
+    <rect x="148" y="102" width="34" height="42" rx="10" fill="#EEF2FF" />
+  </g>
+
+  <g transform="translate(86 606)">
+    <rect width="318" height="226" rx="26" fill="#FFFFFF" fill-opacity="0.94" />
+    <rect x="34" y="36" width="92" height="92" rx="24" fill="#E0E7FF" />
+    <circle cx="80" cy="72" r="18" fill="#6366F1" />
+    <path d="M48 112C56 94 104 94 112 112" stroke="#6366F1" stroke-width="12" stroke-linecap="round" />
+    <rect x="150" y="42" width="132" height="14" rx="7" fill="#4F46E5" />
+    <rect x="150" y="72" width="108" height="12" rx="6" fill="#A5B4FC" />
+    <rect x="34" y="156" width="248" height="12" rx="6" fill="#C7D2FE" />
+    <rect x="34" y="184" width="182" height="12" rx="6" fill="#E0E7FF" />
+  </g>
+
+  <g transform="translate(618 746)" stroke="#C7D2FE" stroke-width="10" stroke-linecap="round">
+    <path d="M0 44V0" />
+    <path d="M-22 22H22" />
+    <path d="M58 92V48" />
+    <path d="M36 70H80" />
+  </g>
+</svg>

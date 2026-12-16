@@ -6,7 +6,7 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
-import { Field } from "../../components/ui/Field";
+import { Field, TextareaField } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { errorMessage } from "../../lib/api";
 import { formatDateTime } from "../../lib/format";
@@ -133,23 +133,15 @@ export function ResumePage() {
             onChange={setTargetJobId}
             placeholder="30000000-0000-4000-8000-000000000001"
           />
-          <div className="space-y-1">
-            <label
-              htmlFor="targetDescription"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-200"
-            >
-              Target role description (optional)
-            </label>
-            <textarea
-              id="targetDescription"
-              value={targetDescription}
-              onChange={(event) => setTargetDescription(event.target.value)}
-              rows={4}
-              maxLength={5000}
-              placeholder="Java, Spring Boot, SQL, REST APIs"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-indigo-900"
-            />
-          </div>
+          <TextareaField
+            id="targetDescription"
+            label="Target role description (optional)"
+            value={targetDescription}
+            onChange={setTargetDescription}
+            rows={4}
+            maxLength={5000}
+            placeholder="Java, Spring Boot, SQL, REST APIs"
+          />
           {formError ? (
             <Alert tone="error" title="Resume not analysed">
               <p>{formError}</p>
