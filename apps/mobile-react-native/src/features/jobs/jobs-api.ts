@@ -1,6 +1,5 @@
 import type { JobFilters, Job, PagedJobs } from "../../types/jobs";
-import { JAVA_BASE_URL } from "../../lib/config";
-import { apiFetch } from "../../lib/api";
+import { javaFetch } from "../../lib/api";
 
 function buildQuery(filters: JobFilters): string {
   const params = new URLSearchParams();
@@ -32,44 +31,29 @@ function buildQuery(filters: JobFilters): string {
 }
 
 export function searchJobs(filters: JobFilters, accessToken: string): Promise<PagedJobs> {
-  return apiFetch<PagedJobs>(`/api/jobs${buildQuery(filters)}`, {
-    baseUrl: JAVA_BASE_URL,
-    accessToken,
-  });
+  return javaFetch<PagedJobs>(`/api/jobs${buildQuery(filters)}`, accessToken);
 }
 
 export function getJob(id: string, accessToken: string): Promise<Job> {
-  return apiFetch<Job>(`/api/jobs/${encodeURIComponent(id)}`, {
-    baseUrl: JAVA_BASE_URL,
-    accessToken,
-  });
+  return javaFetch<Job>(`/api/jobs/${encodeURIComponent(id)}`, accessToken);
 }
 
 export function listSavedJobs(userId: string, accessToken: string): Promise<Job[]> {
-  return apiFetch<Job[]>(`/api/jobs/saved?userId=${encodeURIComponent(userId)}`, {
-    baseUrl: JAVA_BASE_URL,
-    accessToken,
-  });
+  return javaFetch<Job[]>(`/api/jobs/saved?userId=${encodeURIComponent(userId)}`, accessToken);
 }
 
 export function saveJob(jobId: string, userId: string, accessToken: string): Promise<void> {
-  return apiFetch<void>(
+  return javaFetch<void>(
     `/api/jobs/${encodeURIComponent(jobId)}/save?userId=${encodeURIComponent(userId)}`,
-    {
-      baseUrl: JAVA_BASE_URL,
-      accessToken,
-      method: "POST",
-    },
+    accessToken,
+    { method: "POST" },
   );
 }
 
 export function unsaveJob(jobId: string, userId: string, accessToken: string): Promise<void> {
-  return apiFetch<void>(
+  return javaFetch<void>(
     `/api/jobs/${encodeURIComponent(jobId)}/save?userId=${encodeURIComponent(userId)}`,
-    {
-      baseUrl: JAVA_BASE_URL,
-      accessToken,
-      method: "DELETE",
-    },
+    accessToken,
+    { method: "DELETE" },
   );
 }

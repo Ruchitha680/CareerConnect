@@ -6,7 +6,7 @@ import { validateBody } from "../middleware/validate";
 import type { TokenService } from "../security/token-service";
 import type { JavaService } from "../services/java-service";
 import type { NotificationService } from "../services/notification-service";
-import { recordEventSchema, registerDeviceTokenSchema } from "../validators/notification";
+import { jobAlertSchema, recordEventSchema, registerDeviceTokenSchema } from "../validators/notification";
 
 export function notificationRoutes(
   tokenService: TokenService,
@@ -30,6 +30,10 @@ export function notificationRoutes(
   router.delete("/device-tokens/:token", controller.removeDeviceToken);
   router.post("/events", validateBody(recordEventSchema), controller.recordEvent);
   router.post("/reminders/sync", controller.syncReminders);
+  router.get("/job-alerts", controller.listJobAlerts);
+  router.post("/job-alerts", validateBody(jobAlertSchema), controller.createJobAlert);
+  router.delete("/job-alerts/:id", controller.deleteJobAlert);
+  router.post("/job-alerts/sync", controller.syncJobAlerts);
 
   return router;
 }

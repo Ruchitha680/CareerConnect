@@ -12,7 +12,7 @@ import {
   Screen,
   TextField,
   Title,
-  colors,
+  useColors,
 } from "../../src/components/ui";
 import { useAuth } from "../../src/features/auth/AuthProvider";
 import { searchJobs } from "../../src/features/jobs/jobs-api";
@@ -26,6 +26,7 @@ interface AppliedFilters {
 
 export default function JobsScreen() {
   const { accessToken } = useAuth();
+  const colors = useColors();
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState("");
   const [filters, setFilters] = useState<AppliedFilters>({ query: "", location: "" });

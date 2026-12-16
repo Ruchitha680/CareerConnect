@@ -7,15 +7,13 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
+import { selectClassName, TextareaField } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { errorMessage } from "../../lib/api";
 import { formatDateTime, humanize } from "../../lib/format";
 import type { Application, ApplicationNote } from "../../types/jobs";
 import { useAuth } from "../auth/AuthProvider";
 import { addNote, listApplications, listNotes, updateApplicationStatus } from "./tracker-api";
-
-const selectClass =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-indigo-900";
 
 export function ApplicationDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -136,7 +134,7 @@ export function ApplicationDetailPage() {
           aria-label="Application status"
           value={application.status}
           onChange={(event) => void handleStatusChange(event.target.value as ApplicationStatus)}
-          className={selectClass}
+          className={selectClassName}
         >
           {APPLICATION_STATUSES.map((status) => (
             <option key={status} value={status}>
@@ -185,21 +183,7 @@ export function ApplicationDetailPage() {
           </ul>
         )}
         <form onSubmit={handleAddNote} className="mt-4 space-y-3">
-          <div className="space-y-1">
-            <label
-              htmlFor="note"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-200"
-            >
-              Add a note
-            </label>
-            <textarea
-              id="note"
-              value={note}
-              onChange={(event) => setNote(event.target.value)}
-              rows={3}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-indigo-900"
-            />
-          </div>
+          <TextareaField id="note" label="Add a note" value={note} onChange={setNote} rows={3} />
           {formError ? (
             <Alert tone="error" title="Note not saved">
               <p>{formError}</p>

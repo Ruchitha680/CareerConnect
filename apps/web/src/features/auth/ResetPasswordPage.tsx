@@ -74,6 +74,7 @@ export function ResetPasswordPage() {
               value={password}
               onChange={setPassword}
               autoComplete="new-password"
+              revealable
               required
             />
             <Field
@@ -83,6 +84,7 @@ export function ResetPasswordPage() {
               value={confirmation}
               onChange={setConfirmation}
               autoComplete="new-password"
+              revealable
               required
             />
             <Button type="submit" className="w-full" disabled={submitting}>

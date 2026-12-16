@@ -11,7 +11,7 @@ import {
 import { Button } from "../../components/ui/Button";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
-import { Field } from "../../components/ui/Field";
+import { Field, selectClassName } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { humanize } from "../../lib/format";
 import { errorMessage } from "../../lib/api";
@@ -42,9 +42,6 @@ const initialDraft: FilterDraft = {
   maxSalary: "",
   skills: "",
 };
-
-const selectClass =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-indigo-900";
 
 function toFilters(draft: FilterDraft): JobFilters {
   return {
@@ -88,7 +85,7 @@ function SelectFilter({
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className={selectClass}
+        className={selectClassName}
       >
         <option value="">{allLabel}</option>
         {options.map((option) => (

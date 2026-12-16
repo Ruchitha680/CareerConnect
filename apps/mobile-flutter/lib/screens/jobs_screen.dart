@@ -105,47 +105,54 @@ class _JobsScreenState extends State<JobsScreen> {
       ),
       body: Column(
         children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Row(
-              children: <Widget>[
-                Expanded(
-                  child: TextField(
-                    controller: _searchController,
-                    decoration: const InputDecoration(
-                      labelText: 'Search jobs',
-                      border: OutlineInputBorder(),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final narrow = constraints.maxWidth < 600;
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    SizedBox(
+                      width: narrow ? constraints.maxWidth - 32 : 360,
+                      child: TextField(
+                        controller: _searchController,
+                        decoration: const InputDecoration(
+                          labelText: 'Search jobs',
+                          border: OutlineInputBorder(),
+                        ),
+                        onSubmitted: (_) => _load(),
+                      ),
                     ),
-                    onSubmitted: (_) => _load(),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                DropdownButton<String>(
-                  value: _workMode,
-                  onChanged:
-                      (value) => setState(() {
-                        _workMode = value ?? '';
-                      }),
-                  items: const <DropdownMenuItem<String>>[
-                    DropdownMenuItem<String>(value: '', child: Text('All')),
-                    DropdownMenuItem<String>(
-                      value: 'REMOTE',
-                      child: Text('Remote'),
+                    DropdownButton<String>(
+                      value: _workMode,
+                      onChanged:
+                          (value) => setState(() {
+                            _workMode = value ?? '';
+                          }),
+                      items: const <DropdownMenuItem<String>>[
+                        DropdownMenuItem<String>(value: '', child: Text('All')),
+                        DropdownMenuItem<String>(
+                          value: 'REMOTE',
+                          child: Text('Remote'),
+                        ),
+                        DropdownMenuItem<String>(
+                          value: 'HYBRID',
+                          child: Text('Hybrid'),
+                        ),
+                        DropdownMenuItem<String>(
+                          value: 'ONSITE',
+                          child: Text('On-site'),
+                        ),
+                      ],
                     ),
-                    DropdownMenuItem<String>(
-                      value: 'HYBRID',
-                      child: Text('Hybrid'),
-                    ),
-                    DropdownMenuItem<String>(
-                      value: 'ONSITE',
-                      child: Text('On-site'),
-                    ),
+                    FilledButton(onPressed: _load, child: const Text('Search')),
                   ],
                 ),
-                const SizedBox(width: 8),
-                FilledButton(onPressed: _load, child: const Text('Search')),
-              ],
-            ),
+              );
+            },
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
