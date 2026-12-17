@@ -112,3 +112,10 @@ SELECT '10000000-0000-4000-8000-000000000001', 'JOB_APPLIED', '{"seed": "true", 
 WHERE NOT EXISTS (
   SELECT 1 FROM engagement.activity_events WHERE metadata->>'seed' = 'true'
 );
+
+INSERT INTO jobs.company_reviews (id, company_id, seeker_id, rating, title, body)
+VALUES
+  ('80000000-0000-4000-8000-000000000001', '20000000-0000-4000-8000-000000000001', '90000000-0000-4000-8000-000000000001', 5, 'Great engineering culture', 'Supportive mentors and a clear path for backend developers.'),
+  ('80000000-0000-4000-8000-000000000002', '20000000-0000-4000-8000-000000000001', '90000000-0000-4000-8000-000000000002', 4, 'Solid remote setup', 'Remote-first teams with good documentation and tooling.'),
+  ('80000000-0000-4000-8000-000000000003', '20000000-0000-4000-8000-000000000002', '90000000-0000-4000-8000-000000000003', 4, 'Data-focused work', 'Interesting analytics projects and approachable managers.')
+ON CONFLICT DO NOTHING;

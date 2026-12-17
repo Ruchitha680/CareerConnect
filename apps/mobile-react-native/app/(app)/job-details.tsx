@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { Alert, View } from "react-native";
 import type { Job } from "../../src/types/jobs";
 import {
@@ -105,6 +105,13 @@ export default function JobDetailsScreen() {
     <Screen>
       <Label>{job.companyName}</Label>
       <Title>{job.title}</Title>
+      <Button
+        label="View company"
+        variant="secondary"
+        onPress={() =>
+          router.push(`/(app)/company-profile?id=${encodeURIComponent(job.companyId)}`)
+        }
+      />
       <View style={{ flexDirection: "row", gap: 8 }}>
         <Badge>{formatSalary(job.salaryMin, job.salaryMax)}</Badge>
         <Badge>{titleCase(job.workMode)}</Badge>

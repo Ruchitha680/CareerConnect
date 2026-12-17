@@ -1,0 +1,137 @@
+package com.careerconnect.jobs.controller;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.careerconnect.jobs.config.SecurityConfig;
+import com.careerconnect.jobs.dto.CompanyReviewResponse;
+import com.careerconnect.jobs.dto.CompanyReviewsResponse;
+import com.careerconnect.jobs.service.CompanyReviewService;
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.web.servlet.MockMvc;
+
+@WebMvcTest(CompanyReviewController.class)
+@AutoConfigureMockMvc(addFilters = false)
+@Import(SecurityConfig.class)
+@TestPropertySource(
+    properties =
+        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration")
+class CompanyReviewControllerTest {
+
+  @Autowired private MockMvc mockMvc;
+
+  @MockBean private CompanyReviewService reviewService;
+
+  @Test
+  void listReturnsReviewsAndAverageRating() throws Exception {
+    UUID companyId = UUID.randomUUID();
+    UUID reviewId = UUID.randomUUID();
+    when(reviewService.listForCompany(companyId))
+        .thenReturn(
+            new CompanyReviewsResponse(
+                companyId,
+                4.5,
+                1,
+                List.of(
+                    new CompanyReviewResponse(
+                        reviewId,
+                        companyId,
+                        UUID.randomUUID(),
+                        5,
+                        "Great",
+                        "Loved it",
+                        Instant.parse("2026-02-01T09:00:00Z")))));
+
+    mockMvc
+        .perform(get("/api/companies/{companyId}/reviews", companyId))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.companyId").value(companyId.toString()))
+        .andExpect(jsonPath("$.averageRating").value(4.5))
+        .andExpect(jsonPath("$.reviewCount").value(1))
+        .andExpect(jsonPath("$.reviews[0].id").value(reviewId.toString()))
+        .andExpect(jsonPath("$.reviews[0].rating").value(5));
+  }
+
+  @Test
+  void createReturnsCreatedReview() throws Exception {
+    UUID companyId = UUID.randomUUID();
+    UUID seekerId = UUID.randomUUID();
+    when(reviewService.create(any(), any()))
+        .thenReturn(
+            new CompanyReviewResponse(
+                UUID.randomUUID(),
+                companyId,
+                seekerId,
+                4,
+                "Good",
+                "Nice team",
+                Instant.parse("2026-02-01T09:00:00Z")));
+
+    mockMvc
+        .perform(
+            post("/api/companies/{companyId}/reviews", companyId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(validReviewJson(seekerId, 4)))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.seekerId").value(seekerId.toString()))
+        .andExpect(jsonPath("$.rating").value(4));
+  }
+
+  @Test
+  void createRejectsOutOfRangeRating() throws Exception {
+    UUID companyId = UUID.randomUUID();
+
+    mockMvc
+        .perform(
+            post("/api/companies/{companyId}/reviews", companyId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(validReviewJson(UUID.randomUUID(), 6)))
+        .andExpect(status().isBadRequest());
+
+    verify(reviewService, never()).create(any(), any());
+  }
+
+  @Test
+  void createRejectsBlankBody() throws Exception {
+    UUID companyId = UUID.randomUUID();
+
+    mockMvc
+        .perform(
+            post("/api/companies/{companyId}/reviews", companyId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    "{"
+                        + "\"seekerId\":\"" + UUID.randomUUID() + "\","
+                        + "\"rating\":4,"
+                        + "\"body\":\"\""
+                        + "}"))
+        .andExpect(status().isBadRequest());
+
+    verify(reviewService, never()).create(any(), any());
+  }
+
+  private String validReviewJson(UUID seekerId, int rating) {
+    return "{"
+        + "\"seekerId\":\"" + seekerId + "\","
+        + "\"rating\":" + rating + ","
+        + "\"title\":\"Good\","
+        + "\"body\":\"Nice team\""
+        + "}";
+  }
+}

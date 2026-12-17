@@ -6,6 +6,8 @@ import com.careerconnect.jobs.dto.ApplicationRequest;
 import com.careerconnect.jobs.dto.ApplicationResponse;
 import com.careerconnect.jobs.dto.CompanyRequest;
 import com.careerconnect.jobs.dto.CompanyResponse;
+import com.careerconnect.jobs.dto.CompanyReviewRequest;
+import com.careerconnect.jobs.dto.CompanyReviewResponse;
 import com.careerconnect.jobs.dto.InterviewRequest;
 import com.careerconnect.jobs.dto.InterviewResponse;
 import com.careerconnect.jobs.dto.JobRequest;
@@ -15,6 +17,7 @@ import com.careerconnect.jobs.dto.RecruiterResponse;
 import com.careerconnect.jobs.entity.Application;
 import com.careerconnect.jobs.entity.ApplicationNote;
 import com.careerconnect.jobs.entity.Company;
+import com.careerconnect.jobs.entity.CompanyReview;
 import com.careerconnect.jobs.entity.Interview;
 import com.careerconnect.jobs.entity.Job;
 import com.careerconnect.jobs.entity.Recruiter;
@@ -44,6 +47,27 @@ public class DomainMapper {
         company.getLogoUrl(),
         company.getDescription(),
         company.getCreatedAt());
+  }
+
+  public CompanyReview toCompanyReview(CompanyReviewRequest request, Company company) {
+    CompanyReview review = new CompanyReview();
+    review.setCompany(company);
+    review.setSeekerId(request.seekerId());
+    review.setRating(request.rating());
+    review.setTitle(request.title());
+    review.setBody(request.body());
+    return review;
+  }
+
+  public CompanyReviewResponse toCompanyReviewResponse(CompanyReview review) {
+    return new CompanyReviewResponse(
+        review.getId(),
+        review.getCompany() == null ? null : review.getCompany().getId(),
+        review.getSeekerId(),
+        review.getRating(),
+        review.getTitle(),
+        review.getBody(),
+        review.getCreatedAt());
   }
 
   public Recruiter toRecruiter(RecruiterRequest request) {
