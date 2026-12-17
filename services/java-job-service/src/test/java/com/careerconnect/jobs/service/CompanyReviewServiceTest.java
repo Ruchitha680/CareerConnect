@@ -88,7 +88,7 @@ class CompanyReviewServiceTest {
         .thenAnswer(invocation -> invocation.getArgument(0));
 
     CompanyReviewResponse result =
-        service.create(companyId, new CompanyReviewRequest(seekerId, 5, "Great", "Loved it"));
+        service.create(companyId, seekerId, new CompanyReviewRequest(5, "Great", "Loved it"));
 
     assertEquals(companyId, result.companyId());
     assertEquals(seekerId, result.seekerId());
@@ -109,7 +109,7 @@ class CompanyReviewServiceTest {
         ConflictException.class,
         () ->
             service.create(
-                companyId, new CompanyReviewRequest(seekerId, 5, "Great", "Loved it")));
+                companyId, seekerId, new CompanyReviewRequest(5, "Great", "Loved it")));
     verify(reviewRepository, never()).save(any(CompanyReview.class));
   }
 
@@ -123,7 +123,8 @@ class CompanyReviewServiceTest {
         () ->
             service.create(
                 companyId,
-                new CompanyReviewRequest(UUID.randomUUID(), 4, "Good", "Nice team")));
+                UUID.randomUUID(),
+                new CompanyReviewRequest(4, "Good", "Nice team")));
     verify(reviewRepository, never()).save(any(CompanyReview.class));
   }
 

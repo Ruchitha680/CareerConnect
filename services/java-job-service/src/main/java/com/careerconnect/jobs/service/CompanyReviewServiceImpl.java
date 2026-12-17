@@ -46,12 +46,12 @@ public class CompanyReviewServiceImpl implements CompanyReviewService {
   }
 
   @Override
-  public CompanyReviewResponse create(UUID companyId, CompanyReviewRequest request) {
+  public CompanyReviewResponse create(UUID companyId, UUID seekerId, CompanyReviewRequest request) {
     Company company = findCompany(companyId);
-    if (reviewRepository.existsByCompanyIdAndSeekerId(companyId, request.seekerId())) {
+    if (reviewRepository.existsByCompanyIdAndSeekerId(companyId, seekerId)) {
       throw new ConflictException("You have already reviewed this company");
     }
-    CompanyReview review = mapper.toCompanyReview(request, company);
+    CompanyReview review = mapper.toCompanyReview(request, company, seekerId);
     return mapper.toCompanyReviewResponse(reviewRepository.save(review));
   }
 

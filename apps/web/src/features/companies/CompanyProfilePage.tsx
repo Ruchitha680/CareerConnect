@@ -92,7 +92,6 @@ export function CompanyProfilePage() {
       await createCompanyReview(
         id,
         {
-          seekerId: user.id,
           rating: Number(rating),
           title: reviewTitle.trim(),
           body: reviewBody.trim(),

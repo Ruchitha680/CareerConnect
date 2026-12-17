@@ -49,10 +49,10 @@ public class DomainMapper {
         company.getCreatedAt());
   }
 
-  public CompanyReview toCompanyReview(CompanyReviewRequest request, Company company) {
+  public CompanyReview toCompanyReview(CompanyReviewRequest request, Company company, UUID seekerId) {
     CompanyReview review = new CompanyReview();
     review.setCompany(company);
-    review.setSeekerId(request.seekerId());
+    review.setSeekerId(seekerId);
     review.setRating(request.rating());
     review.setTitle(request.title());
     review.setBody(request.body());

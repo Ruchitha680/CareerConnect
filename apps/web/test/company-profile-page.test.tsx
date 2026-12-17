@@ -131,7 +131,6 @@ test("a job seeker can submit a company review", async () => {
   expect(mockedCompanyApi.createCompanyReview).toHaveBeenCalledWith(
     companyId,
     {
-      seekerId: sampleUser.id,
       rating: 4,
       title: "Great place",
       body: "Loved the culture.",

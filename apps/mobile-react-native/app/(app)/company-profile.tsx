@@ -72,7 +72,6 @@ export default function CompanyProfileScreen() {
       await createCompanyReview(
         id,
         {
-          seekerId: user.id,
           rating: Number(rating),
           title: title.trim(),
           body: body.trim(),

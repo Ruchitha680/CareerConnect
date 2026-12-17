@@ -84,7 +84,7 @@ test("posts a company review as JSON", async () => {
 
   await createCompanyReview(
     "company-1",
-    { seekerId: "seeker-1", rating: 5, title: "Great", body: "Loved it" },
+    { rating: 5, title: "Great", body: "Loved it" },
     "access-1",
   );
 
@@ -92,7 +92,6 @@ test("posts a company review as JSON", async () => {
   const init = fetchMock.mock.calls[0][1] as RequestInit;
   expect(init.method).toBe("POST");
   expect(JSON.parse(init.body as string)).toEqual({
-    seekerId: "seeker-1",
     rating: 5,
     title: "Great",
     body: "Loved it",
