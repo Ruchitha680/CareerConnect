@@ -13,6 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -40,6 +41,12 @@ public class CompanyReviewController {
   public CompanyReviewResponse create(
       @PathVariable UUID companyId, @Valid @RequestBody CompanyReviewRequest request) {
     return reviewService.create(companyId, authenticatedUserId(), request);
+  }
+
+  @DeleteMapping("/me")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void deleteMine(@PathVariable UUID companyId) {
+    reviewService.deleteMine(companyId, authenticatedUserId());
   }
 
   private UUID authenticatedUserId() {

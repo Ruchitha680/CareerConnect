@@ -19,3 +19,9 @@ export function createCompanyReview(
     body: input,
   });
 }
+
+export function deleteMyCompanyReview(id: string, accessToken: string): Promise<void> {
+  return javaFetch<void>(`/api/companies/${encodeURIComponent(id)}/reviews/me`, accessToken, {
+    method: "DELETE",
+  });
+}

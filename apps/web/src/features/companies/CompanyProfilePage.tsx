@@ -14,7 +14,12 @@ import { useAuth } from "../auth/AuthProvider";
 import { JobCard } from "../jobs/JobCard";
 import { searchJobs } from "../jobs/jobs-api";
 import { useSavedJobs } from "../jobs/use-saved-jobs";
-import { createCompanyReview, getCompany, listCompanyReviews } from "./company-api";
+import {
+  createCompanyReview,
+  deleteMyCompanyReview,
+  getCompany,
+  listCompanyReviews,
+} from "./company-api";
 
 const RATING_OPTIONS = [5, 4, 3, 2, 1];
 
@@ -257,9 +262,27 @@ export function CompanyProfilePage() {
                 </Button>
               </form>
             ) : (
-              <p className="text-sm text-slate-600 dark:text-slate-300">
-                You have already reviewed this company.
-              </p>
+              <div className="space-y-3">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
+                  You have already reviewed this company.
+                </p>
+                <Button
+                  variant="secondary"
+                  onClick={async () => {
+                    if (!accessToken || !id) return;
+                    setFormError(null);
+                    try {
+                      await deleteMyCompanyReview(id, accessToken);
+                      setSubmitted(false);
+                      await refreshReviews();
+                    } catch (cause) {
+                      setFormError(errorMessage(cause));
+                    }
+                  }}
+                >
+                  Delete my review
+                </Button>
+              </div>
             )
           ) : (
             <p className="text-sm text-slate-600 dark:text-slate-300">

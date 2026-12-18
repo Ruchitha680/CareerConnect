@@ -18,6 +18,7 @@ import {
 import { useAuth } from "../../src/features/auth/AuthProvider";
 import {
   createCompanyReview,
+  deleteMyCompanyReview,
   getCompany,
   listCompanyReviews,
 } from "../../src/features/jobs/jobs-api";
@@ -145,6 +146,19 @@ export default function CompanyProfileScreen() {
       ) : isSeeker && alreadyReviewed ? (
         <Card>
           <Label>You have already reviewed this company.</Label>
+          <Button
+            label="Delete my review"
+            variant="secondary"
+            onPress={async () => {
+              if (!accessToken || !id) return;
+              try {
+                await deleteMyCompanyReview(id, accessToken);
+                setReviews(await listCompanyReviews(id, accessToken));
+              } catch (cause) {
+                Alert.alert("Could not delete review", errorMessage(cause));
+              }
+            }}
+          />
         </Card>
       ) : null}
     </Screen>

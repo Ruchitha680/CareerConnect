@@ -10,4 +10,6 @@ public interface CompanyReviewService {
   CompanyReviewsResponse listForCompany(UUID companyId);
 
   CompanyReviewResponse create(UUID companyId, UUID seekerId, CompanyReviewRequest request);
+
+  void deleteMine(UUID companyId, UUID seekerId);
 }

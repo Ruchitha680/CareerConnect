@@ -128,6 +128,29 @@ class CompanyReviewServiceTest {
     verify(reviewRepository, never()).save(any(CompanyReview.class));
   }
 
+  @Test
+  void deleteMineRemovesExistingReview() {
+    UUID companyId = UUID.randomUUID();
+    UUID seekerId = UUID.randomUUID();
+    CompanyReview review = review(company(companyId), 5);
+    when(companyRepository.findById(companyId)).thenReturn(Optional.of(company(companyId)));
+    when(reviewRepository.findByCompanyIdAndSeekerId(companyId, seekerId)).thenReturn(java.util.Optional.of(review));
+
+    service.deleteMine(companyId, seekerId);
+
+    verify(reviewRepository).delete(review);
+  }
+
+  @Test
+  void deleteMineRejectsMissingReview() {
+    UUID companyId = UUID.randomUUID();
+    UUID seekerId = UUID.randomUUID();
+    when(companyRepository.findById(companyId)).thenReturn(Optional.of(company(companyId)));
+    when(reviewRepository.findByCompanyIdAndSeekerId(companyId, seekerId)).thenReturn(java.util.Optional.empty());
+
+    assertThrows(ResourceNotFoundException.class, () -> service.deleteMine(companyId, seekerId));
+  }
+
   private Company company(UUID id) {
     Company company = new Company();
     company.setId(id);

@@ -93,3 +93,11 @@ export function createCompanyReview(
     body: JSON.stringify(input),
   });
 }
+
+export function deleteMyCompanyReview(id: string, accessToken: string): Promise<void> {
+  return apiFetch<void>(`/api/companies/${encodeURIComponent(id)}/reviews/me`, {
+    baseUrl: JAVA_BASE_URL,
+    accessToken,
+    method: "DELETE",
+  });
+}

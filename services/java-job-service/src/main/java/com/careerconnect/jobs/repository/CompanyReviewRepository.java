@@ -13,6 +13,8 @@ public interface CompanyReviewRepository extends JpaRepository<CompanyReview, UU
 
   boolean existsByCompanyIdAndSeekerId(UUID companyId, UUID seekerId);
 
+  java.util.Optional<CompanyReview> findByCompanyIdAndSeekerId(UUID companyId, UUID seekerId);
+
   @Query("select avg(r.rating) from CompanyReview r where r.company.id = :companyId")
   Double averageRating(@Param("companyId") UUID companyId);
 }

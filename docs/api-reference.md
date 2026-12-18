@@ -95,6 +95,7 @@ Swagger UI is at `/swagger-ui.html` and the OpenAPI document is at `/v3/api-docs
 | GET    | `/api/companies/:id`                     | Read company                        |
 | GET    | `/api/companies/:id/reviews`             | List company reviews + average      |
 | POST   | `/api/companies/:id/reviews`             | Submit a company review             |
+| DELETE | `/api/companies/:id/reviews/me`          | Delete my company review            |
 | GET    | `/api/recruiters`                        | List recruiters                     |
 | POST   | `/api/recruiters`                        | Create recruiter                    |
 | GET    | `/api/recruiters/:id`                    | Read recruiter                      |
@@ -133,7 +134,7 @@ Swagger UI is at `/swagger-ui.html` and the OpenAPI document is at `/v3/api-docs
 
 `GET /api/companies/:id/reviews` returns `{ companyId, averageRating, reviewCount, reviews }`
 with reviews newest first. `POST /api/companies/:id/reviews` accepts
-`{ seekerId, rating (1-5), title, body }` and rejects a second review from the same seeker.
+`{ rating (1-5), title, body }` and uses the authenticated user as the reviewer (one review per seeker/company). `DELETE /api/companies/:id/reviews/me` removes the current user's review.
 
 ## Python REST
 
