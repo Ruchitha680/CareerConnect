@@ -11,5 +11,7 @@ public interface CompanyReviewService {
 
   CompanyReviewResponse create(UUID companyId, UUID seekerId, CompanyReviewRequest request);
 
+  CompanyReviewResponse updateMine(UUID companyId, UUID seekerId, CompanyReviewRequest request);
+
   void deleteMine(UUID companyId, UUID seekerId);
 }

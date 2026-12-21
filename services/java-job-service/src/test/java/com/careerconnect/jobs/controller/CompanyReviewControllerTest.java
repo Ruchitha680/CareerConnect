@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -132,6 +133,45 @@ class CompanyReviewControllerTest {
     }
 
     verify(reviewService, never()).create(any(), any(), any());
+  }
+
+  @Test
+  void deleteMineReturnsNoContent() throws Exception {
+    UUID companyId = UUID.randomUUID();
+    UUID seekerId = UUID.randomUUID();
+    SecurityContextHolder.getContext().setAuthentication(new TestingAuthenticationToken(seekerId.toString(), null));
+    try {
+      mockMvc
+          .perform(delete("/api/companies/{companyId}/reviews/me", companyId))
+          .andExpect(status().isNoContent());
+    } finally {
+      SecurityContextHolder.clearContext();
+    }
+
+    verify(reviewService).deleteMine(companyId, seekerId);
+  }
+
+  @Test
+  void updateMineReturnsUpdatedReview() throws Exception {
+    UUID companyId = UUID.randomUUID();
+    UUID seekerId = UUID.randomUUID();
+    when(reviewService.updateMine(eq(companyId), eq(seekerId), any()))
+        .thenReturn(new CompanyReviewResponse(UUID.randomUUID(), companyId, seekerId, 5, "Updated", "Better", Instant.parse("2026-02-01T09:00:00Z")));
+
+    SecurityContextHolder.getContext().setAuthentication(new TestingAuthenticationToken(seekerId.toString(), null));
+    try {
+      mockMvc
+          .perform(
+              org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put(
+                      "/api/companies/{companyId}/reviews/me", companyId)
+                  .contentType(MediaType.APPLICATION_JSON)
+                  .content("{\"rating\":5,\"title\":\"Updated\",\"body\":\"Better\"}"))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.rating").value(5))
+          .andExpect(jsonPath("$.title").value("Updated"));
+    } finally {
+      SecurityContextHolder.clearContext();
+    }
   }
 
   private String validReviewJson(int rating) {

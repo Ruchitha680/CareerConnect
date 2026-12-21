@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -41,6 +42,12 @@ public class CompanyReviewController {
   public CompanyReviewResponse create(
       @PathVariable UUID companyId, @Valid @RequestBody CompanyReviewRequest request) {
     return reviewService.create(companyId, authenticatedUserId(), request);
+  }
+
+  @PutMapping("/me")
+  public CompanyReviewResponse updateMine(
+      @PathVariable UUID companyId, @Valid @RequestBody CompanyReviewRequest request) {
+    return reviewService.updateMine(companyId, authenticatedUserId(), request);
   }
 
   @DeleteMapping("/me")

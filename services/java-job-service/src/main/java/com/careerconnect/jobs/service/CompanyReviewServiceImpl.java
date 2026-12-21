@@ -56,6 +56,20 @@ public class CompanyReviewServiceImpl implements CompanyReviewService {
   }
 
   @Override
+  public CompanyReviewResponse updateMine(
+      UUID companyId, UUID seekerId, CompanyReviewRequest request) {
+    findCompany(companyId);
+    CompanyReview review =
+        reviewRepository
+            .findByCompanyIdAndSeekerId(companyId, seekerId)
+            .orElseThrow(() -> new ResourceNotFoundException("Review not found for this company"));
+    review.setRating(request.rating());
+    review.setTitle(request.title());
+    review.setBody(request.body());
+    return mapper.toCompanyReviewResponse(reviewRepository.save(review));
+  }
+
+  @Override
   public void deleteMine(UUID companyId, UUID seekerId) {
     findCompany(companyId);
     CompanyReview review = reviewRepository.findByCompanyIdAndSeekerId(companyId, seekerId)
