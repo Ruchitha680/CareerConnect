@@ -20,6 +20,21 @@ export function createCompanyReview(
   });
 }
 
+export function updateMyCompanyReview(
+  id: string,
+  input: CompanyReviewInput,
+  accessToken: string,
+): Promise<CompanyReview> {
+  return javaFetch<CompanyReview>(
+    `/api/companies/${encodeURIComponent(id)}/reviews/me`,
+    accessToken,
+    {
+      method: "PUT",
+      body: input,
+    },
+  );
+}
+
 export function deleteMyCompanyReview(id: string, accessToken: string): Promise<void> {
   return javaFetch<void>(`/api/companies/${encodeURIComponent(id)}/reviews/me`, accessToken, {
     method: "DELETE",
