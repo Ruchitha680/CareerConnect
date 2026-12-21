@@ -21,6 +21,7 @@ import {
   deleteMyCompanyReview,
   getCompany,
   listCompanyReviews,
+  updateMyCompanyReview,
 } from "../../src/features/jobs/jobs-api";
 import { errorMessage } from "../../src/lib/api";
 
@@ -35,6 +36,7 @@ export default function CompanyProfileScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [editing, setEditing] = useState(false);
 
   const load = useCallback(async () => {
     if (!accessToken || !id) {
@@ -99,7 +101,8 @@ export default function CompanyProfileScreen() {
   }
 
   const isSeeker = user?.role === "JOB_SEEKER";
-  const alreadyReviewed = Boolean(user && reviews?.reviews.some((r) => r.seekerId === user.id));
+  const myReview = reviews?.reviews.find((r) => r.seekerId === user?.id) ?? null;
+  const alreadyReviewed = Boolean(myReview);
 
   return (
     <Screen>
@@ -146,19 +149,67 @@ export default function CompanyProfileScreen() {
       ) : isSeeker && alreadyReviewed ? (
         <Card>
           <Label>You have already reviewed this company.</Label>
-          <Button
-            label="Delete my review"
-            variant="secondary"
-            onPress={async () => {
-              if (!accessToken || !id) return;
-              try {
-                await deleteMyCompanyReview(id, accessToken);
-                setReviews(await listCompanyReviews(id, accessToken));
-              } catch (cause) {
-                Alert.alert("Could not delete review", errorMessage(cause));
-              }
-            }}
-          />
+          {editing ? (
+            <>
+              <TextField label="Rating (1-5)" value={rating} onChangeText={setRating} />
+              <TextField label="Title (optional)" value={title} onChangeText={setTitle} />
+              <TextField label="Your review" value={body} onChangeText={setBody} multiline />
+              <Button
+                label="Save changes"
+                loading={submitting}
+                onPress={async () => {
+                  if (!accessToken || !id) return;
+                  if (!body.trim()) {
+                    Alert.alert("Missing review", "Write a short review before submitting.");
+                    return;
+                  }
+                  setSubmitting(true);
+                  try {
+                    await updateMyCompanyReview(
+                      id,
+                      { rating: Number(rating), title: title.trim(), body: body.trim() },
+                      accessToken,
+                    );
+                    setEditing(false);
+                    setReviews(await listCompanyReviews(id, accessToken));
+                  } catch (cause) {
+                    Alert.alert("Could not update review", errorMessage(cause));
+                  } finally {
+                    setSubmitting(false);
+                  }
+                }}
+              />
+              <Button label="Cancel" variant="secondary" onPress={() => setEditing(false)} />
+            </>
+          ) : (
+            <>
+              <Button
+                label="Edit my review"
+                variant="secondary"
+                onPress={() => {
+                  if (!myReview) return;
+                  setRating(String(myReview.rating));
+                  setTitle(myReview.title ?? "");
+                  setBody(myReview.body);
+                  setEditing(true);
+                }}
+              />
+              <Button
+                label="Delete my review"
+                variant="secondary"
+                onPress={async () => {
+                  if (!accessToken || !id) return;
+                  try {
+                    await deleteMyCompanyReview(id, accessToken);
+                    setEditing(false);
+                    setReviews(await listCompanyReviews(id, accessToken));
+                  } catch (cause) {
+                    Alert.alert("Could not delete review", errorMessage(cause));
+                  }
+                }}
+              />
+            </>
+          )}
         </Card>
       ) : null}
     </Screen>

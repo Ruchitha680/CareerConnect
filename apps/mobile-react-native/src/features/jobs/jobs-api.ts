@@ -94,6 +94,19 @@ export function createCompanyReview(
   });
 }
 
+export function updateMyCompanyReview(
+  id: string,
+  input: CompanyReviewInput,
+  accessToken: string,
+): Promise<CompanyReview> {
+  return apiFetch<CompanyReview>(`/api/companies/${encodeURIComponent(id)}/reviews/me`, {
+    baseUrl: JAVA_BASE_URL,
+    accessToken,
+    method: "PUT",
+    body: JSON.stringify(input),
+  });
+}
+
 export function deleteMyCompanyReview(id: string, accessToken: string): Promise<void> {
   return apiFetch<void>(`/api/companies/${encodeURIComponent(id)}/reviews/me`, {
     baseUrl: JAVA_BASE_URL,
