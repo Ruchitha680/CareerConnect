@@ -23,8 +23,13 @@ const lightColors = {
   surface: "#ffffff",
   background: "#f9fafb",
   success: "#059669",
+  star: "#d97706",
+  avatar: "#eef2ff",
+  avatarText: "#4f46e5",
+  subtleSurface: "#f8fafc",
   badge: "#eef2ff",
   badgeSuccess: "#d1fae5",
+  badgeWarning: "#fef3c7",
 };
 
 export type Palette = typeof lightColors;
@@ -39,8 +44,13 @@ const darkColors: Palette = {
   surface: "#1f2937",
   background: "#111827",
   success: "#34d399",
+  star: "#fbbf24",
+  avatar: "#3730a3",
+  avatarText: "#e0e7ff",
+  subtleSurface: "#111827",
   badge: "#312e81",
   badgeSuccess: "#064e3b",
+  badgeWarning: "#78350f",
 };
 
 export function useColors(): Palette {
@@ -147,6 +157,7 @@ export function TextField({
       <Label>{label}</Label>
       <TextInput
         style={[styles.input, multiline && styles.multiline]}
+        accessibilityLabel={label}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
@@ -159,10 +170,22 @@ export function TextField({
   );
 }
 
-export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: string }) {
+export function Badge({
+  children,
+  tone = "neutral",
+}: {
+  children: ReactNode;
+  tone?: "neutral" | "success" | "warning";
+}) {
   const { styles } = useThemeStyles();
   return (
-    <View style={[styles.badge, tone === "success" && styles.badgeSuccess]}>
+    <View
+      style={[
+        styles.badge,
+        tone === "success" && styles.badgeSuccess,
+        tone === "warning" && styles.badgeWarning,
+      ]}
+    >
       <Text style={styles.badgeText}>{children}</Text>
     </View>
   );
@@ -253,6 +276,29 @@ function createStyles(colors: Palette) {
       paddingVertical: 4,
     },
     badgeSuccess: { backgroundColor: colors.badgeSuccess },
+    badgeWarning: { backgroundColor: colors.badgeWarning },
+    avatar: {
+      width: 64,
+      height: 64,
+      borderRadius: 16,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: colors.avatar,
+    },
+    avatarText: {
+      fontFamily: FONT_FAMILY,
+      fontSize: 24,
+      fontWeight: "700",
+      color: colors.avatarText,
+    },
+    subtleSurface: {
+      backgroundColor: colors.subtleSurface,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: colors.border,
+      padding: 12,
+      gap: 6,
+    },
     badgeText: {
       fontFamily: FONT_FAMILY,
       color: colors.text,
