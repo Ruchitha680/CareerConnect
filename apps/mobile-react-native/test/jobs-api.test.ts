@@ -1,5 +1,6 @@
 import {
   createCompanyReview,
+  deleteMyCompanyReview,
   getCompany,
   getJob,
   listCompanyReviews,
@@ -7,6 +8,7 @@ import {
   saveJob,
   searchJobs,
   unsaveJob,
+  updateMyCompanyReview,
 } from "../src/features/jobs/jobs-api";
 import { fakeResponse, job } from "./fixtures";
 
@@ -96,4 +98,29 @@ test("posts a company review as JSON", async () => {
     title: "Great",
     body: "Loved it",
   });
+});
+
+test("updates and deletes my company review", async () => {
+  const fetchMock = mockFetch(fakeResponse({ id: "review-1", rating: 4 }, 200));
+
+  await updateMyCompanyReview(
+    "company-1",
+    { rating: 4, title: "Updated", body: "Better" },
+    "access-1",
+  );
+  await deleteMyCompanyReview("company-1", "access-1");
+
+  expect(fetchMock.mock.calls[0][0]).toBe(
+    "http://localhost:8081/api/companies/company-1/reviews/me",
+  );
+  expect((fetchMock.mock.calls[0][1] as RequestInit).method).toBe("PUT");
+  expect(JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string)).toEqual({
+    rating: 4,
+    title: "Updated",
+    body: "Better",
+  });
+  expect(fetchMock.mock.calls[1][0]).toBe(
+    "http://localhost:8081/api/companies/company-1/reviews/me",
+  );
+  expect((fetchMock.mock.calls[1][1] as RequestInit).method).toBe("DELETE");
 });
