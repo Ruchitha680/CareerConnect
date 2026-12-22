@@ -14,7 +14,13 @@ import { useAuth } from "../auth/AuthProvider";
 import { JobCard } from "../jobs/JobCard";
 import { searchJobs } from "../jobs/jobs-api";
 import { useSavedJobs } from "../jobs/use-saved-jobs";
-import { createCompanyReview, getCompany, listCompanyReviews } from "./company-api";
+import {
+  createCompanyReview,
+  deleteMyCompanyReview,
+  getCompany,
+  listCompanyReviews,
+  updateMyCompanyReview,
+} from "./company-api";
 
 const RATING_OPTIONS = [5, 4, 3, 2, 1];
 
@@ -37,6 +43,8 @@ export function CompanyProfilePage() {
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [editing, setEditing] = useState(false);
 
   const load = useCallback(async () => {
     if (!accessToken || !id) {
@@ -92,7 +100,6 @@ export function CompanyProfilePage() {
       await createCompanyReview(
         id,
         {
-          seekerId: user.id,
           rating: Number(rating),
           title: reviewTitle.trim(),
           body: reviewBody.trim(),
@@ -122,9 +129,8 @@ export function CompanyProfilePage() {
   }
 
   const isSeeker = user?.role === "JOB_SEEKER";
-  const canReview = Boolean(
-    reviews && user && !reviews.reviews.some((r) => r.seekerId === user.id),
-  );
+  const myReview = reviews?.reviews.find((r) => r.seekerId === user?.id) ?? null;
+  const canReview = Boolean(reviews && user && !myReview);
 
   return (
     <div className="space-y-6">
@@ -258,9 +264,144 @@ export function CompanyProfilePage() {
                 </Button>
               </form>
             ) : (
-              <p className="text-sm text-slate-600 dark:text-slate-300">
-                You have already reviewed this company.
-              </p>
+              <div className="space-y-3">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
+                  You have already reviewed this company.
+                </p>
+                {editing && myReview ? (
+                  <form
+                    className="space-y-4"
+                    onSubmit={async (event) => {
+                      event.preventDefault();
+                      if (!accessToken || !id) return;
+                      if (!reviewBody.trim()) {
+                        setFormError("Write a short review before submitting.");
+                        return;
+                      }
+                      setFormError(null);
+                      setSubmitting(true);
+                      try {
+                        await updateMyCompanyReview(
+                          id,
+                          {
+                            rating: Number(rating),
+                            title: reviewTitle.trim(),
+                            body: reviewBody.trim(),
+                          },
+                          accessToken,
+                        );
+                        setEditing(false);
+                        setSubmitted(false);
+                        await refreshReviews();
+                      } catch (cause) {
+                        setFormError(errorMessage(cause));
+                      } finally {
+                        setSubmitting(false);
+                      }
+                    }}
+                  >
+                    <div className="space-y-1">
+                      <label
+                        htmlFor="editRating"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-200"
+                      >
+                        Rating
+                      </label>
+                      <select
+                        id="editRating"
+                        value={rating}
+                        onChange={(e) => setRating(e.target.value)}
+                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                      >
+                        {RATING_OPTIONS.map((option) => (
+                          <option key={option} value={option}>
+                            {option} {option === 1 ? "star" : "stars"}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <Field
+                      id="editReviewTitle"
+                      label="Title (optional)"
+                      value={reviewTitle}
+                      onChange={setReviewTitle}
+                    />
+                    <div className="space-y-1">
+                      <label
+                        htmlFor="editReviewBody"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-200"
+                      >
+                        Your review
+                      </label>
+                      <textarea
+                        id="editReviewBody"
+                        value={reviewBody}
+                        onChange={(e) => setReviewBody(e.target.value)}
+                        rows={4}
+                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                      />
+                    </div>
+                    {formError ? (
+                      <Alert tone="error" title="Review not updated">
+                        <p>{formError}</p>
+                      </Alert>
+                    ) : null}
+                    <div className="flex gap-2">
+                      <Button type="submit" disabled={submitting}>
+                        {submitting ? "Saving…" : "Save changes"}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        onClick={() => {
+                          setEditing(false);
+                          setFormError(null);
+                        }}
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                  </form>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        if (!myReview) return;
+                        setRating(String(myReview.rating));
+                        setReviewTitle(myReview.title ?? "");
+                        setReviewBody(myReview.body);
+                        setSubmitted(false);
+                        setFormError(null);
+                        setEditing(true);
+                      }}
+                    >
+                      Edit my review
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      disabled={deleting}
+                      onClick={async () => {
+                        if (!accessToken || !id) return;
+                        setFormError(null);
+                        setDeleting(true);
+                        try {
+                          await deleteMyCompanyReview(id, accessToken);
+                          setSubmitted(false);
+                          setEditing(false);
+                          await refreshReviews();
+                        } catch (cause) {
+                          setFormError(errorMessage(cause));
+                        } finally {
+                          setDeleting(false);
+                        }
+                      }}
+                    >
+                      {deleting ? "Deleting…" : "Delete my review"}
+                    </Button>
+                  </div>
+                )}
+              </div>
             )
           ) : (
             <p className="text-sm text-slate-600 dark:text-slate-300">

@@ -154,7 +154,6 @@ export interface CompanyReviews {
 }
 
 export interface CompanyReviewInput {
-  seekerId: string;
   rating: number;
   title: string;
   body: string;

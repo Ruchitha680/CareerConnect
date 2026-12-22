@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { useAuth } from "../src/features/auth/AuthProvider";
 import { CompanyProfilePage } from "../src/features/companies/CompanyProfilePage";
@@ -59,6 +59,8 @@ beforeEach(() => {
   });
   mockedCompanyApi.listCompanyReviews.mockResolvedValue(emptyReviews);
   mockedCompanyApi.createCompanyReview.mockResolvedValue(sampleReview);
+  mockedCompanyApi.updateMyCompanyReview.mockResolvedValue({ ...sampleReview, rating: 4 });
+  mockedCompanyApi.deleteMyCompanyReview.mockResolvedValue(undefined);
   mockedJobsApi.searchJobs.mockResolvedValue({ ...pagedJobs, content: [sampleJob] });
   mockedJobsApi.listSavedJobs.mockResolvedValue([]);
   mockedJobsApi.saveJob.mockResolvedValue(undefined);
@@ -131,7 +133,6 @@ test("a job seeker can submit a company review", async () => {
   expect(mockedCompanyApi.createCompanyReview).toHaveBeenCalledWith(
     companyId,
     {
-      seekerId: sampleUser.id,
       rating: 4,
       title: "Great place",
       body: "Loved the culture.",
@@ -148,4 +149,52 @@ test("recruiters do not see the review form", async () => {
     await screen.findByText("Switch to a job-seeker account to write a review."),
   ).toBeInTheDocument();
   expect(screen.queryByLabelText("Your review")).not.toBeInTheDocument();
+});
+
+test("a job seeker can delete their existing review", async () => {
+  mockedCompanyApi.listCompanyReviews
+    .mockResolvedValueOnce({
+      companyId,
+      averageRating: 5,
+      reviewCount: 1,
+      reviews: [{ ...sampleReview, seekerId: sampleUser.id }],
+    })
+    .mockResolvedValueOnce(emptyReviews);
+  renderPage();
+
+  fireEvent.click(await screen.findByRole("button", { name: "Delete my review" }));
+
+  expect(mockedCompanyApi.deleteMyCompanyReview).toHaveBeenCalledWith(companyId, "access-token");
+  expect(await screen.findByLabelText("Your review")).toBeInTheDocument();
+});
+
+test("a job seeker can edit their existing review", async () => {
+  mockedCompanyApi.listCompanyReviews
+    .mockResolvedValueOnce({
+      companyId,
+      averageRating: 5,
+      reviewCount: 1,
+      reviews: [{ ...sampleReview, seekerId: sampleUser.id }],
+    })
+    .mockResolvedValueOnce({
+      companyId,
+      averageRating: 4,
+      reviewCount: 1,
+      reviews: [{ ...sampleReview, seekerId: sampleUser.id, rating: 4, body: "Updated body" }],
+    });
+  renderPage();
+
+  fireEvent.click(await screen.findByRole("button", { name: "Edit my review" }));
+  fireEvent.change(screen.getByLabelText("Rating"), { target: { value: "4" } });
+  fireEvent.change(screen.getByLabelText("Your review"), { target: { value: "Updated body" } });
+  fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+
+  await waitFor(() =>
+    expect(mockedCompanyApi.updateMyCompanyReview).toHaveBeenCalledWith(
+      companyId,
+      { rating: 4, title: "Great engineering culture", body: "Updated body" },
+      "access-token",
+    ),
+  );
+  expect(await screen.findByText("Updated body")).toBeInTheDocument();
 });

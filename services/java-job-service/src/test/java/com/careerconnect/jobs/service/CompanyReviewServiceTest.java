@@ -88,7 +88,7 @@ class CompanyReviewServiceTest {
         .thenAnswer(invocation -> invocation.getArgument(0));
 
     CompanyReviewResponse result =
-        service.create(companyId, new CompanyReviewRequest(seekerId, 5, "Great", "Loved it"));
+        service.create(companyId, seekerId, new CompanyReviewRequest(5, "Great", "Loved it"));
 
     assertEquals(companyId, result.companyId());
     assertEquals(seekerId, result.seekerId());
@@ -109,7 +109,7 @@ class CompanyReviewServiceTest {
         ConflictException.class,
         () ->
             service.create(
-                companyId, new CompanyReviewRequest(seekerId, 5, "Great", "Loved it")));
+                companyId, seekerId, new CompanyReviewRequest(5, "Great", "Loved it")));
     verify(reviewRepository, never()).save(any(CompanyReview.class));
   }
 
@@ -123,8 +123,59 @@ class CompanyReviewServiceTest {
         () ->
             service.create(
                 companyId,
-                new CompanyReviewRequest(UUID.randomUUID(), 4, "Good", "Nice team")));
+                UUID.randomUUID(),
+                new CompanyReviewRequest(4, "Good", "Nice team")));
     verify(reviewRepository, never()).save(any(CompanyReview.class));
+  }
+
+  @Test
+  void deleteMineRemovesExistingReview() {
+    UUID companyId = UUID.randomUUID();
+    UUID seekerId = UUID.randomUUID();
+    CompanyReview review = review(company(companyId), 5);
+    when(companyRepository.findById(companyId)).thenReturn(Optional.of(company(companyId)));
+    when(reviewRepository.findByCompanyIdAndSeekerId(companyId, seekerId)).thenReturn(java.util.Optional.of(review));
+
+    service.deleteMine(companyId, seekerId);
+
+    verify(reviewRepository).delete(review);
+  }
+
+  @Test
+  void deleteMineRejectsMissingReview() {
+    UUID companyId = UUID.randomUUID();
+    UUID seekerId = UUID.randomUUID();
+    when(companyRepository.findById(companyId)).thenReturn(Optional.of(company(companyId)));
+    when(reviewRepository.findByCompanyIdAndSeekerId(companyId, seekerId)).thenReturn(java.util.Optional.empty());
+
+    assertThrows(ResourceNotFoundException.class, () -> service.deleteMine(companyId, seekerId));
+  }
+
+  @Test
+  void updateMineUpdatesExistingReview() {
+    UUID companyId = UUID.randomUUID();
+    UUID seekerId = UUID.randomUUID();
+    CompanyReview existing = review(company(companyId), 3);
+    when(companyRepository.findById(companyId)).thenReturn(Optional.of(company(companyId)));
+    when(reviewRepository.findByCompanyIdAndSeekerId(companyId, seekerId)).thenReturn(Optional.of(existing));
+    when(reviewRepository.save(any(CompanyReview.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+    CompanyReviewResponse result = service.updateMine(companyId, seekerId, new CompanyReviewRequest(5, "Updated", "Better now"));
+
+    assertEquals(5, result.rating());
+    assertEquals("Updated", result.title());
+    assertEquals("Better now", result.body());
+  }
+
+  @Test
+  void updateMineRejectsMissingReview() {
+    UUID companyId = UUID.randomUUID();
+    UUID seekerId = UUID.randomUUID();
+    when(companyRepository.findById(companyId)).thenReturn(Optional.of(company(companyId)));
+    when(reviewRepository.findByCompanyIdAndSeekerId(companyId, seekerId)).thenReturn(Optional.empty());
+
+    assertThrows(ResourceNotFoundException.class,
+        () -> service.updateMine(companyId, seekerId, new CompanyReviewRequest(4, "t", "body")));
   }
 
   private Company company(UUID id) {
