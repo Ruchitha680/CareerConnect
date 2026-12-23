@@ -17,6 +17,7 @@ import { JobsPage } from "../features/jobs/JobsPage";
 import { SavedJobsPage } from "../features/jobs/SavedJobsPage";
 import { LandingPage } from "../features/landing/LandingPage";
 import { NotificationsPage } from "../features/notifications/NotificationsPage";
+import { ProfilePage } from "../features/profile/ProfilePage";
 import { AboutPage } from "../features/pages/AboutPage";
 import { ContactPage } from "../features/pages/ContactPage";
 import { FaqPage } from "../features/pages/FaqPage";
@@ -63,6 +64,7 @@ export function AppRoutes() {
         <Route path="/resume" element={<ResumePage />} />
         <Route path="/resume/:id" element={<ResumeAnalysisPage />} />
         <Route path="/notifications" element={<NotificationsPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
         <Route path="/interview-prep" element={<InterviewPrepPage />} />
         <Route path="/interview-prep/:id" element={<InterviewSessionPage />} />
         <Route element={<RequireRole roles={["RECRUITER"]} />}>

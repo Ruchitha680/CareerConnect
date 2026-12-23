@@ -64,6 +64,9 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           <NavLink to="/interview-prep" className={cls} {...click}>
             Interview prep
           </NavLink>
+          <NavLink to="/profile" className={cls} {...click}>
+            Profile
+          </NavLink>
           {user?.role === "RECRUITER" ? (
             <>
               <NavLink to="/recruiter" className={cls} {...click}>

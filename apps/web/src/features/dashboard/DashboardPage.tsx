@@ -120,6 +120,9 @@ export function DashboardPage() {
                 </Badge>
               ))}
             </div>
+            <Link to="/profile" className="mt-4 inline-block">
+              <Button variant="secondary">Edit profile</Button>
+            </Link>
           </Card>
 
           <Card

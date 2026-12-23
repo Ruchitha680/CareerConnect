@@ -22,6 +22,7 @@ current one is verified. Branch names are used when branch-based work is request
 | 15  | Docker and CI/CD            | `phase/15-docker-cicd`             | Service Dockerfiles, full compose stack, multi-job GitHub Actions, image builds                                                                 | `v0.15.0` | Done   |
 | 16  | Deployment and docs         | `phase/16-deployment`              | Render deployment, environment guide, API/GraphQL docs, README, resume description, interview Q&A                                               | `v1.0.0`  | Done   |
 | 17  | Deployment smoke tests      | `phase/17-deployment-smoke`        | Automated HTTP checks for deployed Node, Java, Python and web URLs; configurable runner                                                         | `v1.1.0`  | Done   |
+| 18  | Profile management          | `phase/18-profile-management`      | Web/mobile profile editor backed by existing Node profile API, with owner-only access and tests                                                 | `v1.2.0`  | Done   |
 
 ## Phase 1 exit criteria (met)
 
@@ -182,6 +183,14 @@ current one is verified. Branch names are used when branch-based work is request
 - [x] `.env.example`, README, docs index and testing guide document the new command.
 - [x] The runner passes against a local mock and `npm run check` passes.
 
+## Phase 18 exit criteria (met)
+
+- [x] Web `/profile` loads and updates the signed-in user's profile through the Node API.
+- [x] Mobile profile screen edits and saves the same core profile fields.
+- [x] Server-side owner/admin access rules remain enforced for profile reads/updates.
+- [x] Dashboard and navigation expose the profile editor.
+- [x] Web/mobile typechecks and focused profile tests pass.
+
 ## Sequencing notes
 
 - Phase 2 precedes code so every service starts against real schemas.
@@ -189,3 +198,4 @@ current one is verified. Branch names are used when branch-based work is request
 - Phase 8 follows Phase 7 because GraphQL aggregates data that must already exist.
 - Phase 14 is a dedicated hardening pass, not a substitute for per-phase tests.
 - Phase 17 follows Phase 16 because it verifies the deployed stack described there.
+- Phase 18 builds on Phase 4/5 profile and auth foundations by exposing profile editing in clients.
