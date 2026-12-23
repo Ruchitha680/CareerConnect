@@ -27,12 +27,13 @@ Start with the architecture, then read the phase note for what was actually buil
 | [phase-15-docker-cicd.md](phase-15-docker-cicd.md)                         | Phase 15 Dockerfiles, full compose stack and CI image builds         |
 | [phase-16-deployment.md](phase-16-deployment.md)                           | Phase 16 Render Blueprint, env guide, deploy steps and interview Q&A |
 | [phase-17-deployment-smoke.md](phase-17-deployment-smoke.md)               | Phase 17 post-deploy smoke runner and verification guide             |
+| [phase-18-profile-management.md](phase-18-profile-management.md)             | Phase 18 profile editor for web/mobile backed by Node profile API     |
 | [api-reference.md](api-reference.md)                                       | REST endpoints, GraphQL queries/mutations, auth and error shapes     |
 | [resume-description.md](resume-description.md)                             | Resume summary, bullets and interview-ready one-liner                |
 
 Phase notes are added as each phase completes:
 
-- All 17 phases are documented.
+- All 18 phases are documented.
 
 Each note follows the same structure: what we built, why, which technology, how it works,
 how the frontend reaches the backend, how the backend reaches the database, and how to verify it.

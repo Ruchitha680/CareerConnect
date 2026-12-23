@@ -2,14 +2,16 @@ import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert } from "../../components/ui/Alert";
+import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorState } from "../../components/ui/ErrorState";
-import { Field } from "../../components/ui/Field";
+import { Field, SelectField, TextareaField } from "../../components/ui/Field";
 import { Spinner } from "../../components/ui/Spinner";
 import { errorMessage } from "../../lib/api";
-import type { Company, CompanyReviews, Job } from "../../types/jobs";
+import { formatDate } from "../../lib/format";
+import type { Company, CompanyReview, CompanyReviews, Job } from "../../types/jobs";
 import { useAuth } from "../auth/AuthProvider";
 import { JobCard } from "../jobs/JobCard";
 import { searchJobs } from "../jobs/jobs-api";
@@ -26,6 +28,145 @@ const RATING_OPTIONS = [5, 4, 3, 2, 1];
 
 function ratingLabel(reviewCount: number) {
   return reviewCount === 1 ? "1 review" : `${reviewCount} reviews`;
+}
+
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+function StarDisplay({ rating }: { rating: number }) {
+  return (
+    <span
+      aria-label={`${rating} out of 5 stars`}
+      className="text-sm tracking-wide text-amber-500 dark:text-amber-400"
+    >
+      {"★".repeat(rating)}
+      {"☆".repeat(Math.max(0, 5 - rating))}
+    </span>
+  );
+}
+
+interface ReviewFormProps {
+  mode: "create" | "edit";
+  rating: string;
+  onRatingChange: (value: string) => void;
+  title: string;
+  onTitleChange: (value: string) => void;
+  body: string;
+  onBodyChange: (value: string) => void;
+  submitting: boolean;
+  error: string | null;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  onCancel?: () => void;
+}
+
+function ReviewForm({
+  mode,
+  rating,
+  onRatingChange,
+  title,
+  onTitleChange,
+  body,
+  onBodyChange,
+  submitting,
+  error,
+  onSubmit,
+  onCancel,
+}: ReviewFormProps) {
+  return (
+    <section className="rounded-xl border border-brand-100 bg-brand-50/50 p-5 dark:border-brand-950 dark:bg-brand-950/20">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-semibold text-slate-900 dark:text-white">
+          {mode === "create" ? "Share your experience" : "Edit your review"}
+        </h3>
+        <StarDisplay rating={Number(rating) || 0} />
+      </div>
+      <form onSubmit={onSubmit} className="space-y-4">
+        <SelectField id="rating" label="Rating" value={rating} onChange={onRatingChange}>
+          {RATING_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+              {option} {option === 1 ? "star" : "stars"}
+            </option>
+          ))}
+        </SelectField>
+        <Field
+          id="reviewTitle"
+          label="Title (optional)"
+          value={title}
+          onChange={onTitleChange}
+          placeholder="Great place to grow"
+        />
+        <TextareaField
+          id="reviewBody"
+          label="Your review"
+          value={body}
+          onChange={onBodyChange}
+          rows={4}
+          placeholder="What was it like to work here?"
+        />
+        {error ? (
+          <Alert
+            tone="error"
+            title={mode === "create" ? "Review not submitted" : "Review not updated"}
+          >
+            <p>{error}</p>
+          </Alert>
+        ) : null}
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" disabled={submitting}>
+            {submitting
+              ? mode === "create"
+                ? "Submitting…"
+                : "Saving…"
+              : mode === "create"
+                ? "Submit review"
+                : "Save changes"}
+          </Button>
+          {onCancel ? (
+            <Button type="button" variant="ghost" onClick={onCancel}>
+              Cancel
+            </Button>
+          ) : null}
+        </div>
+      </form>
+    </section>
+  );
+}
+
+function ReviewItem({ review, isMine }: { review: CompanyReview; isMine: boolean }) {
+  return (
+    <li className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-semibold text-slate-900 dark:text-white">
+              {review.title || "Anonymous review"}
+            </h3>
+            {isMine ? <Badge tone="brand">Your review</Badge> : null}
+          </div>
+          {review.createdAt ? (
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {formatDate(review.createdAt)}
+            </p>
+          ) : null}
+        </div>
+        <div className="flex items-center gap-2">
+          <StarDisplay rating={review.rating} />
+          <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+            {review.rating} / 5
+          </span>
+        </div>
+      </div>
+      <p className="mt-3 whitespace-pre-wrap text-sm text-slate-700 dark:text-slate-200">
+        {review.body}
+      </p>
+    </li>
+  );
 }
 
 export function CompanyProfilePage() {
@@ -84,6 +225,8 @@ export function CompanyProfilePage() {
     }
   }, [accessToken, id]);
 
+  const myReview = reviews?.reviews.find((r) => r.seekerId === user?.id) ?? null;
+
   async function handleReviewSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!accessToken || !user || !id) {
@@ -97,19 +240,32 @@ export function CompanyProfilePage() {
     setSubmitted(false);
     setSubmitting(true);
     try {
-      await createCompanyReview(
-        id,
-        {
-          rating: Number(rating),
-          title: reviewTitle.trim(),
-          body: reviewBody.trim(),
-        },
-        accessToken,
-      );
-      setReviewTitle("");
-      setReviewBody("");
-      setRating("5");
-      setSubmitted(true);
+      if (editing && myReview) {
+        await updateMyCompanyReview(
+          id,
+          {
+            rating: Number(rating),
+            title: reviewTitle.trim(),
+            body: reviewBody.trim(),
+          },
+          accessToken,
+        );
+        setEditing(false);
+      } else {
+        await createCompanyReview(
+          id,
+          {
+            rating: Number(rating),
+            title: reviewTitle.trim(),
+            body: reviewBody.trim(),
+          },
+          accessToken,
+        );
+        setReviewTitle("");
+        setReviewBody("");
+        setRating("5");
+        setSubmitted(true);
+      }
       await refreshReviews();
     } catch (cause) {
       setFormError(errorMessage(cause));
@@ -129,49 +285,75 @@ export function CompanyProfilePage() {
   }
 
   const isSeeker = user?.role === "JOB_SEEKER";
-  const myReview = reviews?.reviews.find((r) => r.seekerId === user?.id) ?? null;
   const canReview = Boolean(reviews && user && !myReview);
 
   return (
     <div className="space-y-6">
-      <div>
-        <Link to="/jobs" className="text-sm text-indigo-600 hover:underline dark:text-indigo-400">
-          ← Back to jobs
-        </Link>
-        <div className="mt-2 flex flex-wrap items-center gap-4">
-          {company.logoUrl ? (
-            <img
-              src={company.logoUrl}
-              alt={`${company.name} logo`}
-              className="h-16 w-16 rounded-xl object-cover"
-            />
-          ) : null}
-          <div>
-            <h1 className="text-2xl font-bold">{company.name}</h1>
-            {company.website ? (
-              <a
-                href={company.website}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm text-indigo-600 hover:underline dark:text-indigo-400"
+      <Link
+        to="/jobs"
+        className="inline-block text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
+      >
+        ← Back to jobs
+      </Link>
+
+      <Card className="overflow-hidden p-0">
+        <div className="bg-gradient-to-br from-brand-50 via-white to-brand-100/40 p-6 dark:from-brand-950/60 dark:via-slate-900 dark:to-slate-900">
+          <div className="flex flex-wrap items-center gap-5">
+            {company.logoUrl ? (
+              <img
+                src={company.logoUrl}
+                alt={`${company.name} logo`}
+                className="h-20 w-20 rounded-2xl border border-slate-200 object-cover shadow-sm dark:border-slate-700"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="flex h-20 w-20 items-center justify-center rounded-2xl bg-brand-600 text-2xl font-bold text-white shadow-sm"
               >
-                {company.website}
-              </a>
-            ) : null}
-            {reviews && reviews.reviewCount > 0 ? (
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                <span className="font-semibold text-amber-500">
-                  {reviews.averageRating.toFixed(1)} ★
-                </span>{" "}
-                · {ratingLabel(reviews.reviewCount)}
-              </p>
-            ) : null}
+                {initials(company.name)}
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{company.name}</h1>
+              {company.website ? (
+                <a
+                  href={company.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1 inline-flex items-center text-sm font-medium text-brand-600 hover:underline dark:text-brand-400"
+                >
+                  {company.website}
+                  <span aria-hidden="true" className="ml-1">
+                    ↗
+                  </span>
+                </a>
+              ) : null}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {reviews && reviews.reviewCount > 0 ? (
+                  <>
+                    <Badge tone="warning">
+                      <span className="text-amber-700 dark:text-amber-300">
+                        {reviews.averageRating.toFixed(1)} ★
+                      </span>
+                    </Badge>
+                    <span className="text-sm text-slate-600 dark:text-slate-300">
+                      {ratingLabel(reviews.reviewCount)}
+                    </span>
+                  </>
+                ) : (
+                  <Badge tone="brand">New on CareerConnect</Badge>
+                )}
+                <Badge>
+                  {jobs.length} {jobs.length === 1 ? "open role" : "open roles"}
+                </Badge>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </Card>
 
       <Card title="About the company">
-        <p className="whitespace-pre-wrap text-sm text-slate-700 dark:text-slate-200">
+        <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-200">
           {company.description || "No company description yet."}
         </p>
       </Card>
@@ -183,224 +365,95 @@ export function CompanyProfilePage() {
               No reviews yet. Be the first to share your experience.
             </p>
           ) : (
-            <ul className="space-y-4">
+            <ul className="space-y-3">
               {reviews?.reviews.map((review) => (
-                <li
-                  key={review.id}
-                  className="border-b border-slate-200 pb-4 last:border-b-0 last:pb-0 dark:border-slate-800"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-semibold text-slate-900 dark:text-white">
-                      {review.title || "Anonymous review"}
-                    </h3>
-                    <span className="text-sm font-semibold text-amber-500">
-                      {review.rating} / 5 ★
-                    </span>
-                  </div>
-                  <p className="mt-1 whitespace-pre-wrap text-sm text-slate-700 dark:text-slate-200">
-                    {review.body}
-                  </p>
-                </li>
+                <ReviewItem key={review.id} review={review} isMine={review.seekerId === user?.id} />
               ))}
             </ul>
           )}
 
           {isSeeker ? (
-            submitted ? (
+            submitted && canReview ? (
               <Alert tone="success" title="Review submitted">
                 <p>Thanks for sharing your experience.</p>
               </Alert>
+            ) : editing && myReview ? (
+              <ReviewForm
+                mode="edit"
+                rating={rating}
+                onRatingChange={setRating}
+                title={reviewTitle}
+                onTitleChange={setReviewTitle}
+                body={reviewBody}
+                onBodyChange={setReviewBody}
+                submitting={submitting}
+                error={formError}
+                onSubmit={handleReviewSubmit}
+                onCancel={() => {
+                  setEditing(false);
+                  setFormError(null);
+                }}
+              />
             ) : canReview ? (
-              <form onSubmit={handleReviewSubmit} className="space-y-4">
-                <div className="space-y-1">
-                  <label
-                    htmlFor="rating"
-                    className="block text-sm font-medium text-slate-700 dark:text-slate-200"
-                  >
-                    Rating
-                  </label>
-                  <select
-                    id="rating"
-                    value={rating}
-                    onChange={(event) => setRating(event.target.value)}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-indigo-900"
-                  >
-                    {RATING_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option} {option === 1 ? "star" : "stars"}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <Field
-                  id="reviewTitle"
-                  label="Title (optional)"
-                  value={reviewTitle}
-                  onChange={setReviewTitle}
-                  placeholder="Great place to grow"
-                />
-                <div className="space-y-1">
-                  <label
-                    htmlFor="reviewBody"
-                    className="block text-sm font-medium text-slate-700 dark:text-slate-200"
-                  >
-                    Your review
-                  </label>
-                  <textarea
-                    id="reviewBody"
-                    value={reviewBody}
-                    onChange={(event) => setReviewBody(event.target.value)}
-                    rows={4}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-indigo-900"
-                  />
-                </div>
+              <ReviewForm
+                mode="create"
+                rating={rating}
+                onRatingChange={setRating}
+                title={reviewTitle}
+                onTitleChange={setReviewTitle}
+                body={reviewBody}
+                onBodyChange={setReviewBody}
+                submitting={submitting}
+                error={formError}
+                onSubmit={handleReviewSubmit}
+              />
+            ) : (
+              <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                  You have already reviewed this company.
+                </p>
                 {formError ? (
-                  <Alert tone="error" title="Review not submitted">
+                  <Alert tone="error" title="Review not updated">
                     <p>{formError}</p>
                   </Alert>
                 ) : null}
-                <Button type="submit" disabled={submitting}>
-                  {submitting ? "Submitting…" : "Submit review"}
-                </Button>
-              </form>
-            ) : (
-              <div className="space-y-3">
-                <p className="text-sm text-slate-600 dark:text-slate-300">
-                  You have already reviewed this company.
-                </p>
-                {editing && myReview ? (
-                  <form
-                    className="space-y-4"
-                    onSubmit={async (event) => {
-                      event.preventDefault();
-                      if (!accessToken || !id) return;
-                      if (!reviewBody.trim()) {
-                        setFormError("Write a short review before submitting.");
-                        return;
-                      }
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      if (!myReview) return;
+                      setRating(String(myReview.rating));
+                      setReviewTitle(myReview.title ?? "");
+                      setReviewBody(myReview.body);
+                      setSubmitted(false);
                       setFormError(null);
-                      setSubmitting(true);
+                      setEditing(true);
+                    }}
+                  >
+                    Edit my review
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    disabled={deleting}
+                    onClick={async () => {
+                      if (!accessToken || !id) return;
+                      setFormError(null);
+                      setDeleting(true);
                       try {
-                        await updateMyCompanyReview(
-                          id,
-                          {
-                            rating: Number(rating),
-                            title: reviewTitle.trim(),
-                            body: reviewBody.trim(),
-                          },
-                          accessToken,
-                        );
-                        setEditing(false);
+                        await deleteMyCompanyReview(id, accessToken);
                         setSubmitted(false);
+                        setEditing(false);
                         await refreshReviews();
                       } catch (cause) {
                         setFormError(errorMessage(cause));
                       } finally {
-                        setSubmitting(false);
+                        setDeleting(false);
                       }
                     }}
                   >
-                    <div className="space-y-1">
-                      <label
-                        htmlFor="editRating"
-                        className="block text-sm font-medium text-slate-700 dark:text-slate-200"
-                      >
-                        Rating
-                      </label>
-                      <select
-                        id="editRating"
-                        value={rating}
-                        onChange={(e) => setRating(e.target.value)}
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-                      >
-                        {RATING_OPTIONS.map((option) => (
-                          <option key={option} value={option}>
-                            {option} {option === 1 ? "star" : "stars"}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <Field
-                      id="editReviewTitle"
-                      label="Title (optional)"
-                      value={reviewTitle}
-                      onChange={setReviewTitle}
-                    />
-                    <div className="space-y-1">
-                      <label
-                        htmlFor="editReviewBody"
-                        className="block text-sm font-medium text-slate-700 dark:text-slate-200"
-                      >
-                        Your review
-                      </label>
-                      <textarea
-                        id="editReviewBody"
-                        value={reviewBody}
-                        onChange={(e) => setReviewBody(e.target.value)}
-                        rows={4}
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-                      />
-                    </div>
-                    {formError ? (
-                      <Alert tone="error" title="Review not updated">
-                        <p>{formError}</p>
-                      </Alert>
-                    ) : null}
-                    <div className="flex gap-2">
-                      <Button type="submit" disabled={submitting}>
-                        {submitting ? "Saving…" : "Save changes"}
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        onClick={() => {
-                          setEditing(false);
-                          setFormError(null);
-                        }}
-                      >
-                        Cancel
-                      </Button>
-                    </div>
-                  </form>
-                ) : (
-                  <div className="flex flex-wrap gap-2">
-                    <Button
-                      variant="secondary"
-                      onClick={() => {
-                        if (!myReview) return;
-                        setRating(String(myReview.rating));
-                        setReviewTitle(myReview.title ?? "");
-                        setReviewBody(myReview.body);
-                        setSubmitted(false);
-                        setFormError(null);
-                        setEditing(true);
-                      }}
-                    >
-                      Edit my review
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      disabled={deleting}
-                      onClick={async () => {
-                        if (!accessToken || !id) return;
-                        setFormError(null);
-                        setDeleting(true);
-                        try {
-                          await deleteMyCompanyReview(id, accessToken);
-                          setSubmitted(false);
-                          setEditing(false);
-                          await refreshReviews();
-                        } catch (cause) {
-                          setFormError(errorMessage(cause));
-                        } finally {
-                          setDeleting(false);
-                        }
-                      }}
-                    >
-                      {deleting ? "Deleting…" : "Delete my review"}
-                    </Button>
-                  </div>
-                )}
+                    {deleting ? "Deleting…" : "Delete my review"}
+                  </Button>
+                </div>
               </div>
             )
           ) : (

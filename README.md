@@ -4,7 +4,7 @@ CareerConnect is a full-stack job search and career management platform: job see
 find and apply for jobs, analyse resumes with AI, prepare for interviews and track progress;
 recruiters manage postings and applicants; admins moderate the platform and view analytics.
 
-> **Status:** All 17 phases complete (v1.1.0). Verify a deployment with `npm run deploy:smoke`.
+> **Status:** All 18 phases complete (v1.2.0). Verify a deployment with `npm run deploy:smoke`.
 
 ## What the platform will do
 
@@ -169,6 +169,7 @@ MongoDB `27018`, MySQL `3307`, Mailpit UI `8025`.
 | [docs/phase-15-docker-cicd.md](docs/phase-15-docker-cicd.md)                         | Phase 15 Dockerfiles, full compose stack and CI image builds    |
 | [docs/phase-16-deployment.md](docs/phase-16-deployment.md)                           | Phase 16 Render Blueprint, env guide and interview Q&A          |
 | [docs/phase-17-deployment-smoke.md](docs/phase-17-deployment-smoke.md)               | Phase 17 post-deploy smoke runner                               |
+| [docs/phase-18-profile-management.md](docs/phase-18-profile-management.md)           | Phase 18 web/mobile profile editor                               |
 | [docs/api-reference.md](docs/api-reference.md)                                       | REST endpoints, GraphQL operations, auth and error shapes       |
 | [docs/resume-description.md](docs/resume-description.md)                             | Resume summary, bullets and interview-ready one-liner           |
 
